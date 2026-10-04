@@ -1,5 +1,6 @@
 # IntelliJ indexing vs Codegraph vs Grep
 
+Status: done
 Date: 2026-09-30
 
 **Verdict:** IntelliJ is *not* primarily an LSP client for its own languages. It builds an in-process PSI + persistent Map/Reduce indexes (file-based + stub). Codegraph builds an offline tree-sitter symbol/edge graph in SQLite for agents. Grep is text search with no symbols. They solve different layers of the same problem (locate code / understand structure).

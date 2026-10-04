@@ -20,20 +20,6 @@ Four open items need logs of real sessions: the model comparison, the approval-p
 
 ## P1: foundations
 
-- [ ] **[setup] Research run status: `pending`, `wip`, `done`.** Give every run a status that shows without opening it. Decided together with the research-scheme item (now in Done). Options:
-  - a `Status:` line at the top of each README;
-  - a run index table in `research/`.
-
-  Keep one source of truth: either the README line or the index, with the other generated from it. From the user's notes, 2026-10-04.
-
-  Decided 2026-10-04 by the contract: the README `Status:` line is the source of truth, with the values `protocol`, `wip`, `done`, `amended` and `abandoned`. New runs get it from `research/CONTRACT.md`. Done 2026-10-04:
-  - A `Status:` line was added under the title of 34 old READMEs: `done` for older finished runs. `wip` for `2026-10-01-github-repo-scan` (living research), and for the 21 pre-contract 2026-10-03 runs (the 19 hidden-gems runs, `proven-legacy-standards` and `foundational-software`): their findings are usable, but follow-ups in this file are still open and they may be extended. Each of those Status lines says so. The runs' own status wording ("applied", "specs drafted" and so on) was kept as history.
-  - `bin/run-index` generates `research/RUNS.md` from those lines.
-
-  - Later on 2026-10-04: `2026-10-01-code-pr-review` and `2026-10-02-asd-ste100` were also set to `wip` (user decision), as was the `2026-10-03-hidden-gems` group.
-
-  Open: the user's pass over every run's status, including 3 folders with no README and so no status (`2026-07-16-skill-quality-eval`, `2026-09-30-arch-perf-patterns`, `2026-09-30-intellij-vs-codegraph-vs-grep`).
-
 - [ ] **[setup] Contract trial review.** After 3 runs under `research/CONTRACT.md` v0.1, answer its "Trial review" questions:
   - Did the lint catch real gaps?
   - Did QA find wrong [P] claims?
@@ -114,6 +100,22 @@ Run each as an A/B on your own tasks, like `2026-10-02-asd-ste100` and `2026-10-
 
 ## Done
 
+- [x] **[setup] Research run status: `pending`, `wip`, `done`.** Give every run a status that shows without opening it. Decided together with the research-scheme item (now in Done). Options:
+  - a `Status:` line at the top of each README;
+  - a run index table in `research/`.
+
+  Keep one source of truth: either the README line or the index, with the other generated from it. From the user's notes, 2026-10-04.
+
+  Decided 2026-10-04 by the contract: the README `Status:` line is the source of truth, with the values `protocol`, `wip`, `done`, `amended` and `abandoned`. New runs get it from `research/CONTRACT.md`. Done 2026-10-04:
+  - A `Status:` line was added under the title of 34 old READMEs: `done` for older finished runs. `wip` for `2026-10-01-github-repo-scan` (living research), and for the 21 pre-contract 2026-10-03 runs (the 19 hidden-gems runs, `proven-legacy-standards` and `foundational-software`): their findings are usable, but follow-ups in this file are still open and they may be extended. Each of those Status lines says so. The runs' own status wording ("applied", "specs drafted" and so on) was kept as history.
+  - `bin/run-index` generates `research/RUNS.md` from those lines.
+
+  - Later on 2026-10-04: `2026-10-01-code-pr-review` and `2026-10-02-asd-ste100` were also set to `wip` (user decision), as was the `2026-10-03-hidden-gems` group.
+
+  - Later on 2026-10-04: the 3 folders with no README got one, all `done` (user decision): `intellij-vs-codegraph-vs-grep` (`comparison.md` renamed), `arch-perf-patterns` (its one note renamed), `skill-quality-eval` (new README; specs only, no results).
+
+  Every run now has a status; further changes are made per run, by the user.
+
 - [x] **[setup] Backup: git for text only.** No separate backup for large files (decided 2026-10-04: no restic). PDFs, books and `sources/` copies stay local only; see `README.md`, "What is not in git", for what can and can't be fetched again.
   - Done (2026-10-04):
     - folder renamed to `~/gitClones/assay`;
@@ -122,7 +124,7 @@ Run each as an A/B on your own tasks, like `2026-10-02-asd-ste100` and `2026-10-
     - `README.md` added;
     - the 129 source copies staged before that fix were unstaged;
     - the files are staged and checked: no ignored files staged; `p_planted.py` holds dummy values (confirmed by the user). `2026-09-30-trial/novibes/{turns,replay}.jsonl` replay real sessions and are kept in git by the user's decision: the email was redacted, the Gemini key is revoked, and the key string was redacted to `<GEMINI_API_KEY>` by the user (verified 2026-10-04: no copy left, both files still valid JSONL).
-  - Ticked 2026-10-04 at the user's request, just before the first commit (made by the user). The user's pass over run statuses continues under the Run status item.
+  - Ticked 2026-10-04 at the user's request, just before the first commit (made by the user). The user's pass over run statuses finished under the Run status item (in Done).
 - [x] **[research] A research scheme: one template or free form?** Done 2026-10-04 in `2026-10-04-research-scheme/`. Verdict: a minimal contract with a free body (draft in its `TEMPLATE.md`, plus a lint `scripts/check_run.py`). It recommends putting the contract in this repo (`research/CONTRACT.md` + `bin/check-run`) with only a short hook in the global skill. Adopted 2026-10-04 as a trial (v0.1): `research/CONTRACT.md`, `bin/check-run`, pointers in `CLAUDE.md` and `README.md`, and step 4 of the global `research` skill. Review after 3 runs (item below). Should every note share one structure, so findings are cohesive, comparable and professional across current and future runs? Or should each run keep its own shape, so the format doesn't force claims into slots or mislead? Do this before the next batch of runs, because it shapes every one of them. Compare:
   - a fixed template (sections and required fields);
   - a minimal contract (required elements only: question, verdict, evidence markers, sources, caveats) with free body;

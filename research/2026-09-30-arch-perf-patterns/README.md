@@ -1,5 +1,7 @@
 # Arch / perf patterns
 
+Status: done
+
 Sticky craft from the 2026-09-30 explore (`research/2026-09-30-arch-perf-explore/`). Share with an agent when designing tools, routers, fetch+build loops, or live UIs — not a catalog skill.
 
 Primary evidence: Pass1 notes. Pass2/Defer re-sightings listed where they reinforce the same card. Defer-only cards: **C8–C10**.

@@ -6,16 +6,16 @@ change the run's README, then run `bin/run-index > research/RUNS.md`.
 | Run | Status | Contract | Title |
 |---|---|---|---|
 | [2026-07-06-agent-orchestration](2026-07-06-agent-orchestration/README.md) | done | pre-contract | Agent Orchestration & Self-Improvement — Research |
-| 2026-07-16-skill-quality-eval | **no README** | | |
+| [2026-07-16-skill-quality-eval](2026-07-16-skill-quality-eval/README.md) | done | pre-contract | Skill quality eval — 2026-07-16 |
 | [2026-09-03-graphify-vs-zg](2026-09-03-graphify-vs-zg/README.md) | done | pre-contract | graphify vs zvec-grep — controlled benchmark on Django |
 | [2026-09-29-arxiv-skills-context](2026-09-29-arxiv-skills-context/README.md) | done | pre-contract | arXiv skills/context harvest — 2026-09-29 |
 | [2026-09-29-context-decay](2026-09-29-context-decay/README.md) | done | pre-contract | Context Decay — Research |
 | [2026-09-29-practicality-trial](2026-09-29-practicality-trial/README.md) | done | pre-contract | Practicality trial — 2026-09-29 (final) |
 | [2026-09-29-star-lab](2026-09-29-star-lab/README.md) | done | pre-contract | Star lab — 2026-09-25 |
 | [2026-09-30-arch-perf-explore](2026-09-30-arch-perf-explore/README.md) | done | pre-contract | Arch/perf craft explore — 2026-09-30 |
-| 2026-09-30-arch-perf-patterns | **no README** | | |
+| [2026-09-30-arch-perf-patterns](2026-09-30-arch-perf-patterns/README.md) | done | pre-contract | Arch / perf patterns |
 | [2026-09-30-explore](2026-09-30-explore/README.md) | done | pre-contract | Repo exploration — 2026-09-30 |
-| 2026-09-30-intellij-vs-codegraph-vs-grep | **no README** | | |
+| [2026-09-30-intellij-vs-codegraph-vs-grep](2026-09-30-intellij-vs-codegraph-vs-grep/README.md) | done | pre-contract | IntelliJ indexing vs Codegraph vs Grep |
 | [2026-09-30-trial](2026-09-30-trial/README.md) | done | pre-contract | Practicality trial — 2026-09-30 |
 | [2026-10-01-code-pr-review](2026-10-01-code-pr-review/README.md) | wip | pre-contract | Code-review & PR-review — god specs |
 | [2026-10-01-github-repo-scan](2026-10-01-github-repo-scan/README.md) | wip | pre-contract | GitHub scan — living research |

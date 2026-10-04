@@ -2,7 +2,7 @@
 
 States: `todo` → `cloning` → `indexing` → `writing` → `done` | `blocked` | `partial`
 
-Defer/megas **complete** (scoped: one subsystem per repo, same 7Q). Promoted → [`custom/reference/arch-perf-patterns.md`](../2026-09-30-arch-perf-patterns/arch-perf-patterns.md) (C1–C10).
+Defer/megas **complete** (scoped: one subsystem per repo, same 7Q). Promoted → [`custom/reference/arch-perf-patterns.md`](../2026-09-30-arch-perf-patterns/README.md) (C1–C10).
 
 ## Pass1 (complete)
 
