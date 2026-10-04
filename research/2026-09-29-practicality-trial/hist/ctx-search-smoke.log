@@ -1,0 +1,66 @@
+5 results
+
+1. We decided to keep codegraph as the primary code-intel tool and not replace it with SocratiCode until the practicality trial finishes.…
+   Provider  Custom
+   Source    trial-agent/trial-synth
+   Session   8745833d
+   Event     706383ad
+   Time      2026-09-29 13:00:05 IDT
+
+   Inspect
+     ctx --data-root /home/sagi/gitClones/bench-corpus/trial-0929/hist-ctx-data show session 8745833d
+
+2. …pip's stderr into a terminating error otherwise), but first run should be on a throwaway Windows box.
+   
+   **Assumptions made** (flagged, not blocking): x64 primary; graphify extras = `mcp,pdf,watch,office,svg,sql,terraform,pascal,ocaml,commonlisp,robot`. Excluded `video` (huge + downloads models), LLM clients (`…
+   Provider  Claude Code
+   Session   fdecdb00
+   Event     be2eb17e
+   Time      2026-09-05 13:35:04 IDT
+   More      55 results from this session
+
+   Inspect
+     ctx --data-root /home/sagi/gitClones/bench-corpus/trial-0929/hist-ctx-data show session fdecdb00
+
+3. …: n=1 per arm, one question, one Python repo, arms run in parallel so wall-clock is contended (I report API time as primary). Raw JSONL is in `scratchpad/exp/runs2/` if you want more repetitions or a second question shape.
+   
+   Want me to re-run with n=3 and a second query type, or wire codegraph into your real config?…
+   Provider  Claude Code
+   Session   a48c07aa
+   Event     d7815fdf
+   Time      2026-09-04 15:59:28 IDT
+   More      25 results from this session
+
+   Inspect
+     ctx --data-root /home/sagi/gitClones/bench-corpus/trial-0929/hist-ctx-data show session a48c07aa
+
+4. …you and the model on *code and tool output*. For your workflow (codegraph returning verbatim line-numbered source) that's exactly the content you want byte-exact. Its CodeCompressor is AST-based, but it's still a rewriting layer on your primary tool's output.
+   - Setup friction: it also forces `ENABLE_TOOL_SEARCH=…
+   Provider  Claude Code
+   Session   127655b5
+   Event     8eff6724
+   Time      2026-09-07 10:51:02 IDT
+
+   Inspect
+     ctx --data-root /home/sagi/gitClones/bench-corpus/trial-0929/hist-ctx-data show session 127655b5
+
+5. …the conversation.
+   
+   Summary:
+   1. **Primary Request and Intent**
+      - **Current request.** The user said "do comparison tests for tools that listed". That means running the "Pending — practicality trial" groups in `research/github-repo-scan/README.md`:
+        - §1 code-intel: codegraph vs SocratiCode / grepai / ripwire…
+   Provider  Claude Code
+   Session   1bae8fc1
+   Event     121d1fc9
+   Time      2026-09-29 20:52:40 IDT
+   More      14 results from this session
+
+   Inspect
+     ctx --data-root /home/sagi/gitClones/bench-corpus/trial-0929/hist-ctx-data show session 1bae8fc1
+
+Warning
+  Search reached a bounded candidate or work limit.
+  Refine the query or add a provider, workspace, file, or session filter.
+
+More results available.

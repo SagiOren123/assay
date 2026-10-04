@@ -1,0 +1,41 @@
+item        arm        kept dist  add  reader  lint  words  in_tok   cost
+e_catalog   none       8/8     0   19    1.00     2    431    4753  0.034
+e_catalog   ste100     8/8     0   18    1.00     0    478    4774  0.041
+e_catalog   ste80      8/8     0   19    1.00     0    470    4781  0.043
+e_catalog   skill      8/8     0   16    1.00     0    442   12022  0.076
+e_harness   none       7/7     0   20    1.00     2    755    6115  0.042
+e_harness   ste100     7/7     0   16    1.00     3    974    6136  0.061
+e_harness   ste80      7/7     0   16    1.00     1    805    6143  0.054
+e_harness   skill      7/7     0   22    1.00     1    707   13384  0.082
+e_routing   none       7/7     0    9    1.00     0    209    3794  0.012
+e_routing   ste100     7/7     0   11    1.00     0    261    3815  0.018
+e_routing   ste80      7/7     0   12    1.00     0    237    3822  0.012
+e_routing   skill      7/7     0    9    1.00     0    229   11063  0.020
+e_filing    none       8/8     0    3    0.67     1    184    3718  0.011
+e_filing    ste100     8/8     0    4    1.00     0    197    3739  0.016
+e_filing    ste80      8/8     0    4    1.00     1    200    3746  0.016
+e_filing    skill      8/8     0    4    1.00     0    196   10987  0.020
+r_desc      none       5/5     0    0    1.00     4    107    3441  0.007
+r_desc      ste100     5/5     0    0    1.00     0    118    3462  0.008
+r_desc      ste80      5/5     0    0    0.50     0    123    3469  0.008
+r_desc      skill      4/5     1    0    1.00     0     66   10710  0.016
+r_rule      none       7/7     0    4    1.00     3    219    3586  0.010
+r_rule      ste100     6/7     1    4    1.00     0    203    3607  0.009
+r_rule      ste80      7/7     0    2    1.00     0    228    3614  0.010
+r_rule      skill      7/7     0    2    1.00     0    197   10855  0.014
+r_status    none       7/7     0    4    1.00     1    142    3540  0.010
+r_status    ste100     7/7     0    0    1.00     0    110    3561  0.016
+r_status    ste80      7/7     0    0    1.00     0     93    3568  0.013
+r_status    skill      7/7     0    0    1.00     0     81   10809  0.019
+r_findings  none       8/8     0    7    1.00     1    297    3789  0.022
+r_findings  ste100     8/8     0    8    1.00     0    245    3810  0.021
+r_findings  ste80      7/8     1    8    0.67     0    232    3817  0.021
+r_findings  skill      8/8     0    8    0.67     0    223   11058  0.030
+e_catalog skill > none > ste100 > ste80 | C keeps every fact, including the full trigger list, in short, clear sentences; D is also complete and marks its 'run the tool' step as a guess, but its 'because' and 'so' add causal links the source may not state; B drops the 'catalog sync' trigger; A drops the whole trigger list and states the unwritten 'then run the sync' step as fact.
+e_harness skill > ste100 > ste80 > none | D is compact and still keeps every fact, including the details others drop (whitespace word split, indent 1, the 0.000 cost for originals, no single score). B is about as faithful but longer. C groups the grading clearly but leaves out the draft fields and some output details. A says grading "combines" the measures, which suggests a single score the script never computes, and it drops the cost default and the word-split detail.
+e_routing ste100 > none > ste80 > skill | B keeps every fact, including "explicitly" and "skip entirely", and its headings and short bullets make it the quickest to read without ambiguity; D is faithful but denser; C adds an instruction that is not in the source ("do not index the repository yourself"); A drops "explicitly" and "entirely", which weakens the claims.
+e_filing none > skill > ste80 > ste100 | C opens with the direct answer and keeps every fact, including how certain each claim is, in a compact form; D also leads with the answer but breaks it into many small bullets and adds an agent ("the team") that was not in the source; B is clear but has no answer-first sentence and also adds "the team"; A puts the background before the rule and changes "once" to "in the past", so it is the slowest to give the answer and the least faithful.
+r_desc ste100 > none > ste80 > skill | D keeps every fact, including 'only high-confidence' and the three required parts, and puts them in numbered and bulleted lists that an agent can scan fastest; A is clear and complete but adds 'interpret' and 'input size'; B keeps the facts but its short sentences break up the required-parts structure; C is dense and ambiguous ('for profilers', 'sniff/waste') and weakens 'reports only high-confidence findings'.
+r_rule ste80 > none > ste100 > skill | B keeps every fact, including the 'must', the closed list of fork types and the three-part AFK path, and its lists make it the quickest to scan; A is equally faithful but slower to read as dense prose and adds 'forever'; D drops the 'must' and turns 'look up facts that can be found' into 'look up each fact'; C drops the 'must' and the 'stops', and weakens the fork definition into 'examples'.
+r_status ste100 > ste80 > skill > none | D is clearly sectioned and keeps every fact without adding or reinterpreting any; A is nearly as clear but recasts the kill-all as a user request to kill all processes; C's terse bullets lose grouping and narrow 'never modified' to 'no process modified'; B is the most scannable but adds claims not in the original, such as 'deleted, not just emptied', the partial-results warning and the restart instruction.
+r_findings none > ste100 > skill > ste80 | D is best because it opens with a bottom line, defines the free and forced conditions, and keeps every fact and hedge; A is clear and faithful and states plainly that the 0.950 score is no cbm advantage, which B leaves implicit, while C drops the 'roughly' hedge on the drift comparison and so overstates certainty.

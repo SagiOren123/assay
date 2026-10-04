@@ -1,0 +1,186 @@
+#!/usr/bin/env bash
+# Download URLs that block scripts: honest UA -> browser UA -> Wayback raw copy.
+# Download pattern (UA, temp file + mv, skip existing) follows arxiv-papers/fetch.sh.
+set -euo pipefail
+
+readonly PROGNAME=fetch-url
+readonly VERSION=1.0.0
+readonly INVOKED_AS="${0##*/}"
+readonly EX_USAGE=64
+readonly EX_UNAVAILABLE=69
+
+readonly USER_AGENT="${USER_AGENT:-research-fetch-url/1.0 (personal research)}"
+readonly BROWSER_UA="Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0"
+readonly WAYBACK="https://web.archive.org/web/2id_"
+readonly WAIT="${WAIT:-1}"
+OUTPUT_DIR=.
+FORCE=0
+
+usage() {
+    cat <<EOF
+Usage: ${INVOKED_AS} [options] [--] URL...
+
+Download each URL into the output directory. On a block (HTTP error or a
+bot/challenge page instead of the document) retry with a browser User-Agent,
+then fall back to the Wayback Machine's raw copy. Saved paths go to stdout.
+
+Options:
+  -h, --help            Show this help
+  -V, --version         Show version
+  -o, --output-dir DIR  Where to save (default: .)
+  -f, --force           Overwrite existing files
+
+Environment:
+  USER_AGENT  First-try User-Agent (default identifies this script)
+  WAIT        Seconds between URLs (default: 1)
+
+Exit status: 0 all saved, 69 if any URL could not be fetched, 64 usage error.
+
+Examples:
+  ${INVOKED_AS} -o research/x/sources https://example.org/paper.pdf
+  xargs -a urls.txt ${INVOKED_AS} -o sources   # one URL per line
+EOF
+}
+
+die_usage() {
+    printf '%s: %s\n' "$PROGNAME" "$1" >&2
+    usage >&2
+    exit "$EX_USAGE"
+}
+
+log() { printf '%s\n' "$*" >&2; }
+
+# Last path segment, query/fragment/trailing slash dropped; host for bare domains.
+dest_name() {
+    local url="${1%%[?#]*}" name
+    url="${url%/}"
+    name="${url##*/}"
+    if [[ "$url" =~ ^https?://[^/]+$ ]]; then
+        name="${url#*://}"
+        name="${name%%/*}.html"
+    fi
+    printf '%s' "$name"
+}
+
+# Decision point: does the downloaded file look like a block page instead of
+# the document? Returns 0 when blocked. Tune the patterns as new walls show up.
+is_blocked() {
+    local file="$1" url="$2" mime
+    [[ -s "$file" ]] || return 0
+    mime="$(file --brief --mime-type "$file")"
+    # Asked for a PDF, got anything else (bot pages, login walls).
+    if [[ "${url%%[?#]*}" == *.[pP][dD][fF] && "$mime" != application/pdf ]]; then
+        return 0
+    fi
+    # Small HTML with challenge markers (Cloudflare, Akamai, captcha gates).
+    if [[ "$mime" == text/html ]] && (($(stat -c %s "$file") < 50000)) &&
+        grep -qiE 'captcha|just a moment|cf-chl|access denied|request unsuccessful|are you a robot|enable javascript' "$file"; then
+        return 0
+    fi
+    return 1
+}
+
+# try LABEL UA URL OUT -> 0 if a non-blocked document landed in OUT
+try() {
+    local label="$1" ua="$2" src="$3" out="$4" orig="$5"
+    log "  [$label] $src"
+    if ! curl -fsSL --compressed --connect-timeout 20 --max-time 120 -A "$ua" -o "$out" "$src"; then
+        log "  [$label] HTTP/network failure"
+        return 1
+    fi
+    if is_blocked "$out" "$orig"; then
+        log "  [$label] blocked ($(file --brief --mime-type "$out"))"
+        return 1
+    fi
+}
+
+fetch_one() {
+    local url="$1" dest partial
+    dest="$OUTPUT_DIR/$(dest_name "$url")"
+    [[ ! -f "$dest" && -f "$dest.html" ]] && dest+=.html
+    if [[ -f "$dest" ]] && ((!FORCE)); then
+        log "Skip (exists): $dest"
+        printf '%s\n' "$dest"
+        return 0
+    fi
+    log "Fetching $url"
+    partial="$(mktemp "$tmpdir/dl.XXXXXX")"
+    if try direct "$USER_AGENT" "$url" "$partial" "$url" ||
+        try browser-ua "$BROWSER_UA" "$url" "$partial" "$url" ||
+        try wayback "$USER_AGENT" "$WAYBACK/$url" "$partial" "$url"; then
+        # Extensionless page that came back as HTML: make it openable.
+        if [[ "${dest##*/}" != *.* && "$(file --brief --mime-type "$partial")" == text/html ]]; then
+            dest+=.html
+        fi
+        mv -f "$partial" "$dest"
+        log "Saved: $dest"
+        printf '%s\n' "$dest"
+        return 0
+    fi
+    rm -f "$partial"
+    log "FAILED: $url"
+    return 1
+}
+
+urls=()
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -h | --help)
+            usage
+            exit 0
+            ;;
+        -V | --version)
+            printf '%s %s\n' "$PROGNAME" "$VERSION"
+            exit 0
+            ;;
+        -o | --output-dir)
+            [[ $# -ge 2 ]] || die_usage "Missing argument for $1"
+            OUTPUT_DIR="$2"
+            shift 2
+            ;;
+        -f | --force)
+            FORCE=1
+            shift
+            ;;
+        --)
+            shift
+            urls+=("$@")
+            break
+            ;;
+        -*) die_usage "Unknown option: $1" ;;
+        *)
+            urls+=("$1")
+            shift
+            ;;
+    esac
+done
+
+((${#urls[@]})) || die_usage "No URL given"
+for u in "${urls[@]}"; do
+    [[ "$u" =~ ^https?:// ]] || die_usage "Not an http(s) URL: $u"
+done
+for cmd in curl file; do
+    command -v "$cmd" >/dev/null 2>&1 || {
+        log "Required command not found: $cmd"
+        exit "$EX_UNAVAILABLE"
+    }
+done
+
+tmpdir=
+cleanup() { [[ -n "$tmpdir" && -d "$tmpdir" ]] && rm -rf "$tmpdir"; }
+trap cleanup EXIT
+tmpdir="$(mktemp -d)"
+mkdir -p "$OUTPUT_DIR"
+
+failed=0
+for i in "${!urls[@]}"; do
+    fetch_one "${urls[$i]}" || failed=$((failed + 1))
+    if ((i + 1 < ${#urls[@]})) && [[ "$WAIT" != 0 ]]; then
+        sleep "$WAIT"
+    fi
+done
+
+if ((failed)); then
+    log "$failed of ${#urls[@]} URL(s) failed"
+    exit "$EX_UNAVAILABLE"
+fi

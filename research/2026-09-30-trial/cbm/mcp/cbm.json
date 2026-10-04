@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "cbm": {
+      "type": "stdio",
+      "command": "/home/sagi/gitClones/bench-corpus/trial-0930/bin/codebase-memory-mcp",
+      "args": [],
+      "env": {
+        "CBM_CACHE_DIR": "/home/sagi/gitClones/bench-corpus/trial-0930/cbm-cache",
+        "XDG_CONFIG_HOME": "/home/sagi/gitClones/bench-corpus/trial-0930/xdg",
+        "CBM_SEMANTIC_ENABLED": "1"
+      }
+    }
+  }
+}

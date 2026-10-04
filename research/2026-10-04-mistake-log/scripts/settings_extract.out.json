@@ -1,0 +1,13 @@
+{
+ "cleanupPeriodDays": 365,
+ "autoMemoryEnabled": false,
+ "hooks": {
+  "UserPromptSubmit": [
+   "codegraph prompt-hook"
+  ],
+  "PostToolUse": [
+   "$HOME/.claude/hooks/skill-telemetry.sh"
+  ]
+ },
+ "hookify_enabled": true
+}

@@ -1,0 +1,24 @@
+jscpd 4 (python, min-tokens 50): 23 clones, 351 duplicated lines (13.96%)
+- 55 lines: graphify/extractors/rust.py:135-189 == graphify/extractors/powershell.py:35-95
+- 35 lines: graphify/extractors/zig.py:19-53 == graphify/extractors/elixir.py:19-55
+- 34 lines: graphify/extractors/go.py:112-145 == graphify/extractors/rust.py:133-64
+- 25 lines: graphify/extractors/julia.py:63-87 == graphify/extractors/powershell.py:71-95
+- 17 lines: graphify/extractors/go.py:519-535 == graphify/extractors/rust.py:532-548
+- 16 lines: graphify/extractors/powershell.py:20-35 == graphify/extractors/elixir.py:19-34
+- 16 lines: graphify/extractors/powershell.py:39-54 == graphify/extractors/elixir.py:40-55
+- 16 lines: graphify/extractors/powershell.py:390-405 == graphify/extractors/powershell.py:13-27
+- 14 lines: graphify/extractors/julia.py:18-31 == graphify/extractors/elixir.py:19-32
+- 14 lines: graphify/extractors/rust.py:119-132 == graphify/extractors/elixir.py:19-31
+- 14 lines: graphify/extractors/rust.py:251-264 == graphify/extractors/rust.py:222-235
+- 13 lines: graphify/extractors/julia.py:42-54 == graphify/extractors/powershell.py:39-47
+- 13 lines: graphify/extractors/go.py:473-485 == graphify/extractors/rust.py:485-500
+- 13 lines: graphify/extractors/go.py:550-562 == graphify/extractors/rust.py:565-574
+- 12 lines: graphify/extractors/zig.py:169-180 == graphify/extractors/powershell.py:335-346
+- 11 lines: graphify/extractors/julia.py:31-41 == graphify/extractors/powershell.py:33-39
+- 10 lines: graphify/extractors/go.py:94-103 == graphify/extractors/elixir.py:19-28
+- 9 lines: graphify/extractors/zig.py:157-165 == graphify/extractors/elixir.py:285-331
+- 8 lines: graphify/extractors/powershell.py:323-330 == graphify/extractors/elixir.py:285-291
+- 8 lines: graphify/extractors/go.py:203-210 == graphify/extractors/rust.py:206-213
+- 7 lines: graphify/extractors/powershell.py:410-416 == graphify/extractors/powershell.py:35-41
+- 7 lines: graphify/extractors/go.py:176-182 == graphify/extractors/rust.py:197-203
+- 7 lines: graphify/extractors/go.py:195-201 == graphify/extractors/rust.py:206-213

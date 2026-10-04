@@ -1,0 +1,2 @@
+{"type": "user", "message": {"content": [{"type": "text", "text": "what should we do?"}]}}
+{"type": "assistant", "message": {"content": [{"type": "text", "text": "We decided to keep codegraph as the primary code-intel tool and not replace it with SocratiCode until the practicality trial finishes."}]}}

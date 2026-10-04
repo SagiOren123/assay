@@ -1,0 +1,2 @@
+before 2026-10-02T10:56:48+03:00: bash_calls=5192 grep=3953 rg=15 find=359 fd=0 rg_share=0.00
+after 2026-10-02T10:56:48+03:00: bash_calls=1101 grep=13 rg=1076 find=10 fd=59 rg_share=0.99

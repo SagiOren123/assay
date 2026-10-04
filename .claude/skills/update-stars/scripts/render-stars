@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# Render stars/starred.tsv into MY_STARRED_REPOS.md (category/subcategory order = first appearance).
+set -euo pipefail
+
+readonly PROGNAME=render-stars
+readonly VERSION=1.0.0
+readonly EX_USAGE=64
+readonly EX_NOINPUT=66
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
+readonly ROOT
+INPUT="$ROOT/stars/starred.tsv"
+OUTPUT="$ROOT/MY_STARRED_REPOS.md"
+
+usage() {
+    cat <<EOF
+Usage: ${PROGNAME} [options]
+
+Render the starred-repos TSV (category, subcategory, repo, description)
+into the Markdown index. The TSV is the source of truth; the Markdown is
+overwritten.
+
+Options:
+  -h, --help          Show this help
+  -V, --version       Show version
+  -i, --input FILE    TSV to read (default: stars/starred.tsv)
+  -o, --output FILE   Markdown to write, - for stdout (default: MY_STARRED_REPOS.md)
+EOF
+}
+
+die() {
+    printf '%s: %s\n' "$PROGNAME" "$2" >&2
+    exit "$1"
+}
+
+while (($#)); do
+    case "$1" in
+    -h | --help)
+        usage
+        exit 0
+        ;;
+    -V | --version)
+        printf '%s %s\n' "$PROGNAME" "$VERSION"
+        exit 0
+        ;;
+    -i | --input)
+        (($# >= 2)) || die "$EX_USAGE" "$1 needs a value"
+        INPUT="$2"
+        shift 2
+        ;;
+    -o | --output)
+        (($# >= 2)) || die "$EX_USAGE" "$1 needs a value"
+        OUTPUT="$2"
+        shift 2
+        ;;
+    --)
+        shift
+        break
+        ;;
+    *) die "$EX_USAGE" "unknown argument: $1 (see --help)" ;;
+    esac
+done
+(($# == 0)) || die "$EX_USAGE" "unexpected operand: $1"
+[[ -r "$INPUT" ]] || die "$EX_NOINPUT" "cannot read $INPUT"
+
+render() {
+    awk -F '\t' '
+        NR == 1 { next }
+        NF != 4 { printf "render-stars: line %d: expected 4 fields, got %d\n", NR, NF > "/dev/stderr"; bad = 1; next }
+        {
+            if (!($1 in seen_cat)) { seen_cat[$1] = 1; cats[++ncat] = $1 }
+            key = $1 SUBSEP $2
+            if (!(key in seen_sub)) { seen_sub[key] = 1; subs[$1, ++nsub[$1]] = $2 }
+            rows[key] = rows[key] sprintf("- [%s](https://github.com/%s) — %s\n", $3, $3, $4)
+            total++
+        }
+        END {
+            if (bad) exit 65
+            print "# My starred repos"
+            print ""
+            printf "> Generated from `stars/starred.tsv` by `/update-stars` (%d repos). Do not edit by hand.\n", total
+            for (c = 1; c <= ncat; c++) {
+                printf "\n## %s\n", cats[c]
+                for (s = 1; s <= nsub[cats[c]]; s++) {
+                    printf "\n### %s\n\n%s", subs[cats[c], s], rows[cats[c], subs[cats[c], s]]
+                }
+            }
+        }
+    ' "$INPUT"
+}
+
+if [[ "$OUTPUT" == - ]]; then
+    render
+else
+    tmp="$(mktemp "${OUTPUT}.XXXXXX")"
+    trap 'rm -f "$tmp"' EXIT
+    render >"$tmp"
+    mv "$tmp" "$OUTPUT"
+    printf '%s: wrote %s\n' "$PROGNAME" "$OUTPUT" >&2
+fi

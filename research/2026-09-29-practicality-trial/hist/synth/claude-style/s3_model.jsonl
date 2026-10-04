@@ -1,0 +1,2 @@
+{"type": "user", "message": {"content": [{"type": "text", "text": "what should we do?"}]}}
+{"type": "assistant", "message": {"content": [{"type": "text", "text": "We pinned the trial model to sonnet which resolves to claude-sonnet-5-5; do not compare with 09-03 Sonnet 5 numbers."}]}}

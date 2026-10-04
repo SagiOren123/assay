@@ -1,0 +1,4 @@
+{ "mcpServers": { "socraticode": { "type": "stdio", "command": "npx", "args": ["-y", "socraticode@1.16.0"],
+  "env": { "QDRANT_MODE": "external", "QDRANT_URL": "http://127.0.0.1:6333",
+           "OLLAMA_MODE": "external", "OLLAMA_URL": "http://127.0.0.1:11434",
+           "SOCRATICODE_WATCHER": "off", "SOCRATICODE_AUTO_RESUME": "off" } } } }

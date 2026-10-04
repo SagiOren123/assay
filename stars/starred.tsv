@@ -1,0 +1,224 @@
+category	subcategory	repo	description
+Agent harnesses & coding agents	Coding agents & runtimes	1jehuang/jcode	The most RAM efficient harness
+Agent harnesses & coding agents	Coding agents & runtimes	anomalyco/opencode	The open source coding agent
+Agent harnesses & coding agents	Coding agents & runtimes	anthropics/claude-code	Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code…
+Agent harnesses & coding agents	Coding agents & runtimes	bubbuild/bub	Bub it
+Agent harnesses & coding agents	Coding agents & runtimes	google-research/envharness	Environment harness from Google Research
+Agent harnesses & coding agents	Coding agents & runtimes	google-research/rrsi	Regularized Recursive Self-Improvement of Agent Harnesses
+Agent harnesses & coding agents	Coding agents & runtimes	google/ax	Google's open agentic orchestration runtime
+Agent harnesses & coding agents	Coding agents & runtimes	herdrdev/herdr	the runtime your coding agents live on
+Agent harnesses & coding agents	Coding agents & runtimes	openprose/prose	A new kind of language for a new kind of computer
+Agent harnesses & coding agents	Coding agents & runtimes	stablyai/orca	Orca is the ADE for working with a fleet of parallel agents
+Agent harnesses & coding agents	Coding agents & runtimes	SWE-agent/mini-swe-agent	The 100 line AI agent that solves GitHub issues or helps you in your command line
+Agent harnesses & coding agents	Coding agents & runtimes	TianyuCodings/JevHarness	LLM-authored task-specific Jev harnesses with optional full-trajectory reward reflection and GEPA evolution
+Agent harnesses & coding agents	Coding agents & runtimes	tinyhumansai/tinyagents	A small, provider-neutral agent harness written in Rust
+Agent harnesses & coding agents	Coding agents & runtimes	karpathy/autoresearch	AI agents running research on single-GPU nanochat training automatically
+Agent harnesses & coding agents	Harness front-ends, routing & accounts	Alishahryar1/free-claude-code	Use Claude Code, Codex, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your…
+Agent harnesses & coding agents	Harness front-ends, routing & accounts	diegosouzapw/OmniRoute	Never stop coding
+Agent harnesses & coding agents	Harness front-ends, routing & accounts	farion1231/cc-switch	A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode, OpenClaw, Grok Build & Hermes Agent
+Agent harnesses & coding agents	Harness front-ends, routing & accounts	FlashML-org/FreeToken	FreeToken brings datacenter-scale model serving to your desktop
+Agent harnesses & coding agents	Harness front-ends, routing & accounts	NandhaKishorM/laya	Non-autoregressive System 1 decision engine
+Agent harnesses & coding agents	Harness front-ends, routing & accounts	px0-ai/px0	px0 is an IDE built for reviewing AI-generated code, optimized for speed
+Agent harnesses & coding agents	Harness front-ends, routing & accounts	siteboon/claudecodeui	Use Claude Code, OpenCode, Cursor CLI, and Codex on mobile and web with CloudCLI (aka Claude Code UI)
+Agent harnesses & coding agents	Harness front-ends, routing & accounts	voyager-crew/voyager	Enhancement suite for Gemini, AI Studio, Claude, ChatGPT & DeepSeek — plus a prompt manager for any website,…
+Agent harnesses & coding agents	Governance & guard hooks	BayramAnnakov/claude-reflect	A self-learning system for Claude Code that captures corrections, positive feedback, and preferences — then syncs…
+Agent harnesses & coding agents	Governance & guard hooks	govctl-org/govctl	A governance harness for AI coding
+Agent harnesses & coding agents	Governance & guard hooks	tamaratran/fast-jev-compaction	Claude Code plugin that replaces the compaction summary with Jev decisions: every tool call and result is scored in…
+Agent harnesses & coding agents	Governance & guard hooks	waitdeadai/llm-dark-patterns	Umbrella for the LLM Dark Patterns Hooks suite — single-purpose Claude Code Stop hooks that suppress sycophancy,…
+Agent harnesses & coding agents	Governance & guard hooks	waitdeadai/no-vibes	Claude Code Stop hook that blocks false-success closeouts
+Skills, plugins & rules	Engineering skill packs	addyosmani/agent-skills	Production-grade engineering skills for AI coding agents
+Skills, plugins & rules	Engineering skill packs	affaan-m/ECC	The agent harness performance optimization system
+Skills, plugins & rules	Engineering skill packs	agentskills/agentskills	Specification and documentation for Agent Skills
+Skills, plugins & rules	Engineering skill packs	anthropics/skills	Public repository for Agent Skills
+Skills, plugins & rules	Engineering skill packs	ciembor/agent-rules-books	AGENTS.md rules / skills for AI coding agents: Codex, Cursor & Claude Code
+Skills, plugins & rules	Engineering skill packs	cursor/plugins	Cursor plugin specification and official plugins
+Skills, plugins & rules	Engineering skill packs	davila7/claude-code-templates	CLI tool for configuring and monitoring Claude Code
+Skills, plugins & rules	Engineering skill packs	DietrichGebert/ponytail	Makes your AI agent think like the laziest senior dev in the room
+Skills, plugins & rules	Engineering skill packs	Leon-Drq/openagentskill	The skill layer for AI agents: npm for AI Agent Skills
+Skills, plugins & rules	Engineering skill packs	mattpocock/skills	Skills for Real Engineers
+Skills, plugins & rules	Engineering skill packs	microsoft/SkillOpt	SkillOpt is a text-space optimizer that trains reusable natural-language skills for frozen LLM agents through…
+Skills, plugins & rules	Engineering skill packs	multica-ai/andrej-karpathy-skills	A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding…
+Skills, plugins & rules	Engineering skill packs	obra/superpowers	An agentic skills framework & software development methodology that works
+Skills, plugins & rules	Engineering skill packs	sickn33/agentic-awesome-skills	AAS Core is the local, agent-first control plane for complete catalog discovery, agent-owned selection, stack…
+Skills, plugins & rules	Engineering skill packs	vercel-labs/agent-skills	Vercel's official collection of agent skills
+Skills, plugins & rules	Engineering skill packs	sentient-agi/EvoSkill	EvoSkill — An open-source framework that automatically discovers and synthesizes reusable agent skills from failed …
+Skills, plugins & rules	Thinking, research & writing skills	199-biotechnologies/claude-deep-research-skill	Enterprise-grade deep research skill for Claude Code with 8-phase pipeline, source credibility scoring, and…
+Skills, plugins & rules	Thinking, research & writing skills	199-biotechnologies/github-optimization-skill	Turn any GitHub repo into a star-magnet landing page
+Skills, plugins & rules	Thinking, research & writing skills	blader/humanizer	Agent skill that removes signs of AI-generated writing from text
+Skills, plugins & rules	Thinking, research & writing skills	DanMcInerney/orchflows	2 skills, composable into workflows, which can then be built into more complex workflows
+Skills, plugins & rules	Thinking, research & writing skills	jordan-gibbs/hyperresearch	Convert Claude Code or Codex into the most intelligent Deep Research Agent
+Skills, plugins & rules	Thinking, research & writing skills	JuliusBrussee/caveman	🪨 why use many token when few token do trick
+Skills, plugins & rules	Thinking, research & writing skills	kyungseo/skillstead	Practical, portable skills for agentic coding workflows — clearer diagrams, checked claims, safer GitHub releases,…
+Skills, plugins & rules	Thinking, research & writing skills	petergyang/no-ai-slop	Removes 20+ patterns of AI slop from any piece of writing
+Skills, plugins & rules	Thinking, research & writing skills	tjboudreaux/cc-thinking-skills	28 eval-informed mental models and critical-thinking skills for Claude Code, GitHub Copilot, Codex, Cursor, and…
+Skills, plugins & rules	Design & diagram skills	AgriciDaniel/claude-canvas	AI-orchestrated visual production for Obsidian Canvas
+Skills, plugins & rules	Design & diagram skills	ancoleman/ai-design-components	Comprehensive UI/UX and Backend component design skills for AI-assisted development with Claude
+Skills, plugins & rules	Design & diagram skills	axtonliu/axton-obsidian-visual-skills	Visual Skills Pack for Obsidian: generate Canvas, Excalidraw, and Mermaid diagrams from text with Claude Code
+Skills, plugins & rules	Design & diagram skills	Leonxlnx/taste-skill	Taste-Skill - gives your AI good taste
+Skills, plugins & rules	Design & diagram skills	tt-a1i/archify	Agent skill for beautiful, verifiable architecture, workflow, sequence, data-flow, and lifecycle…
+Skills, plugins & rules	Design & diagram skills	VoltAgent/awesome-design-md	A collection of DESIGN.md files analysis by popular brand design systems
+Skills, plugins & rules	Design & diagram skills	wilwaldon/Claude-Code-Frontend-Design-Toolkit	Everything I've found that actually makes Claude Code output better-looking frontends
+Skills, plugins & rules	Design & diagram skills	cathrynlavery/diagram-design	Editorial diagram design for Claude Code, Codex, GitHub Copilot, Factory Droid, and Pi. 42 diagram types. Self-cont…
+Skills, plugins & rules	Domain skill packs	career-ops-hq/career-ops	Open-source AI job search agent: scan job portals, evaluate listings into a structured A-H report with a global 1-5…
+Skills, plugins & rules	Domain skill packs	cbrock84/headcount	An agent organization structured as a company — 15+ departments, 125+ skills, each independently installable, citing…
+Skills, plugins & rules	Domain skill packs	K-Dense-AI/scientific-agent-skills	Turn any AI agent into an AI Scientist
+Skills, plugins & rules	Domain skill packs	VectorSpaceLab/AREX-Skill	A Skill Library for Automated Machine Learning
+Skills, plugins & rules	Domain skill packs	vitaecontext/vitaecontext	AI agent context layer for career-related tasks
+Context, memory & code intelligence	Code graphs & semantic search	colbymchenry/codegraph	Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor, OpenCode,…
+Context, memory & code intelligence	Code graphs & semantic search	DeusData/codebase-memory-mcp	High-performance code intelligence MCP server
+Context, memory & code intelligence	Code graphs & semantic search	Egonex-AI/Understand-Anything	Graphs that teach > graphs that impress
+Context, memory & code intelligence	Code graphs & semantic search	giancarloerra/SocratiCode	Enterprise-grade (40m+ LOC) codebase intelligence, zero-setup, local & private Plugin/Skill/Extension or MCP: hybrid…
+Context, memory & code intelligence	Code graphs & semantic search	Graphify-Labs/graphify	Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph
+Context, memory & code intelligence	Code graphs & semantic search	oraios/serena	A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities - the IDE for your agent
+Context, memory & code intelligence	Code graphs & semantic search	sopaco/deepwiki-rs	Turn code into clarity
+Context, memory & code intelligence	Code graphs & semantic search	sopaco/terrain	AI-native engineering environment management that makes your codebase agent-ready
+Context, memory & code intelligence	Code graphs & semantic search	sourcegraph/zoekt	Fast trigram based code search
+Context, memory & code intelligence	Code graphs & semantic search	zvec-ai/zvec-grep	Local-first search across your workspace, built for humans and AI agents
+Context, memory & code intelligence	Memory layers	kayba-ai/agentic-context-engine	🧠 Make your agents learn from experience
+Context, memory & code intelligence	Memory layers	mem0ai/mem0	The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps
+Context, memory & code intelligence	Memory layers	rohitg00/agentmemory	#1 Persistent memory for AI coding agents based on real-world benchmarks
+Context, memory & code intelligence	Memory layers	s2b-dev/smart-second-brain	A free, open-source Obsidian plugin that makes your vault smarter: better search, an interactive knowledge graph,…
+Context, memory & code intelligence	Memory layers	semantica-agi/semantica	Graph-Native Infrastructure for Context and Accountable AI Systems
+Context, memory & code intelligence	Memory layers	thedotmack/claude-mem	Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses…
+Context, memory & code intelligence	Memory layers	undefined-ui/second-brain-os	An AI second brain that maintains itself
+Context, memory & code intelligence	Token & context compression	headroomlabs-ai/headroom	Compress tool outputs, logs, files, and RAG chunks before they reach the LLM
+Context, memory & code intelligence	Token & context compression	teamchong/pxpipe	cut Claude Code token usage by rendering text context as images
+Context, memory & code intelligence	Token & context compression	ojuschugh1/sqz	Context compression for AI coding agents: compresses tool output before it enters the model, dedups repeats to 13-t…
+Context, memory & code intelligence	Retrieval & indexing	RyanCodrai/turbovec	A vector index built on TurboQuant, written in Rust with Python bindings
+Context, memory & code intelligence	Retrieval & indexing	VectifyAI/PageIndex	📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG
+Context, memory & code intelligence	Retrieval & indexing	yifanfeng97/Hyper-Extract	Hypergraph is more powerful
+Context, memory & code intelligence	Static analysis & review	alibaba/open-code-review	Secure, fast, efficient, battle-tested at Alibaba's scale
+Context, memory & code intelligence	Static analysis & review	duriantaco/skylos	Open source local-first PR scanner that finds dead code, security bugs, secrets, quality regressions, and AI-code…
+Context, memory & code intelligence	Static analysis & review	fallow-rs/fallow	Codebase intelligence for TypeScript and JavaScript
+Context, memory & code intelligence	Static analysis & review	kucherenko/jscpd	Copy/paste detector for source code
+Context, memory & code intelligence	Static analysis & review	perplexityai/bumblebee	Read-only developer endpoint scanner for on-disk package, extension, and developer-tool metadata, built to check…
+Web & document ingestion	Scraping & browser automation	D4Vinci/Scrapling	🕷️ An adaptive Web Scraping framework that handles everything from a single request to a full-scale crawl!
+Web & document ingestion	Scraping & browser automation	firecrawl/firecrawl	🔥 Supercharge your AI agents with data from the web and beyond
+Web & document ingestion	Scraping & browser automation	firecrawl/open-lovable	🔥 Clone and recreate any website as a modern React app in seconds
+Web & document ingestion	Scraping & browser automation	Mahdisadjadi/arxivscraper	A python module to scrape arxiv.org for a date range and category
+Web & document ingestion	Scraping & browser automation	Skyvern-AI/skyvern	Automate browser based workflows with AI
+Web & document ingestion	Documents to Markdown	docling-project/docling	Get your documents ready for gen AI
+Web & document ingestion	Documents to Markdown	firecrawl/anydoc	Convert Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, and PDF to clean Markdown
+Web & document ingestion	Documents to Markdown	MarkPDFdown/markpdfdown	A high-quality PDF to Markdown tool based on large language model visual recognition
+Web & document ingestion	Documents to Markdown	Stirling-Tools/Stirling-PDF	#1 PDF Application on GitHub that lets you edit PDFs on any device anywhere
+Web & document ingestion	Generative media	danielmiessler/Fabric	Fabric is an open-source framework for augmenting humans using AI
+Web & document ingestion	Generative media	heygen-com/hyperframes	Write HTML
+AI learning & references	Guides & glossaries	anthropics/claude-cookbooks	A collection of notebooks/recipes showcasing some fun and effective ways of using Claude
+AI learning & references	Guides & glossaries	cobusgreyling/loop-engineering	Practical patterns, starters & CLI tools for loop engineering with AI coding agents
+AI learning & references	Guides & glossaries	Mathews-Tom/Agentic-Design-Patterns	Agentic Design Patterns
+AI learning & references	Guides & glossaries	mattpocock/dictionary-of-ai-coding	AI coding jargon, explained in plain English
+AI learning & references	Guides & glossaries	rohitg00/ai-engineering-from-scratch	Learn it
+AI learning & references	Guides & glossaries	shanraisshan/claude-code-best-practice	from vibe coding to agentic engineering - practice makes claude perfect
+AI learning & references	Guides & glossaries	karpathy/minbpe	Minimal, clean code for the Byte Pair Encoding (BPE) algorithm commonly used in LLM tokenization.
+AI learning & references	Awesome lists	awesome-opencode/awesome-opencode	A curated list of awesome plugins, themes, agents, projects, and resources for [https://opencode.ai](https://opencode.ai)
+AI learning & references	Awesome lists	ComposioHQ/awesome-claude-skills	A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows
+AI learning & references	Awesome lists	Prat011/awesome-llm-skills	A curated list of awesome LLM and AI Agent Skills, resources and tools for customising AI Agent workflows - that…
+AI learning & references	Awesome lists	yibie/awesome-jev	A curated list of public projects, integrations, and discussions built on Jev — TypeSafe AI's System One model for…
+Terminal & CLI	Daily-driver CLI tools	fcoury/tsql	🐘 tsql — A modern PostgreSQL and MongoDB manager TUI
+Terminal & CLI	Daily-driver CLI tools	jesseduffield/lazygit	simple terminal UI for git commands
+Terminal & CLI	Daily-driver CLI tools	junegunn/fzf	:cherry_blossom: A command-line fuzzy finder
+Terminal & CLI	Daily-driver CLI tools	nvbn/thefuck	Magnificent app which corrects your previous console command
+Terminal & CLI	Daily-driver CLI tools	sxyazi/yazi	💥 Blazing fast terminal file manager written in Rust, based on async I/O
+Terminal & CLI	Daily-driver CLI tools	yorukot/superfile	Pretty fancy and modern terminal file manager
+Terminal & CLI	Daily-driver CLI tools	yt-dlp/yt-dlp	A feature-rich command-line audio/video downloader
+Terminal & CLI	Daily-driver CLI tools	sharkdp/fd	A simple, fast and user-friendly alternative to 'find'
+Terminal & CLI	Terminals & editors	kovidgoyal/kitty	If you live in the terminal, kitty is made for you!
+Terminal & CLI	Terminals & editors	mbadolato/iTerm2-Color-Schemes	Our next-generation, interactive app is currently in beta!
+Terminal & CLI	Terminals & editors	NvChad/NvChad	Blazing fast Neovim framework providing solid defaults and a beautiful UI, enhancing your neovim experience
+Terminal & CLI	Terminals & editors	ThePrimeagen/vim-be-good	vim-be-good is a nvim plugin designed to make you better at Vim Movements
+Terminal & CLI	Terminals & editors	warpdotdev/warp	Warp is an agentic development environment, born out of the terminal
+Terminal & CLI	Terminals & editors	zerebos/ghostty-config	A beautiful config generator for Ghostty terminal
+Terminal & CLI	Terminals & editors	zellij-org/zellij	A terminal workspace with batteries included
+Terminal & CLI	Terminals & editors	Gaurav-Gosain/tuios	A terminal window manager that knows what your agents are doing. Tiling panes, workspaces, sessions that survive re…
+Terminal & CLI	TUI frameworks	charmbracelet/bubbletea	A powerful little TUI framework 🏗
+Terminal & CLI	TUI frameworks	ratatui/ratatui	A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 [https://ratatui.rs](https://ratatui.rs)
+Terminal & CLI	TUI frameworks	vadimdemedes/ink	🌈 React for interactive command-line apps
+Terminal & CLI	Learning the shell	jlevy/the-art-of-command-line	Master the command line, in one page
+Terminal & CLI	Learning the shell	phyver/GameShell	a game to learn (or teach) how to use standard commands in a Unix shell
+Terminal & CLI	Learning the shell	tiimgreen/github-cheat-sheet	A list of cool features of Git and GitHub.
+Terminal & CLI	Learning the shell	trimstray/the-book-of-secret-knowledge	A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools and more.
+Linux desktop & ricing	Hyprland & dotfiles	Aylur/dotfiles	My personal config files
+Linux desktop & ricing	Hyprland & dotfiles	end-4/dots-hyprland	Usability-first dotfiles
+Linux desktop & ricing	Hyprland & dotfiles	hyprwm/Hyprland	Hyprland is an independent, highly customizable, dynamic tiling Wayland compositor that doesn't sacrifice on its looks
+Linux desktop & ricing	Hyprland & dotfiles	koeqaife/hyprland-material-you	Dynamic and elegant desktop setup inspired by Material You, featuring auto-generated colors, fluid animations, and…
+Linux desktop & ricing	Hyprland & dotfiles	prasanthrangan/hyprdots	// Aesthetic, dynamic and minimal dots for Arch hyprland
+Linux desktop & ricing	Hyprland & dotfiles	sameemul-haque/dotfiles	✨ Hyprland + Waybar with Catppuccin theme • Arch Linux
+Linux desktop & ricing	Wayland shells	AvengeMedia/DankMaterialShell	Desktop shell for wayland compositors built with Quickshell & GO, optimized for niri, hyprland, sway, MangoWC,…
+Linux desktop & ricing	Wayland shells	AvengeMedia/dms-plugins	First party plugins for DankMaterialShell
+Linux desktop & ricing	Wayland shells	Axenide/Ax-Shell	A hackable shell for Hyprland, powered by Fabric
+Linux desktop & ricing	Wayland shells	caelestia-dots/caelestia	A fluid, morphing interface to your Linux desktop
+Linux desktop & ricing	Wayland shells	caelestia-dots/shell	A fluid, morphing shell for your Linux desktop
+Linux desktop & ricing	Wayland shells	debuggyo/Exo	A Material 3 inspired desktop shell for Niri and Hyprland created with Ignis
+Linux desktop & ricing	Wayland shells	noctalia-dev/noctalia	A sleek, customizable desktop shell crafted for Wayland
+Linux desktop & ricing	Boot, theme & browser polish	adi1090x/plymouth-themes	A huge collection (80+) of plymouth themes ported from android bootanimations
+Linux desktop & ricing	Boot, theme & browser polish	DenverCoder1/minimalistic-wallpaper-collection	Minimalistic, flat art, and colorful, digital nature wallpapers and an API for randomly selecting them
+Linux desktop & ricing	Boot, theme & browser polish	joshuablais/compline	A color palette for Deep contemplation and work
+Linux desktop & ricing	Boot, theme & browser polish	soulhotel/FF-ULTIMA	The Firefox theme with too many options
+Linux desktop & ricing	Boot, theme & browser polish	vinceliuice/grub2-themes	Modern Design theme for Grub2
+Linux desktop & ricing	Boot, theme & browser polish	zen-browser/desktop	Welcome to a calmer internet
+Windows & Android utilities	Windows	0x7c13/Notepads	A modern, lightweight text editor with a minimalist design
+Windows & Android utilities	Windows	ChrisTitusTech/winutil	Chris Titus Tech's Windows Utility - Install Programs, Tweaks, Fixes, and Updates
+Windows & Android utilities	Windows	eythaann/Seelen-UI	The Fully Customizable Desktop Environment for Windows 10/11
+Windows & Android utilities	Windows	kimlimjustin/xplorer	Xplorer, a customizable, modern file manager
+Windows & Android utilities	Windows	microsoft/fluentui-system-icons	Fluent System Icons are a collection of familiar, friendly and modern icons from Microsoft
+Windows & Android utilities	Windows	microsoft/PowerToys	Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows
+Windows & Android utilities	Windows	lively-community/lively	Free and open-source software that allows users to set animated desktop wallpapers and screensavers powered by WinUI 3
+Windows & Android utilities	Windows	srwi/EverythingToolbar	Everything integration for the Windows taskbar
+Windows & Android utilities	Windows	Tichau/FileConverter	File Converter is a very simple tool which allows you to convert and compress files using the context menu in…
+Windows & Android utilities	Android & cross-device	AndronixApp/AndronixOrigin	This is the official repository for the back end of the Andronix app 🚀
+Windows & Android utilities	Android & cross-device	anfreire/updateMe-Mobile	Android app updater (archived)
+Windows & Android utilities	Android & cross-device	cjpais/Handy	A free, open source, and extensible speech-to-text application that works completely offline
+Windows & Android utilities	Android & cross-device	deniscerri/ytdlnis	Full-featured audio/video downloader for Android using yt-dlp
+Windows & Android utilities	Android & cross-device	ExTV/Podroid	A rootless Android app that boots Alpine Linux: run containers (Podman/Docker/LXC) and GUI desktop apps
+Windows & Android utilities	Android & cross-device	Genymobile/scrcpy	Display and control your Android device
+Windows & Android utilities	Android & cross-device	localsend/localsend	An open-source cross-platform alternative to AirDrop
+Web, frontend & diagramming	Runtimes & build	denoland/deno	A modern runtime for JavaScript and TypeScript
+Web, frontend & diagramming	Runtimes & build	golang/go	The Go programming language
+Web, frontend & diagramming	Runtimes & build	oven-sh/bun	Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
+Web, frontend & diagramming	Runtimes & build	vercel-labs/scriptc	TypeScript-to-Native Compiler
+Web, frontend & diagramming	Runtimes & build	vitejs/vite	Next generation frontend tooling
+Web, frontend & diagramming	UI, motion & design systems	animate-css/animate.css	🍿 A cross-browser library of CSS animations
+Web, frontend & diagramming	UI, motion & design systems	Chainlift/liftkit	Components from design to production
+Web, frontend & diagramming	UI, motion & design systems	clauderic/dnd-kit	The modern toolkit for building drag and drop interfaces
+Web, frontend & diagramming	UI, motion & design systems	haydenbleasel/blume	The open-source docs framework for humans and agents
+Web, frontend & diagramming	UI, motion & design systems	lnkiai/m3e-canvas	Sketch Material 3 Expressive screens in the browser and turn them into vibe-coding prompts
+Web, frontend & diagramming	UI, motion & design systems	Manavarya09/design-extract	Extract any website's complete design system with one command
+Web, frontend & diagramming	UI, motion & design systems	renatoworks/3dsvg	The easiest way to turn SVGs into interactive React 3D components
+Web, frontend & diagramming	UI, motion & design systems	thesysdev/openui	The Open Standard for Generative UI
+Web, frontend & diagramming	Diagrams & canvases	devdotfast/whiteboard	open-source canvas for thoughtful software design
+Web, frontend & diagramming	Diagrams & canvases	excalidraw/excalidraw	Virtual whiteboard for sketching hand-drawn like diagrams
+Web, frontend & diagramming	Diagrams & canvases	mermaid-js/mermaid	Generation of diagrams like flowcharts or sequence diagrams from text in a similar manner as markdown
+Web, frontend & diagramming	Diagrams & canvases	tldraw/tldraw	Build infinite canvas apps in React with the tldraw SDK
+Web, frontend & diagramming	TypeScript & React learning	brillout/awesome-react-components	Curated List of React Components & Libraries
+Web, frontend & diagramming	TypeScript & React learning	enaqx/awesome-react	A collection of awesome things regarding React ecosystem
+Web, frontend & diagramming	TypeScript & React learning	mattpocock/ts-error-translator	VSCode extension to turn TypeScript errors into plain English
+Web, frontend & diagramming	TypeScript & React learning	mdn/content	The official source for MDN Web Docs content
+Web, frontend & diagramming	TypeScript & React learning	type-challenges/type-challenges	Collection of TypeScript type challenges with online judge
+CS learning & references	Courses & roadmaps	avelino/awesome-go	A curated list of awesome Go frameworks, libraries and software
+CS learning & references	Courses & roadmaps	codecrafters-io/build-your-own-x	Master programming by recreating your favorite technologies from scratch
+CS learning & references	Courses & roadmaps	ossu/computer-science	🎓 Path to a free self-taught education in Computer Science!
+CS learning & references	Courses & roadmaps	papers-we-love/papers-we-love	Papers from the computer science community to read and discuss
+CS learning & references	Courses & roadmaps	prakhar1989/awesome-courses	:books: List of awesome university courses for learning Computer Science!
+CS learning & references	Courses & roadmaps	sindresorhus/awesome	😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a…
+CS learning & references	Courses & roadmaps	sindresorhus/awesome-nodejs	:zap: Delightful Node.js packages and resources [BECAUSE OF TOO MUCH SPAM AND LOW-QUALITY SUBMISSIONS, SUBMISSIONS …
+CS learning & references	Courses & roadmaps	awesome-selfhosted/awesome-selfhosted	A list of Free Software network services and web applications which can be hosted on your own servers
+CS learning & references	Algorithms & snippets	Chalarangelo/30-seconds-of-code	Coding articles to level up your development skills
+CS learning & references	Algorithms & snippets	TheAlgorithms/Python	All Algorithms implemented in Python
+CS learning & references	Algorithms & snippets	trekhleb/javascript-algorithms	📝 Algorithms and data structures implemented in JavaScript with explanations and links to further readings
+CS learning & references	Design & best practice	ashishps1/awesome-low-level-design	Learn Low Level Design (LLD) and prepare for interviews using free resources
+CS learning & references	Design & best practice	ByteByteGoHq/system-design-101	Explain complex systems using visuals and simple terms
+CS learning & references	Design & best practice	charlax/professional-programming	A collection of learning resources for curious software engineers
+CS learning & references	Design & best practice	DovAmir/awesome-design-patterns	A curated list of software and architecture related design patterns
+CS learning & references	Design & best practice	goldbergyoni/nodebestpractices	✅ The Node.js best practices list (July 2026)
+CS learning & references	Design & best practice	kelseyhightower/nocode	The best way to write secure and reliable applications
+CS learning & references	Design & best practice	ryanmcdermott/clean-code-javascript	Clean Code concepts adapted for JavaScript
+CS learning & references	Design & best practice	binhnguyennus/awesome-scalability	The Patterns of Scalable, Reliable, and Performant Large-Scale Systems
+CS learning & references	Books	DanielRizvi/oreilly-books-collection-	O'Reilly books collection
+CS learning & references	Books	dhakalnirajan/Books-Collection	These are the collection of my books I read and my suggestions to others
+CS learning & references	Books	GSimas/iceandfire	❄️🔥Song of Ice and Fire books and audiobooks
+Miscellaneous	One-offs	karpathy/sqlitedict	Persistent dict, backed by sqlite3 and pickle, multithread-safe.
+Miscellaneous	One-offs	Contrastive-LM/CLM	Contrastive Language Models (CLM v0.1) research code
+Miscellaneous	One-offs	Open-Dev-Society/OpenStock	OpenStock is an open-source alternative to expensive market platforms. Track real-time prices, set personalized ale…
+Miscellaneous	One-offs	BraveOPotato/FckSignups	A list of tools that are open-source, in-browser, and require no-signups!
+Miscellaneous	One-offs	arsalanjabbari/Image-Steganography-LSB	Image-Steganography-LSB is a command-line application that enables users to perform steganography using the Least S…
+Miscellaneous	One-offs	TodePond/GulfOfMexico	perfect programming language

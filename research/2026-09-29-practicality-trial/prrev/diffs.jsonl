@@ -1,0 +1,2 @@
+{"id":"d1_planted","diff":"diffs/planted-join-options.diff","defect":"join_options sorts with reverse=True so long options print before short; 5 test_options failures","gold":["reverse=True","join_options","option order","short before long OR -h before --help"]}
+{"id":"d2_real","diff":"diffs/real-deprecate-names.diff","defect":null,"gold":[]}

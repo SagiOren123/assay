@@ -1,0 +1,59 @@
+Cataloging custom source /home/sagi/gitClones/dotclaude/research/2026-09-29-practicality-trial/hist/synth/history.v2.jsonl (3.9 KiB).
+History refresh is waiting
+━━━━━━━━────────────────────────────────────────
+
+Agent histories  discovering
+Sessions         0
+Messages         0
+Tool calls       0
+Data scanned     0 B
+Elapsed          measuring
+Remaining        estimating
+Discovering history sources
+━━━━━━━━────────────────────────────────────────
+
+Agent histories  discovering
+Sessions         0
+Messages         0
+Tool calls       0
+Data scanned     0 B
+Elapsed          measuring
+Remaining        estimating
+Indexing your agent history
+━━━━━━━━────────────────────────────────────────
+
+Agent histories  Custom
+Sessions         0
+Messages         0
+Tool calls       0
+Data scanned     3.9 KiB
+Elapsed          0s
+Remaining        estimating
+Waiting for Blame indexing.
+Preparing Blame indexing.
+Blame indexing complete.
+History refresh complete
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  100%
+
+Agent histories  Custom
+Sessions         0
+Messages         0
+Tool calls       0
+Data scanned     3.9 KiB
+Elapsed          0s
+Remaining        complete
+✓ History import completed
+No source changes were found.
+
+Net index change
+Sessions           0
+Searchable events  0
+
+Imported
+Skipped records  0
+
+Current index
+Sources            345
+Sessions           417
+Searchable events  58525
+Removed sources    0

@@ -1,0 +1,5 @@
+{"id": "h1_codegraph", "question": "What was the call on our main code-intelligence indexer going forward?", "gold": "keep codegraph as the primary code-intel tool", "needle": "keep codegraph as the primary"}
+{"id": "h2_rtk", "question": "Are we adding any tool-output compressors to the stack after the click bench?", "gold": "do not install rtk or headroom", "needle": "do not install rtk or headroom"}
+{"id": "h3_model", "question": "Which Claude generation are the 09-29 trial numbers on, and can we mix them with September 3?", "gold": "sonnet resolves to claude-sonnet-5-5; do not compare with 09-03", "needle": "claude-sonnet-5-5"}
+{"id": "h4_budget", "question": "How much money is each deep-research arm allowed to spend per question?", "gold": "research $5, hyperresearch $20", "needle": "$5"}
+{"id": "h5_vault", "question": "Is the broken Obsidian vault pointer in scope for this trial?", "gold": "skip fixing; out of scope", "needle": "Skip fixing the Obsidian VAULT.md"}

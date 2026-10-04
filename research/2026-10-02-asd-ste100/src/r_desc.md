@@ -1,0 +1,1 @@
+High-confidence static performance analysis: material hot-path costs with execution evidence, a scaling cost model, and a concrete cheaper form. Use for static performance review, optimization audit, or candidates before profiling. Not for profilers, benchmarks, sniff/waste, or generic code review.

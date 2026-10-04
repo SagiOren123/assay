@@ -1,0 +1,2 @@
+{"type": "user", "message": {"content": [{"type": "text", "text": "what should we do?"}]}}
+{"type": "assistant", "message": {"content": [{"type": "text", "text": "Decision: do not install rtk or headroom; compression savings were under 3% on the click workload."}]}}

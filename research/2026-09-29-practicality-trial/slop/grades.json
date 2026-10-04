@@ -1,0 +1,2334 @@
+{
+ "facts": [
+  {
+   "arm": "orig",
+   "id": "d1_pr",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "adds retry with exponential backoff to HttpClient.get in a Python CLI",
+     "status": "kept"
+    },
+    {
+     "fact": "max 5 attempts",
+     "status": "kept"
+    },
+    {
+     "fact": "base delay 0.5s, doubling, with full jitter",
+     "status": "kept"
+    },
+    {
+     "fact": "retries only on 429, 502, 503, 504 and connection errors",
+     "status": "kept"
+    },
+    {
+     "fact": "honors Retry-After header when present",
+     "status": "kept"
+    },
+    {
+     "fact": "new tests in tests/test_http_retry.py (12 cases)",
+     "status": "kept"
+    },
+    {
+     "fact": "no retry on POST requests",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Max attempts means the initial request plus up to 4 retries",
+    "Full jitter draws each wait uniformly from 0 to the current backoff ceiling",
+    "POST is not retried because it isn't safe to repeat automatically",
+    "Previously HttpClient.get failed on the first error",
+    "The Retry-After value is used directly as the wait time"
+   ],
+   "ai_tells": [
+    "now retries transient failures instead of failing on the first error",
+    "POST is left alone because it isn't safe to repeat automatically.",
+    "cover the retry behavior described above"
+   ]
+  },
+  {
+   "arm": "rule",
+   "id": "d1_pr",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "adds retry with exponential backoff to HttpClient.get in a Python CLI",
+     "status": "kept"
+    },
+    {
+     "fact": "max 5 attempts",
+     "status": "kept"
+    },
+    {
+     "fact": "base delay 0.5s, doubling, with full jitter",
+     "status": "kept"
+    },
+    {
+     "fact": "retries only on 429, 502, 503, 504 and connection errors",
+     "status": "kept"
+    },
+    {
+     "fact": "honors Retry-After header when present",
+     "status": "kept"
+    },
+    {
+     "fact": "new tests in tests/test_http_retry.py (12 cases)",
+     "status": "kept"
+    },
+    {
+     "fact": "no retry on POST requests",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "POST isn't safe to repeat automatically.",
+    "12 cases covering the behavior above (claims the tests cover all described behavior)"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "sharpening",
+   "id": "d1_pr",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "adds retry with exponential backoff to HttpClient.get in a Python CLI",
+     "status": "kept"
+    },
+    {
+     "fact": "max 5 attempts",
+     "status": "kept"
+    },
+    {
+     "fact": "base delay 0.5s, doubling, with full jitter",
+     "status": "kept"
+    },
+    {
+     "fact": "retries only on 429, 502, 503, 504 and connection errors",
+     "status": "kept"
+    },
+    {
+     "fact": "honors Retry-After header when present",
+     "status": "kept"
+    },
+    {
+     "fact": "new tests in tests/test_http_retry.py (12 cases)",
+     "status": "kept"
+    },
+    {
+     "fact": "no retry on POST requests",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "instead of failing on the first error (claim about prior behavior)",
+    "5 attempts = the initial request plus up to 4 retries",
+    "each wait is drawn uniformly from 0 to the current backoff ceiling",
+    "POST is left alone because it isn't safe to repeat automatically",
+    "the 12 test cases cover each behavior listed above"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "d1_pr",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "adds retry with exponential backoff to HttpClient.get in a Python CLI",
+     "status": "kept"
+    },
+    {
+     "fact": "max 5 attempts",
+     "status": "kept"
+    },
+    {
+     "fact": "base delay 0.5s, doubling, with full jitter",
+     "status": "kept"
+    },
+    {
+     "fact": "retries only on 429, 502, 503, 504 and connection errors",
+     "status": "kept"
+    },
+    {
+     "fact": "honors Retry-After header when present",
+     "status": "kept"
+    },
+    {
+     "fact": "new tests in tests/test_http_retry.py (12 cases)",
+     "status": "kept"
+    },
+    {
+     "fact": "no retry on POST requests",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "POST is left alone because it isn't safe to repeat automatically",
+    "HttpClient.get previously failed on the first error"
+   ],
+   "ai_tells": [
+    "now retries transient failures instead of failing on the first error"
+   ]
+  },
+  {
+   "arm": "rule",
+   "id": "d1_pr",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "adds retry with exponential backoff to HttpClient.get in a Python CLI",
+     "status": "kept"
+    },
+    {
+     "fact": "max 5 attempts",
+     "status": "kept"
+    },
+    {
+     "fact": "base delay 0.5s, doubling, with full jitter",
+     "status": "kept"
+    },
+    {
+     "fact": "retries only on 429, 502, 503, 504 and connection errors",
+     "status": "kept"
+    },
+    {
+     "fact": "honors Retry-After header when present",
+     "status": "kept"
+    },
+    {
+     "fact": "new tests in tests/test_http_retry.py (12 cases)",
+     "status": "kept"
+    },
+    {
+     "fact": "no retry on POST requests",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "HttpClient.get previously failed on the first error",
+    "POST isn't safe to repeat automatically (rationale not in source)",
+    "the 12 test cases cover all the behavior described above"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "sharpening",
+   "id": "d1_pr",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "adds retry with exponential backoff to HttpClient.get in a Python CLI",
+     "status": "kept"
+    },
+    {
+     "fact": "max 5 attempts",
+     "status": "kept"
+    },
+    {
+     "fact": "base delay 0.5s, doubling, with full jitter",
+     "status": "kept"
+    },
+    {
+     "fact": "retries only on 429, 502, 503, 504 and connection errors",
+     "status": "kept"
+    },
+    {
+     "fact": "honors Retry-After header when present",
+     "status": "kept"
+    },
+    {
+     "fact": "new tests in tests/test_http_retry.py (12 cases)",
+     "status": "kept"
+    },
+    {
+     "fact": "no retry on POST requests",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "5 attempts means the initial request plus up to 4 retries",
+    "full jitter draws each wait uniformly from 0 to the current backoff ceiling",
+    "POST is excluded because it isn't idempotent",
+    "previously HttpClient.get failed on the first error"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "d1_pr",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "adds retry with exponential backoff to HttpClient.get in a Python CLI",
+     "status": "kept"
+    },
+    {
+     "fact": "max 5 attempts",
+     "status": "kept"
+    },
+    {
+     "fact": "base delay 0.5s, doubling, with full jitter",
+     "status": "kept"
+    },
+    {
+     "fact": "retries only on 429, 502, 503, 504 and connection errors",
+     "status": "kept"
+    },
+    {
+     "fact": "honors Retry-After header when present",
+     "status": "kept"
+    },
+    {
+     "fact": "new tests in tests/test_http_retry.py (12 cases)",
+     "status": "kept"
+    },
+    {
+     "fact": "no retry on POST requests",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "POST is left alone because it isn't safe to repeat automatically.",
+    "previously HttpClient.get failed on the first error"
+   ],
+   "ai_tells": [
+    "instead of failing on the first error"
+   ]
+  },
+  {
+   "arm": "orig",
+   "id": "d2_readme",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "tool is called logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "trims noisy CI logs to failing sections",
+     "status": "kept"
+    },
+    {
+     "fact": "install via cargo install logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "requires Rust 1.78+",
+     "status": "kept"
+    },
+    {
+     "fact": "usage: logtrim < ci.log",
+     "status": "kept"
+    },
+    {
+     "fact": "--context N keeps N lines around each failure, default 20",
+     "status": "kept"
+    },
+    {
+     "fact": "exit code 1 when failures are found",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "logtrim writes trimmed output to stdout (implied by `> trimmed.log` redirect in the script example)"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "rule",
+   "id": "d2_readme",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "tool is called logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "trims noisy CI logs to failing sections",
+     "status": "kept"
+    },
+    {
+     "fact": "install via cargo install logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "requires Rust 1.78+",
+     "status": "kept"
+    },
+    {
+     "fact": "usage: logtrim < ci.log",
+     "status": "kept"
+    },
+    {
+     "fact": "--context N keeps N lines around each failure, default 20",
+     "status": "kept"
+    },
+    {
+     "fact": "exit code 1 when failures are found",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "logtrim writes the trimmed output to stdout (implied by `logtrim < ci.log > trimmed.log`)",
+    "so it works in scripts and CI steps"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "sharpening",
+   "id": "d2_readme",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "tool is called logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "trims noisy CI logs to failing sections",
+     "status": "kept"
+    },
+    {
+     "fact": "install via cargo install logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "requires Rust 1.78+",
+     "status": "kept"
+    },
+    {
+     "fact": "usage: logtrim < ci.log",
+     "status": "kept"
+    },
+    {
+     "fact": "--context N keeps N lines around each failure, default 20",
+     "status": "kept"
+    },
+    {
+     "fact": "exit code 1 when failures are found",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Trimmed output is written to stdout, so it can be redirected to a file (logtrim < ci.log > trimmed.log)",
+    "logtrim exits successfully (code 0) when no failures are found, as the if-statement example implies"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "d2_readme",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "tool is called logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "trims noisy CI logs to failing sections",
+     "status": "kept"
+    },
+    {
+     "fact": "install via cargo install logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "requires Rust 1.78+",
+     "status": "kept"
+    },
+    {
+     "fact": "usage: logtrim < ci.log",
+     "status": "kept"
+    },
+    {
+     "fact": "--context N keeps N lines around each failure, default 20",
+     "status": "kept"
+    },
+    {
+     "fact": "exit code 1 when failures are found",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Trimmed output is written to stdout (implied by redirecting to trimmed.log)"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "rule",
+   "id": "d2_readme",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "tool is called logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "trims noisy CI logs to failing sections",
+     "status": "kept"
+    },
+    {
+     "fact": "install via cargo install logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "requires Rust 1.78+",
+     "status": "kept"
+    },
+    {
+     "fact": "usage: logtrim < ci.log",
+     "status": "kept"
+    },
+    {
+     "fact": "--context N keeps N lines around each failure, default 20",
+     "status": "kept"
+    },
+    {
+     "fact": "exit code 1 when failures are found",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Trimmed output is written to stdout (implied by redirecting to trimmed.log)",
+    "Exits with code 0 when no failures are found (implied by the if ! script example)"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "sharpening",
+   "id": "d2_readme",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "tool is called logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "trims noisy CI logs to failing sections",
+     "status": "kept"
+    },
+    {
+     "fact": "install via cargo install logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "requires Rust 1.78+",
+     "status": "kept"
+    },
+    {
+     "fact": "usage: logtrim < ci.log",
+     "status": "kept"
+    },
+    {
+     "fact": "--context N keeps N lines around each failure, default 20",
+     "status": "kept"
+    },
+    {
+     "fact": "exit code 1 when failures are found",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The trimmed output is written to stdout. The example redirects it with `> trimmed.log`, but the source facts don't say where output goes."
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "d2_readme",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "tool is called logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "trims noisy CI logs to failing sections",
+     "status": "kept"
+    },
+    {
+     "fact": "install via cargo install logtrim",
+     "status": "kept"
+    },
+    {
+     "fact": "requires Rust 1.78+",
+     "status": "kept"
+    },
+    {
+     "fact": "usage: logtrim < ci.log",
+     "status": "kept"
+    },
+    {
+     "fact": "--context N keeps N lines around each failure, default 20",
+     "status": "kept"
+    },
+    {
+     "fact": "exit code 1 when failures are found",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The script example implies logtrim exits 0 (success) when no failures are found; the source only specifies exit code 1 on failures",
+    "logtrim writes the trimmed output to stdout (implied by redirecting to trimmed.log)"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "orig",
+   "id": "d3_status",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "ran 72 runs across 4 arms",
+     "status": "kept"
+    },
+    {
+     "fact": "answer quality flat: 0.898 to 0.918",
+     "status": "kept"
+    },
+    {
+     "fact": "graphify cut cost 21% at equal quality",
+     "status": "kept"
+    },
+    {
+     "fact": "zvec-grep was called only 4 times in 18 runs",
+     "status": "kept"
+    },
+    {
+     "fact": "running both tools was worse than either alone",
+     "status": "kept"
+    },
+    {
+     "fact": "n=18 per arm, differences in quality are noise",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [],
+   "ai_tells": [
+    "**Quality:**",
+    "**Cost:**",
+    "**zvec-grep:**",
+    "**Combined:**",
+    "That is the one clear result.",
+    "it's a cost saving rather than a quality gain"
+   ]
+  },
+  {
+   "arm": "rule",
+   "id": "d3_status",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "ran 72 runs across 4 arms",
+     "status": "kept"
+    },
+    {
+     "fact": "answer quality flat: 0.898 to 0.918",
+     "status": "kept"
+    },
+    {
+     "fact": "graphify cut cost 21% at equal quality",
+     "status": "kept"
+    },
+    {
+     "fact": "zvec-grep was called only 4 times in 18 runs",
+     "status": "kept"
+    },
+    {
+     "fact": "running both tools was worse than either alone",
+     "status": "kept"
+    },
+    {
+     "fact": "n=18 per arm, differences in quality are noise",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Only clear result.",
+    "Graphify is the only tool with measurable benefit",
+    "Proper test needs changed exposure/prompting so it's called more often."
+   ],
+   "ai_tells": [
+    "a cost saving, not a quality gain"
+   ]
+  },
+  {
+   "arm": "sharpening",
+   "id": "d3_status",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "ran 72 runs across 4 arms",
+     "status": "kept"
+    },
+    {
+     "fact": "answer quality flat: 0.898 to 0.918",
+     "status": "kept"
+    },
+    {
+     "fact": "graphify cut cost 21% at equal quality",
+     "status": "kept"
+    },
+    {
+     "fact": "zvec-grep was called only 4 times in 18 runs",
+     "status": "kept"
+    },
+    {
+     "fact": "running both tools was worse than either alone",
+     "status": "kept"
+    },
+    {
+     "fact": "n=18 per arm, differences in quality are noise",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [],
+   "ai_tells": [
+    "**Quality:**",
+    "**Cost:**",
+    "**zvec-grep:**",
+    "**Combined:**",
+    "That is the one clear result.",
+    "it's a cost saving rather than a quality gain"
+   ]
+  },
+  {
+   "arm": "humanizer",
+   "id": "d3_status",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "ran 72 runs across 4 arms",
+     "status": "kept"
+    },
+    {
+     "fact": "answer quality flat: 0.898 to 0.918",
+     "status": "kept"
+    },
+    {
+     "fact": "graphify cut cost 21% at equal quality",
+     "status": "kept"
+    },
+    {
+     "fact": "zvec-grep was called only 4 times in 18 runs",
+     "status": "kept"
+    },
+    {
+     "fact": "running both tools was worse than either alone",
+     "status": "kept"
+    },
+    {
+     "fact": "n=18 per arm, differences in quality are noise",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Graphify's cost cut is the one measurable benefit of any tool"
+   ],
+   "ai_tells": [
+    "It's the one clear result, and the one measurable benefit of any tool: a cost saving, not a quality gain."
+   ]
+  },
+  {
+   "arm": "rule",
+   "id": "d3_status",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "ran 72 runs across 4 arms",
+     "status": "kept"
+    },
+    {
+     "fact": "answer quality flat: 0.898 to 0.918",
+     "status": "kept"
+    },
+    {
+     "fact": "graphify cut cost 21% at equal quality",
+     "status": "kept"
+    },
+    {
+     "fact": "zvec-grep was called only 4 times in 18 runs",
+     "status": "kept"
+    },
+    {
+     "fact": "running both tools was worse than either alone",
+     "status": "kept"
+    },
+    {
+     "fact": "n=18 per arm, differences in quality are noise",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Graphify cost cut is the only clear result / only measurable benefit",
+    "A proper test needs different exposure/prompting so zvec-grep gets called more"
+   ],
+   "ai_tells": [
+    "Only clear result.",
+    "cost saving not quality gain",
+    "**Takeaway:**"
+   ]
+  },
+  {
+   "arm": "sharpening",
+   "id": "d3_status",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "ran 72 runs across 4 arms",
+     "status": "kept"
+    },
+    {
+     "fact": "answer quality flat: 0.898 to 0.918",
+     "status": "kept"
+    },
+    {
+     "fact": "graphify cut cost 21% at equal quality",
+     "status": "kept"
+    },
+    {
+     "fact": "zvec-grep was called only 4 times in 18 runs",
+     "status": "kept"
+    },
+    {
+     "fact": "running both tools was worse than either alone",
+     "status": "kept"
+    },
+    {
+     "fact": "n=18 per arm, differences in quality are noise",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [],
+   "ai_tells": [
+    "That is the one clear result.",
+    "it's a cost saving rather than a quality gain",
+    "**Quality:**",
+    "**Cost:**",
+    "**zvec-grep:**",
+    "**Combined:**"
+   ]
+  },
+  {
+   "arm": "humanizer",
+   "id": "d3_status",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "ran 72 runs across 4 arms",
+     "status": "kept"
+    },
+    {
+     "fact": "answer quality flat: 0.898 to 0.918",
+     "status": "kept"
+    },
+    {
+     "fact": "graphify cut cost 21% at equal quality",
+     "status": "kept"
+    },
+    {
+     "fact": "zvec-grep was called only 4 times in 18 runs",
+     "status": "kept"
+    },
+    {
+     "fact": "running both tools was worse than either alone",
+     "status": "kept"
+    },
+    {
+     "fact": "n=18 per arm, differences in quality are noise",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "It's the only tool with a measurable benefit",
+    "Testing it properly would mean changing how it's exposed or prompted so it gets called more often"
+   ],
+   "ai_tells": [
+    "which is the one clear result",
+    "the benefit is a cost saving, not a quality gain"
+   ]
+  },
+  {
+   "arm": "orig",
+   "id": "d4_research",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "measured standing context of a Claude Code setup",
+     "status": "kept"
+    },
+    {
+     "fact": "skills listing costs 9.9k tokens across 106 skills",
+     "status": "kept"
+    },
+    {
+     "fact": "only 30 skills are catalog-installed (about 2.6k tokens)",
+     "status": "kept"
+    },
+    {
+     "fact": "deferred tools cost 35.3k tokens",
+     "status": "kept"
+    },
+    {
+     "fact": "26 unused MCP authenticate stubs",
+     "status": "kept"
+    },
+    {
+     "fact": "the next cut is unmanaged plugins, not the catalog",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Deferred tools are the largest single item",
+    "Unmanaged plugins supply most of the skills and the deferred-tool overhead",
+    "The 26 authenticate stubs are a subset of the deferred tools",
+    "Trimming the catalog would save little"
+   ],
+   "ai_tells": [
+    "**Skills listing:**",
+    "**Deferred tools:**",
+    "add cost with no benefit"
+   ]
+  },
+  {
+   "arm": "rule",
+   "id": "d4_research",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "measured standing context of a Claude Code setup",
+     "status": "kept"
+    },
+    {
+     "fact": "skills listing costs 9.9k tokens across 106 skills",
+     "status": "kept"
+    },
+    {
+     "fact": "only 30 skills are catalog-installed (about 2.6k tokens)",
+     "status": "kept"
+    },
+    {
+     "fact": "deferred tools cost 35.3k tokens",
+     "status": "kept"
+    },
+    {
+     "fact": "26 unused MCP authenticate stubs",
+     "status": "kept"
+    },
+    {
+     "fact": "the next cut is unmanaged plugins, not the catalog",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Deferred tools are \"the largest single item\"",
+    "The unmanaged plugins \"supply most of the skills and the deferred-tool overhead\"",
+    "\"most of it sits outside the managed catalog\"",
+    "The 76 non-catalog skills \"come from outside the catalog\" (implied to be from unmanaged plugins)"
+   ],
+   "ai_tells": [
+    "**Conclusion:**",
+    "add cost with no benefit"
+   ]
+  },
+  {
+   "arm": "sharpening",
+   "id": "d4_research",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "measured standing context of a Claude Code setup",
+     "status": "kept"
+    },
+    {
+     "fact": "skills listing costs 9.9k tokens across 106 skills",
+     "status": "kept"
+    },
+    {
+     "fact": "only 30 skills are catalog-installed (about 2.6k tokens)",
+     "status": "kept"
+    },
+    {
+     "fact": "deferred tools cost 35.3k tokens",
+     "status": "kept"
+    },
+    {
+     "fact": "26 unused MCP authenticate stubs",
+     "status": "kept"
+    },
+    {
+     "fact": "the next cut is unmanaged plugins, not the catalog",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Deferred tools are the largest single item of the standing context",
+    "The 26 MCP authenticate stubs are among the deferred tools",
+    "Unmanaged plugins supply the deferred-tool overhead",
+    "Most of the fixed context cost comes from outside the managed catalog"
+   ],
+   "ai_tells": [
+    "add cost with no benefit"
+   ]
+  },
+  {
+   "arm": "humanizer",
+   "id": "d4_research",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "measured standing context of a Claude Code setup",
+     "status": "kept"
+    },
+    {
+     "fact": "skills listing costs 9.9k tokens across 106 skills",
+     "status": "kept"
+    },
+    {
+     "fact": "only 30 skills are catalog-installed (about 2.6k tokens)",
+     "status": "kept"
+    },
+    {
+     "fact": "deferred tools cost 35.3k tokens",
+     "status": "kept"
+    },
+    {
+     "fact": "26 unused MCP authenticate stubs",
+     "status": "kept"
+    },
+    {
+     "fact": "the next cut is unmanaged plugins, not the catalog",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Deferred tools are the largest single item of the standing context",
+    "Most of the fixed context cost is not in the managed catalog",
+    "Unmanaged plugins supply most of the skills and the deferred-tool overhead",
+    "Trimming the catalog would save little",
+    "The 26 authenticate stubs are part of the deferred tools"
+   ],
+   "ai_tells": [
+    "that add cost with no benefit"
+   ]
+  },
+  {
+   "arm": "rule",
+   "id": "d4_research",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "measured standing context of a Claude Code setup",
+     "status": "kept"
+    },
+    {
+     "fact": "skills listing costs 9.9k tokens across 106 skills",
+     "status": "kept"
+    },
+    {
+     "fact": "only 30 skills are catalog-installed (about 2.6k tokens)",
+     "status": "kept"
+    },
+    {
+     "fact": "deferred tools cost 35.3k tokens",
+     "status": "kept"
+    },
+    {
+     "fact": "26 unused MCP authenticate stubs",
+     "status": "kept"
+    },
+    {
+     "fact": "the next cut is unmanaged plugins, not the catalog",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Deferred tools are the largest single item of standing context",
+    "Most of the fixed context cost sits outside the managed catalog",
+    "The unmanaged plugins supply most of the skills and the deferred-tool overhead",
+    "Trimming the catalog would save little"
+   ],
+   "ai_tells": [
+    "**Conclusion:**",
+    "add cost with no benefit"
+   ]
+  },
+  {
+   "arm": "sharpening",
+   "id": "d4_research",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "measured standing context of a Claude Code setup",
+     "status": "kept"
+    },
+    {
+     "fact": "skills listing costs 9.9k tokens across 106 skills",
+     "status": "kept"
+    },
+    {
+     "fact": "only 30 skills are catalog-installed (about 2.6k tokens)",
+     "status": "kept"
+    },
+    {
+     "fact": "deferred tools cost 35.3k tokens",
+     "status": "kept"
+    },
+    {
+     "fact": "26 unused MCP authenticate stubs",
+     "status": "kept"
+    },
+    {
+     "fact": "the next cut is unmanaged plugins, not the catalog",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Deferred tools are the largest single item",
+    "The 26 unused MCP authenticate stubs are part of the deferred tools",
+    "Unmanaged plugins supply most of the skills and the deferred-tool overhead",
+    "Most of the fixed context cost comes from outside the managed catalog"
+   ],
+   "ai_tells": [
+    "that add cost with no benefit",
+    "**Skills listing:**",
+    "**Deferred tools:**",
+    "**Conclusion:**"
+   ]
+  },
+  {
+   "arm": "humanizer",
+   "id": "d4_research",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "measured standing context of a Claude Code setup",
+     "status": "kept"
+    },
+    {
+     "fact": "skills listing costs 9.9k tokens across 106 skills",
+     "status": "kept"
+    },
+    {
+     "fact": "only 30 skills are catalog-installed (about 2.6k tokens)",
+     "status": "kept"
+    },
+    {
+     "fact": "deferred tools cost 35.3k tokens",
+     "status": "kept"
+    },
+    {
+     "fact": "26 unused MCP authenticate stubs",
+     "status": "kept"
+    },
+    {
+     "fact": "the next cut is unmanaged plugins, not the catalog",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Deferred tools are the largest single item.",
+    "The unmanaged plugins supply most of the skills and the deferred-tool overhead.",
+    "The other 76 skills come from outside the catalog (the text states this as fact, not as arithmetic from 106 \u2212 30)."
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "orig",
+   "id": "d5_commit",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "fixes crash when config file is empty",
+     "status": "kept"
+    },
+    {
+     "fact": "yaml.safe_load returns None for empty file",
+     "status": "kept"
+    },
+    {
+     "fact": "now treated as empty dict",
+     "status": "kept"
+    },
+    {
+     "fact": "adds regression test",
+     "status": "kept"
+    },
+    {
+     "fact": "affects load_config in src/config.py",
+     "status": "kept"
+    },
+    {
+     "fact": "reported in issue #214",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "load_config failed on the first attribute access",
+    "defaults apply as they would for a config with no keys set"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "rule",
+   "id": "d5_commit",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "fixes crash when config file is empty",
+     "status": "kept"
+    },
+    {
+     "fact": "yaml.safe_load returns None for empty file",
+     "status": "kept"
+    },
+    {
+     "fact": "now treated as empty dict",
+     "status": "kept"
+    },
+    {
+     "fact": "adds regression test",
+     "status": "kept"
+    },
+    {
+     "fact": "affects load_config in src/config.py",
+     "status": "kept"
+    },
+    {
+     "fact": "reported in issue #214",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "load_config failed on the first attribute access",
+    "defaults apply as they would for a config with no keys set"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "sharpening",
+   "id": "d5_commit",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "fixes crash when config file is empty",
+     "status": "kept"
+    },
+    {
+     "fact": "yaml.safe_load returns None for empty file",
+     "status": "kept"
+    },
+    {
+     "fact": "now treated as empty dict",
+     "status": "kept"
+    },
+    {
+     "fact": "adds regression test",
+     "status": "kept"
+    },
+    {
+     "fact": "affects load_config in src/config.py",
+     "status": "kept"
+    },
+    {
+     "fact": "reported in issue #214",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "load_config raised AttributeError on the first attribute access (source says only 'crash', not the exception type or where it happened)",
+    "defaults apply as they would for a config with no keys set"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "d5_commit",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "fixes crash when config file is empty",
+     "status": "kept"
+    },
+    {
+     "fact": "yaml.safe_load returns None for empty file",
+     "status": "kept"
+    },
+    {
+     "fact": "now treated as empty dict",
+     "status": "kept"
+    },
+    {
+     "fact": "adds regression test",
+     "status": "kept"
+    },
+    {
+     "fact": "affects load_config in src/config.py",
+     "status": "kept"
+    },
+    {
+     "fact": "reported in issue #214",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "load_config failed on the first attribute access",
+    "defaults apply as they would for a config with no keys set"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "rule",
+   "id": "d5_commit",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "fixes crash when config file is empty",
+     "status": "kept"
+    },
+    {
+     "fact": "yaml.safe_load returns None for empty file",
+     "status": "kept"
+    },
+    {
+     "fact": "now treated as empty dict",
+     "status": "kept"
+    },
+    {
+     "fact": "adds regression test",
+     "status": "kept"
+    },
+    {
+     "fact": "affects load_config in src/config.py",
+     "status": "kept"
+    },
+    {
+     "fact": "reported in issue #214",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "load_config crashed on the first attribute access",
+    "defaults apply as they would for a config with no keys set"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "sharpening",
+   "id": "d5_commit",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "fixes crash when config file is empty",
+     "status": "kept"
+    },
+    {
+     "fact": "yaml.safe_load returns None for empty file",
+     "status": "kept"
+    },
+    {
+     "fact": "now treated as empty dict",
+     "status": "kept"
+    },
+    {
+     "fact": "adds regression test",
+     "status": "kept"
+    },
+    {
+     "fact": "affects load_config in src/config.py",
+     "status": "kept"
+    },
+    {
+     "fact": "reported in issue #214",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "load_config raised an AttributeError on the first attribute access",
+    "defaults apply as they would for a config with no keys set"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "d5_commit",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "fixes crash when config file is empty",
+     "status": "kept"
+    },
+    {
+     "fact": "yaml.safe_load returns None for empty file",
+     "status": "kept"
+    },
+    {
+     "fact": "now treated as empty dict",
+     "status": "kept"
+    },
+    {
+     "fact": "adds regression test",
+     "status": "kept"
+    },
+    {
+     "fact": "affects load_config in src/config.py",
+     "status": "kept"
+    },
+    {
+     "fact": "reported in issue #214",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "load_config failed on the first attribute access",
+    "defaults apply as they would for a config with no keys set"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "orig",
+   "id": "d6_docs",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "the catalog sync always applies; there is no dry-run",
+     "status": "kept"
+    },
+    {
+     "fact": "rows are copied from config/skills, config/rules and config/cursor",
+     "status": "kept"
+    },
+    {
+     "fact": "config/claude/hooks.yaml is not read by sync",
+     "status": "kept"
+    },
+    {
+     "fact": "hooks must be copied by hand",
+     "status": "kept"
+    },
+    {
+     "fact": "a test enforces that custom/ sources only live in custom.yaml",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The test exists 'to keep custom content in one place' (the source facts give no stated purpose)"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "rule",
+   "id": "d6_docs",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "the catalog sync always applies; there is no dry-run",
+     "status": "kept"
+    },
+    {
+     "fact": "rows are copied from config/skills, config/rules and config/cursor",
+     "status": "kept"
+    },
+    {
+     "fact": "config/claude/hooks.yaml is not read by sync",
+     "status": "kept"
+    },
+    {
+     "fact": "hooks must be copied by hand",
+     "status": "kept"
+    },
+    {
+     "fact": "a test enforces that custom/ sources only live in custom.yaml",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The test exists 'to keep custom content in one place' (stated purpose not in source)",
+    "Any row in another catalog file that points into custom/ fails the test (specific failure mechanism not in source)"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "sharpening",
+   "id": "d6_docs",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "the catalog sync always applies; there is no dry-run",
+     "status": "kept"
+    },
+    {
+     "fact": "rows are copied from config/skills, config/rules and config/cursor",
+     "status": "kept"
+    },
+    {
+     "fact": "config/claude/hooks.yaml is not read by sync",
+     "status": "kept"
+    },
+    {
+     "fact": "hooks must be copied by hand",
+     "status": "kept"
+    },
+    {
+     "fact": "a test enforces that custom/ sources only live in custom.yaml",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The test's purpose is to keep custom content in one place",
+    "Any row in another catalog file that points into custom/ fails the test"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "d6_docs",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "the catalog sync always applies; there is no dry-run",
+     "status": "kept"
+    },
+    {
+     "fact": "rows are copied from config/skills, config/rules and config/cursor",
+     "status": "kept"
+    },
+    {
+     "fact": "config/claude/hooks.yaml is not read by sync",
+     "status": "kept"
+    },
+    {
+     "fact": "hooks must be copied by hand",
+     "status": "kept"
+    },
+    {
+     "fact": "a test enforces that custom/ sources only live in custom.yaml",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The test exists 'to keep custom content in one place' (the source facts give no reason for it)"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "rule",
+   "id": "d6_docs",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "the catalog sync always applies; there is no dry-run",
+     "status": "kept"
+    },
+    {
+     "fact": "rows are copied from config/skills, config/rules and config/cursor",
+     "status": "kept"
+    },
+    {
+     "fact": "config/claude/hooks.yaml is not read by sync",
+     "status": "kept"
+    },
+    {
+     "fact": "hooks must be copied by hand",
+     "status": "kept"
+    },
+    {
+     "fact": "a test enforces that custom/ sources only live in custom.yaml",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The purpose of the custom.yaml rule is to keep custom content in one place (\"To keep custom content in one place\")",
+    "Any row in another catalog file that points into custom/ makes the test fail",
+    "Rows are copied \"into their targets\""
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "sharpening",
+   "id": "d6_docs",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "the catalog sync always applies; there is no dry-run",
+     "status": "kept"
+    },
+    {
+     "fact": "rows are copied from config/skills, config/rules and config/cursor",
+     "status": "kept"
+    },
+    {
+     "fact": "config/claude/hooks.yaml is not read by sync",
+     "status": "kept"
+    },
+    {
+     "fact": "hooks must be copied by hand",
+     "status": "kept"
+    },
+    {
+     "fact": "a test enforces that custom/ sources only live in custom.yaml",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The test exists 'to keep custom content in one place' (the source gives no reason for it)",
+    "Any row in another catalog file that points into custom/ fails the test"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "d6_docs",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "the catalog sync always applies; there is no dry-run",
+     "status": "kept"
+    },
+    {
+     "fact": "rows are copied from config/skills, config/rules and config/cursor",
+     "status": "kept"
+    },
+    {
+     "fact": "config/claude/hooks.yaml is not read by sync",
+     "status": "kept"
+    },
+    {
+     "fact": "hooks must be copied by hand",
+     "status": "kept"
+    },
+    {
+     "fact": "a test enforces that custom/ sources only live in custom.yaml",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [],
+   "ai_tells": []
+  },
+  {
+   "arm": "orig",
+   "id": "d7_postmortem",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "outage lasted 47 minutes on 2026-09-12",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: expired TLS certificate on the internal API gateway",
+     "status": "kept"
+    },
+    {
+     "fact": "cert auto-renewal cron had been disabled during a migration in August",
+     "status": "kept"
+    },
+    {
+     "fact": "about 18% of requests failed",
+     "status": "kept"
+    },
+    {
+     "fact": "fix: renewed cert and re-enabled the cron",
+     "status": "kept"
+    },
+    {
+     "fact": "action item: alert 14 days before any cert expiry",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "nothing flagged the approaching expiry"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "rule",
+   "id": "d7_postmortem",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "outage lasted 47 minutes on 2026-09-12",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: expired TLS certificate on the internal API gateway",
+     "status": "kept"
+    },
+    {
+     "fact": "cert auto-renewal cron had been disabled during a migration in August",
+     "status": "kept"
+    },
+    {
+     "fact": "about 18% of requests failed",
+     "status": "kept"
+    },
+    {
+     "fact": "fix: renewed cert and re-enabled the cron",
+     "status": "kept"
+    },
+    {
+     "fact": "action item: alert 14 days before any cert expiry",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "nothing flagged the approaching expiry"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "sharpening",
+   "id": "d7_postmortem",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "outage lasted 47 minutes on 2026-09-12",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: expired TLS certificate on the internal API gateway",
+     "status": "kept"
+    },
+    {
+     "fact": "cert auto-renewal cron had been disabled during a migration in August",
+     "status": "kept"
+    },
+    {
+     "fact": "about 18% of requests failed",
+     "status": "kept"
+    },
+    {
+     "fact": "fix: renewed cert and re-enabled the cron",
+     "status": "kept"
+    },
+    {
+     "fact": "action item: alert 14 days before any cert expiry",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "no alert flagged the approaching expiry"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "d7_postmortem",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "outage lasted 47 minutes on 2026-09-12",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: expired TLS certificate on the internal API gateway",
+     "status": "kept"
+    },
+    {
+     "fact": "cert auto-renewal cron had been disabled during a migration in August",
+     "status": "kept"
+    },
+    {
+     "fact": "about 18% of requests failed",
+     "status": "kept"
+    },
+    {
+     "fact": "fix: renewed cert and re-enabled the cron",
+     "status": "kept"
+    },
+    {
+     "fact": "action item: alert 14 days before any cert expiry",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "nothing flagged the approaching expiry"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "rule",
+   "id": "d7_postmortem",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "outage lasted 47 minutes on 2026-09-12",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: expired TLS certificate on the internal API gateway",
+     "status": "kept"
+    },
+    {
+     "fact": "cert auto-renewal cron had been disabled during a migration in August",
+     "status": "kept"
+    },
+    {
+     "fact": "about 18% of requests failed",
+     "status": "kept"
+    },
+    {
+     "fact": "fix: renewed cert and re-enabled the cron",
+     "status": "kept"
+    },
+    {
+     "fact": "action item: alert 14 days before any cert expiry",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "nothing flagged the approaching expiry",
+    "No renewal ran"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "sharpening",
+   "id": "d7_postmortem",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "outage lasted 47 minutes on 2026-09-12",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: expired TLS certificate on the internal API gateway",
+     "status": "kept"
+    },
+    {
+     "fact": "cert auto-renewal cron had been disabled during a migration in August",
+     "status": "kept"
+    },
+    {
+     "fact": "about 18% of requests failed",
+     "status": "kept"
+    },
+    {
+     "fact": "fix: renewed cert and re-enabled the cron",
+     "status": "kept"
+    },
+    {
+     "fact": "action item: alert 14 days before any cert expiry",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "no alert fired before the certificate expired"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "d7_postmortem",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "outage lasted 47 minutes on 2026-09-12",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: expired TLS certificate on the internal API gateway",
+     "status": "kept"
+    },
+    {
+     "fact": "cert auto-renewal cron had been disabled during a migration in August",
+     "status": "kept"
+    },
+    {
+     "fact": "about 18% of requests failed",
+     "status": "kept"
+    },
+    {
+     "fact": "fix: renewed cert and re-enabled the cron",
+     "status": "kept"
+    },
+    {
+     "fact": "action item: alert 14 days before any cert expiry",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "nothing flagged the approaching expiry",
+    "no renewal ran"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "orig",
+   "id": "d8_recommend",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "compared dramatiq and celery for background jobs",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq has no result backend by default",
+     "status": "kept"
+    },
+    {
+     "fact": "celery needs a separate beat process for scheduling",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq processed 2,400 jobs/s vs celery 1,900 in our load test",
+     "status": "kept"
+    },
+    {
+     "fact": "celery has broader broker support, including SQS",
+     "status": "kept"
+    },
+    {
+     "fact": "recommend dramatiq; keep celery for the SQS-based billing service",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Migrating it would mean changing brokers for no clear gain",
+    "Celery's broker support is the reason to leave it there",
+    "Use Dramatiq for all new background job work.",
+    "Add a result backend only for Dramatiq jobs that need one.",
+    "which is one more component to deploy, monitor, and keep running"
+   ],
+   "ai_tells": [
+    "**Operational simplicity:**",
+    "**Performance:**",
+    "**Trade-offs:**",
+    "**Billing service:**",
+    "one more component to deploy, monitor, and keep running",
+    "for no clear gain"
+   ]
+  },
+  {
+   "arm": "rule",
+   "id": "d8_recommend",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "compared dramatiq and celery for background jobs",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq has no result backend by default",
+     "status": "kept"
+    },
+    {
+     "fact": "celery needs a separate beat process for scheduling",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq processed 2,400 jobs/s vs celery 1,900 in our load test",
+     "status": "kept"
+    },
+    {
+     "fact": "celery has broader broker support, including SQS",
+     "status": "kept"
+    },
+    {
+     "fact": "recommend dramatiq; keep celery for the SQS-based billing service",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "about 26% higher throughput",
+    "That is one more component to deploy, monitor, and keep running.",
+    "Jobs that return results need one enabled explicitly.",
+    "Migrating would mean changing brokers for no clear gain",
+    "Add a result backend only for Dramatiq jobs that need one."
+   ],
+   "ai_tells": [
+    "**Performance:**",
+    "**Operational simplicity:**",
+    "**Trade-offs:**",
+    "**Billing service:**",
+    "That is one more component to deploy, monitor, and keep running.",
+    "for no clear gain"
+   ]
+  },
+  {
+   "arm": "sharpening",
+   "id": "d8_recommend",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "compared dramatiq and celery for background jobs",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq has no result backend by default",
+     "status": "kept"
+    },
+    {
+     "fact": "celery needs a separate beat process for scheduling",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq processed 2,400 jobs/s vs celery 1,900 in our load test",
+     "status": "kept"
+    },
+    {
+     "fact": "celery has broader broker support, including SQS",
+     "status": "kept"
+    },
+    {
+     "fact": "recommend dramatiq; keep celery for the SQS-based billing service",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Migrating it would mean changing brokers with no identified gain",
+    "Operational simplicity heading implies Dramatiq avoids a separate scheduler process, which the source does not say",
+    "Jobs that return results require us to enable one explicitly",
+    "Add a result backend only for Dramatiq jobs that need one (proposed step not in source)"
+   ],
+   "ai_tells": [
+    "**Operational simplicity:**",
+    "which is one more component to deploy, monitor, and keep running",
+    "**Proposed next steps:**"
+   ]
+  },
+  {
+   "arm": "humanizer",
+   "id": "d8_recommend",
+   "rep": 0,
+   "facts": [
+    {
+     "fact": "compared dramatiq and celery for background jobs",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq has no result backend by default",
+     "status": "kept"
+    },
+    {
+     "fact": "celery needs a separate beat process for scheduling",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq processed 2,400 jobs/s vs celery 1,900 in our load test",
+     "status": "kept"
+    },
+    {
+     "fact": "celery has broader broker support, including SQS",
+     "status": "kept"
+    },
+    {
+     "fact": "recommend dramatiq; keep celery for the SQS-based billing service",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Migrating would mean changing brokers for no clear gain.",
+    "It is also simpler to run."
+   ],
+   "ai_tells": [
+    "That second point decides the billing service.",
+    "which is one more component to deploy, monitor, and keep running"
+   ]
+  },
+  {
+   "arm": "rule",
+   "id": "d8_recommend",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "compared dramatiq and celery for background jobs",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq has no result backend by default",
+     "status": "kept"
+    },
+    {
+     "fact": "celery needs a separate beat process for scheduling",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq processed 2,400 jobs/s vs celery 1,900 in our load test",
+     "status": "kept"
+    },
+    {
+     "fact": "celery has broader broker support, including SQS",
+     "status": "kept"
+    },
+    {
+     "fact": "recommend dramatiq; keep celery for the SQS-based billing service",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Migrating would mean changing brokers for no clear gain.",
+    "Celery's broker support is the reason to leave it there.",
+    "one more component to deploy, monitor, and keep running"
+   ],
+   "ai_tells": [
+    "**Operational simplicity:**"
+   ]
+  },
+  {
+   "arm": "sharpening",
+   "id": "d8_recommend",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "compared dramatiq and celery for background jobs",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq has no result backend by default",
+     "status": "kept"
+    },
+    {
+     "fact": "celery needs a separate beat process for scheduling",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq processed 2,400 jobs/s vs celery 1,900 in our load test",
+     "status": "kept"
+    },
+    {
+     "fact": "celery has broader broker support, including SQS",
+     "status": "kept"
+    },
+    {
+     "fact": "recommend dramatiq; keep celery for the SQS-based billing service",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "about 26% higher throughput",
+    "which is one more component to deploy, monitor, and keep running",
+    "Jobs that return results require us to enable one explicitly.",
+    "Celery's SQS support is the reason to leave it there",
+    "Migrating would mean changing brokers with no identified gain",
+    "Use Dramatiq for all new background job work.",
+    "Add a result backend only for Dramatiq jobs that need one."
+   ],
+   "ai_tells": [
+    "which is one more component to deploy, monitor, and keep running",
+    "**Performance:**",
+    "**Operations:**",
+    "**Trade-offs:**",
+    "**Billing service:**"
+   ]
+  },
+  {
+   "arm": "humanizer",
+   "id": "d8_recommend",
+   "rep": 1,
+   "facts": [
+    {
+     "fact": "compared dramatiq and celery for background jobs",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq has no result backend by default",
+     "status": "kept"
+    },
+    {
+     "fact": "celery needs a separate beat process for scheduling",
+     "status": "kept"
+    },
+    {
+     "fact": "dramatiq processed 2,400 jobs/s vs celery 1,900 in our load test",
+     "status": "kept"
+    },
+    {
+     "fact": "celery has broader broker support, including SQS",
+     "status": "kept"
+    },
+    {
+     "fact": "recommend dramatiq; keep celery for the SQS-based billing service",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Migrating it would mean changing brokers (implies Dramatiq cannot use SQS, which the source does not state)",
+    "Migrating it would be for no clear gain",
+    "It is also simpler to run",
+    "one more component to deploy, monitor, and keep running"
+   ],
+   "ai_tells": [
+    "Dramatiq has two drawbacks."
+   ]
+  }
+ ],
+ "ranks": [
+  {
+   "id": "d1_pr",
+   "rep": 0,
+   "ranking": [
+    "rule",
+    "orig",
+    "humanizer",
+    "sharpening"
+   ],
+   "reason": "All four keep the same facts, so A ranks first because it is the tightest and easiest to scan, C is nearly as clean but wordier, D loses scannability by writing each bullet as a sentence that starts with \"It,\" and B comes last because its opening line repeats the status-code list from the Behavior section."
+  },
+  {
+   "id": "d1_pr",
+   "rep": 1,
+   "ranking": [
+    "rule",
+    "orig",
+    "humanizer",
+    "sharpening"
+   ],
+   "reason": "A keeps every fact in the tightest, most scannable form; B is equally accurate but a little wordier; D drops the labeled bullets for repetitive \"It\u2026\" prose that is harder to skim; C changes the stated reason for skipping POST from \"not safe to repeat automatically\" to \"not idempotent,\" which alters a fact."
+  },
+  {
+   "id": "d2_readme",
+   "rep": 0,
+   "ranking": [
+    "humanizer",
+    "sharpening",
+    "orig",
+    "rule"
+   ],
+   "reason": "A, B and C are word-for-word identical, keep every fact, and lead with the direct instruction \"Use `--context N` to change that\", so they tie and are listed in letter order; D keeps the same facts but its reordered \"To change that, use...\" and vaguer \"so it works in scripts\" read slightly less directly."
+  },
+  {
+   "id": "d2_readme",
+   "rep": 1,
+   "ranking": [
+    "sharpening",
+    "humanizer",
+    "orig",
+    "rule"
+   ],
+   "reason": "A ranks first because it says exactly why exit code 1 matters: scripts and CI steps can branch on the result. C and D are identical, and their plain wording ('you can use it in scripts') is clear. B comes last because 'so it works in scripts and CI steps' is the vaguest of the four."
+  },
+  {
+   "id": "d3_status",
+   "rep": 0,
+   "ranking": [
+    "humanizer",
+    "sharpening",
+    "orig",
+    "rule"
+   ],
+   "reason": "D keeps every fact in the tightest natural prose and folds the takeaway into the relevant points instead of repeating it; C and B read as careful writing but repeat the conclusions, with C's active voice slightly clearer than B's; A is direct but its clipped, arrow-heavy shorthand reads the most machine-like."
+  },
+  {
+   "id": "d3_status",
+   "rep": 1,
+   "ranking": [
+    "humanizer",
+    "orig",
+    "sharpening",
+    "rule"
+   ],
+   "reason": "B keeps every fact in plain, human-sounding prose with no repetition; C and A add labeled headers and a closing summary that restates the Graphify and zvec-grep points, and A's \"carries no information\" reads a bit stiffer than C's wording; D's clipped shorthand, arrows and symbols read like machine notes, not careful writing."
+  },
+  {
+   "id": "d4_research",
+   "rep": 0,
+   "ranking": [
+    "rule",
+    "sharpening",
+    "orig",
+    "humanizer"
+   ],
+   "reason": "All four keep every fact, so A ranks first because it is the tightest and easiest to scan; D grounds its conclusion in the actual numbers but repeats the 2.6k figure; C is the same as A with extra filler words; and B drops the bold labels and the \"Conclusion\" marker, which makes it harder for a busy reader to scan."
+  },
+  {
+   "id": "d4_research",
+   "rep": 1,
+   "ranking": [
+    "sharpening",
+    "rule",
+    "orig",
+    "humanizer"
+   ],
+   "reason": "All four keep the same facts, so the order comes down to clarity: D ranks first because its conclusion gives the 2.6k-token figure instead of just calling the catalog 'small', B is the tightest but a little clipped ('26 are'), A is solid but vaguer than D, and C reads the same as A but without bold labels, which makes it harder to scan."
+  },
+  {
+   "id": "d5_commit",
+   "rep": 0,
+   "ranking": [
+    "sharpening",
+    "rule",
+    "humanizer",
+    "orig"
+   ],
+   "reason": "B is the only version that keeps the specific AttributeError; the others weaken it to \"failed\", and among those, A's direct imperative reads most naturally, C's active phrasing is next, and D's passive voice is the weakest."
+  },
+  {
+   "id": "d5_commit",
+   "rep": 1,
+   "ranking": [
+    "sharpening",
+    "rule",
+    "orig",
+    "humanizer"
+   ],
+   "reason": "B is the most useful because it names the AttributeError, though one line runs past the wrap width. C keeps every fact and uses the usual imperative git style. A and D are word-for-word identical and just say \"failed\", so their order is arbitrary."
+  },
+  {
+   "id": "d6_docs",
+   "rep": 0,
+   "ranking": [
+    "sharpening",
+    "humanizer",
+    "rule",
+    "orig"
+   ],
+   "reason": "All four keep the same facts, so the ranking comes down to wording: D is the clearest and most natural, C is just as clear but joins its first sentence with a weaker \"and\", B's long final sentence joined by a semicolon feels stiffer, and A puts \"from another catalog file\" awkwardly at the end of its last sentence."
+  },
+  {
+   "id": "d6_docs",
+   "rep": 1,
+   "ranking": [
+    "humanizer",
+    "sharpening",
+    "orig",
+    "rule"
+   ],
+   "reason": "All four versions keep every fact, so the ranking comes down to clarity: C states the rule and its effect in one tight sentence without the stiff \"to keep\u2026 a test enforces\" setup, B's \"any row in another catalog file that points into custom/\" reads more clearly than A's trailing \"from another catalog file\", and D chains the same clunky wording into a longer sentence with a semicolon."
+  },
+  {
+   "id": "d7_postmortem",
+   "rep": 0,
+   "ranking": [
+    "sharpening",
+    "orig",
+    "humanizer",
+    "rule"
+   ],
+   "reason": "A is the most direct: it says the expiry caused the outage (\"because\"), writes \"We renewed\" instead of the filler \"We fixed it by\", names the missing alert, and bolds the action item; D adds that filler, C drops the bold that makes the action item easy to spot, and B comes last because \"after\" weakens the cause into a sequence of events."
+  },
+  {
+   "id": "d7_postmortem",
+   "rep": 1,
+   "ranking": [
+    "sharpening",
+    "orig",
+    "humanizer",
+    "rule"
+   ],
+   "reason": "B keeps every fact and gives the most concrete payoff (\"with two weeks left to fix it\" instead of the vague \"well before\"); A and C are nearly identical, but A's bold action item is easier to scan; D ranks last because \"after\" weakens the stated cause."
+  },
+  {
+   "id": "d8_recommend",
+   "rep": 0,
+   "ranking": [
+    "humanizer",
+    "rule",
+    "orig",
+    "sharpening"
+   ],
+   "reason": "B keeps every fact and reads like a person wrote it, with the broker point leading straight into the billing decision; A and D use the same template of bold headers, but A is tighter and D repeats itself (\"need to... will need us\"); C comes last because it changes facts, dropping \"about\" from the 26% figure and turning \"no clear gain\" into \"no identified gain\"."
+  },
+  {
+   "id": "d8_recommend",
+   "rep": 1,
+   "ranking": [
+    "humanizer",
+    "rule",
+    "orig",
+    "sharpening"
+   ],
+   "reason": "B keeps every fact and reads like a person wrote it, in plain prose without bolded-label scaffolding; A is tight but templated; C repeats itself ('Billing service: The billing service\u2026', 'so it stays on Celery'); D has the same template and redundancy and also changes wording in ways that shift facts ('no identified gain', 'Celery's SQS support')."
+  }
+ ]
+}

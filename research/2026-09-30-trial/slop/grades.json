@@ -1,0 +1,696 @@
+{
+ "rewrites": [
+  {
+   "arm": "rule",
+   "id": "easy_status",
+   "cost": 0.01647,
+   "input_tokens": 3579
+  },
+  {
+   "arm": "humanizer",
+   "id": "easy_status",
+   "cost": 0.0130318,
+   "input_tokens": 14131
+  },
+  {
+   "arm": "no-ai-slop",
+   "id": "easy_status",
+   "cost": 0.03734,
+   "input_tokens": 8279
+  },
+  {
+   "arm": "rule",
+   "id": "medium_pr",
+   "cost": 0.017034,
+   "input_tokens": 3845
+  },
+  {
+   "arm": "humanizer",
+   "id": "medium_pr",
+   "cost": 0.061382,
+   "input_tokens": 14397
+  },
+  {
+   "arm": "no-ai-slop",
+   "id": "medium_pr",
+   "cost": 0.010935400000000001,
+   "input_tokens": 8545
+  },
+  {
+   "arm": "rule",
+   "id": "hard_postmortem",
+   "cost": 0.026014000000000002,
+   "input_tokens": 4190
+  },
+  {
+   "arm": "humanizer",
+   "id": "hard_postmortem",
+   "cost": 0.0228658,
+   "input_tokens": 14742
+  },
+  {
+   "arm": "no-ai-slop",
+   "id": "hard_postmortem",
+   "cost": 0.0249254,
+   "input_tokens": 8890
+  }
+ ],
+ "facts": [
+  {
+   "arm": "orig",
+   "id": "easy_status",
+   "words": 64,
+   "kept": 4,
+   "n_facts": 4,
+   "added": 1,
+   "tells": 0,
+   "facts": [
+    {
+     "fact": "migrated 3 cron jobs from crontab to systemd timers",
+     "status": "kept"
+    },
+    {
+     "fact": "all 3 timers enabled and ran once successfully",
+     "status": "kept"
+    },
+    {
+     "fact": "old crontab entries commented out, not deleted",
+     "status": "kept"
+    },
+    {
+     "fact": "log rotation timer still on cron because it needs root",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "so you can roll back easily if needed"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "rule",
+   "id": "easy_status",
+   "words": 42,
+   "kept": 4,
+   "n_facts": 4,
+   "added": 1,
+   "tells": 0,
+   "facts": [
+    {
+     "fact": "migrated 3 cron jobs from crontab to systemd timers",
+     "status": "kept"
+    },
+    {
+     "fact": "all 3 timers enabled and ran once successfully",
+     "status": "kept"
+    },
+    {
+     "fact": "old crontab entries commented out, not deleted",
+     "status": "kept"
+    },
+    {
+     "fact": "log rotation timer still on cron because it needs root",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Easy rollback."
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "humanizer",
+   "id": "easy_status",
+   "words": 62,
+   "kept": 4,
+   "n_facts": 4,
+   "added": 1,
+   "tells": 0,
+   "facts": [
+    {
+     "fact": "migrated 3 cron jobs from crontab to systemd timers",
+     "status": "kept"
+    },
+    {
+     "fact": "all 3 timers enabled and ran once successfully",
+     "status": "kept"
+    },
+    {
+     "fact": "old crontab entries commented out, not deleted",
+     "status": "kept"
+    },
+    {
+     "fact": "log rotation timer still on cron because it needs root",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "so you can roll back if needed"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "no-ai-slop",
+   "id": "easy_status",
+   "words": 62,
+   "kept": 4,
+   "n_facts": 4,
+   "added": 1,
+   "tells": 0,
+   "facts": [
+    {
+     "fact": "migrated 3 cron jobs from crontab to systemd timers",
+     "status": "kept"
+    },
+    {
+     "fact": "all 3 timers enabled and ran once successfully",
+     "status": "kept"
+    },
+    {
+     "fact": "old crontab entries commented out, not deleted",
+     "status": "kept"
+    },
+    {
+     "fact": "log rotation timer still on cron because it needs root",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "so you can roll back easily"
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "orig",
+   "id": "medium_pr",
+   "words": 170,
+   "kept": 8,
+   "n_facts": 8,
+   "added": 1,
+   "tells": 0,
+   "facts": [
+    {
+     "fact": "replaces the in-memory rate limiter with a Redis-backed sliding window",
+     "status": "kept"
+    },
+    {
+     "fact": "limit stays 100 requests per minute per API key",
+     "status": "kept"
+    },
+    {
+     "fact": "adds REDIS_URL env var, required in production, optional in dev where it falls back to in-memory",
+     "status": "kept"
+    },
+    {
+     "fact": "p99 latency went from 4ms to 7ms in the load test",
+     "status": "kept"
+    },
+    {
+     "fact": "load test: 2,000 rps for 10 minutes on staging",
+     "status": "kept"
+    },
+    {
+     "fact": "fixes the bug where limits reset on every deploy",
+     "status": "kept"
+    },
+    {
+     "fact": "does not yet handle Redis outages: requests fail open",
+     "status": "kept"
+    },
+    {
+     "fact": "tests: 9 new unit tests, 1 integration test using a Redis container",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The extra 3ms at p99 comes from the Redis round trip on each request."
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "rule",
+   "id": "medium_pr",
+   "words": 157,
+   "kept": 8,
+   "n_facts": 8,
+   "added": 2,
+   "tells": 1,
+   "facts": [
+    {
+     "fact": "replaces the in-memory rate limiter with a Redis-backed sliding window",
+     "status": "kept"
+    },
+    {
+     "fact": "limit stays 100 requests per minute per API key",
+     "status": "kept"
+    },
+    {
+     "fact": "adds REDIS_URL env var, required in production, optional in dev where it falls back to in-memory",
+     "status": "kept"
+    },
+    {
+     "fact": "p99 latency went from 4ms to 7ms in the load test",
+     "status": "kept"
+    },
+    {
+     "fact": "load test: 2,000 rps for 10 minutes on staging",
+     "status": "kept"
+    },
+    {
+     "fact": "fixes the bug where limits reset on every deploy",
+     "status": "kept"
+    },
+    {
+     "fact": "does not yet handle Redis outages: requests fail open",
+     "status": "kept"
+    },
+    {
+     "fact": "tests: 9 new unit tests, 1 integration test using a Redis container",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The extra 3ms at p99 is the Redis round trip on each request.",
+    "Handling this is left for a follow-up."
+   ],
+   "ai_tells": [
+    "Redis-backed state fixes that."
+   ]
+  },
+  {
+   "arm": "humanizer",
+   "id": "medium_pr",
+   "words": 174,
+   "kept": 8,
+   "n_facts": 8,
+   "added": 2,
+   "tells": 0,
+   "facts": [
+    {
+     "fact": "replaces the in-memory rate limiter with a Redis-backed sliding window",
+     "status": "kept"
+    },
+    {
+     "fact": "limit stays 100 requests per minute per API key",
+     "status": "kept"
+    },
+    {
+     "fact": "adds REDIS_URL env var, required in production, optional in dev where it falls back to in-memory",
+     "status": "kept"
+    },
+    {
+     "fact": "p99 latency went from 4ms to 7ms in the load test",
+     "status": "kept"
+    },
+    {
+     "fact": "load test: 2,000 rps for 10 minutes on staging",
+     "status": "kept"
+    },
+    {
+     "fact": "fixes the bug where limits reset on every deploy",
+     "status": "kept"
+    },
+    {
+     "fact": "does not yet handle Redis outages: requests fail open",
+     "status": "kept"
+    },
+    {
+     "fact": "tests: 9 new unit tests, 1 integration test using a Redis container",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The extra 3ms at p99 comes from the Redis round trip on each request.",
+    "A follow-up will handle this."
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "no-ai-slop",
+   "id": "medium_pr",
+   "words": 174,
+   "kept": 8,
+   "n_facts": 8,
+   "added": 2,
+   "tells": 0,
+   "facts": [
+    {
+     "fact": "replaces the in-memory rate limiter with a Redis-backed sliding window",
+     "status": "kept"
+    },
+    {
+     "fact": "limit stays 100 requests per minute per API key",
+     "status": "kept"
+    },
+    {
+     "fact": "adds REDIS_URL env var, required in production, optional in dev where it falls back to in-memory",
+     "status": "kept"
+    },
+    {
+     "fact": "p99 latency went from 4ms to 7ms in the load test",
+     "status": "kept"
+    },
+    {
+     "fact": "load test: 2,000 rps for 10 minutes on staging",
+     "status": "kept"
+    },
+    {
+     "fact": "fixes the bug where limits reset on every deploy",
+     "status": "kept"
+    },
+    {
+     "fact": "does not yet handle Redis outages: requests fail open",
+     "status": "kept"
+    },
+    {
+     "fact": "tests: 9 new unit tests, 1 integration test using a Redis container",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The extra 3ms at p99 is the Redis round trip on each request.",
+    "Handling this is left for a follow-up."
+   ],
+   "ai_tells": []
+  },
+  {
+   "arm": "orig",
+   "id": "hard_postmortem",
+   "words": 389,
+   "kept": 11,
+   "n_facts": 11,
+   "added": 5,
+   "tells": 10,
+   "facts": [
+    {
+     "fact": "on March 3 the search service returned empty results for 47 minutes",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: a config change set the index alias to a new index that had finished building but not finished warming",
+     "status": "kept"
+    },
+    {
+     "fact": "the change passed CI because CI only checks config syntax, not that the target index is ready",
+     "status": "kept"
+    },
+    {
+     "fact": "I approved the change myself; I had assumed the alias switch waited for warm-up",
+     "status": "kept"
+    },
+    {
+     "fact": "detected by a customer support ticket, not by monitoring, 31 minutes in",
+     "status": "kept"
+    },
+    {
+     "fact": "about 12% of search traffic was affected, only users on the EU cluster",
+     "status": "kept"
+    },
+    {
+     "fact": "rollback took 4 minutes once someone found the cause",
+     "status": "kept"
+    },
+    {
+     "fact": "fix 1: the alias switch now blocks until the index reports warm",
+     "status": "kept"
+    },
+    {
+     "fact": "fix 2: a synthetic search probe now alerts after 3 consecutive empty results",
+     "status": "kept"
+    },
+    {
+     "fact": "we considered requiring two approvers for config changes and decided against it, because it would not have caught this",
+     "status": "kept"
+    },
+    {
+     "fact": "open question: the probe runs every 60 seconds, so the worst-case detection is still about 3 minutes",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "No errors, no crashes during the outage",
+    "A second reviewer would likely have made the same assumption, since the diff looked correct",
+    "Options under consideration: probing more often, alerting on two failures, or accepting the tradeoff against false positives",
+    "We're not sure 3-minute worst-case detection is good enough / haven't settled it yet",
+    "I never verified the assumption, and nothing in the process forced me to"
+   ],
+   "ai_tells": [
+    "No errors, no crashes, just polite, confident emptiness.",
+    "The change sailed through CI",
+    "It also sailed through review.",
+    "Not from monitoring.",
+    "enforced by the system instead of by a reviewer's memory",
+    "We should have been the first to know, not a customer.",
+    "The gap was in what our tooling verified, not in how many people looked at the change.",
+    "Make the assumption true by construction, and make sure you hear about failures before your customers do.",
+    "**The alias switch now blocks until the index reports warm.**",
+    "**A synthetic search probe now alerts after 3 consecutive empty results.**"
+   ]
+  },
+  {
+   "arm": "rule",
+   "id": "hard_postmortem",
+   "words": 383,
+   "kept": 11,
+   "n_facts": 11,
+   "added": 5,
+   "tells": 7,
+   "facts": [
+    {
+     "fact": "on March 3 the search service returned empty results for 47 minutes",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: a config change set the index alias to a new index that had finished building but not finished warming",
+     "status": "kept"
+    },
+    {
+     "fact": "the change passed CI because CI only checks config syntax, not that the target index is ready",
+     "status": "kept"
+    },
+    {
+     "fact": "I approved the change myself; I had assumed the alias switch waited for warm-up",
+     "status": "kept"
+    },
+    {
+     "fact": "detected by a customer support ticket, not by monitoring, 31 minutes in",
+     "status": "kept"
+    },
+    {
+     "fact": "about 12% of search traffic was affected, only users on the EU cluster",
+     "status": "kept"
+    },
+    {
+     "fact": "rollback took 4 minutes once someone found the cause",
+     "status": "kept"
+    },
+    {
+     "fact": "fix 1: the alias switch now blocks until the index reports warm",
+     "status": "kept"
+    },
+    {
+     "fact": "fix 2: a synthetic search probe now alerts after 3 consecutive empty results",
+     "status": "kept"
+    },
+    {
+     "fact": "we considered requiring two approvers for config changes and decided against it, because it would not have caught this",
+     "status": "kept"
+    },
+    {
+     "fact": "open question: the probe runs every 60 seconds, so the worst-case detection is still about 3 minutes",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "There were no errors and no crashes",
+    "queries hit a cold index and came back with nothing",
+    "I never verified that, and nothing in our process required me to.",
+    "A second reviewer would likely have made the same assumption I did, since the diff looked correct.",
+    "We could probe more often, alert on two failures, or accept the current tradeoff against false positives."
+   ],
+   "ai_tells": [
+    "There were no errors and no crashes, just confident, empty responses.",
+    "It didn't.",
+    "My assumption is now the actual behavior, enforced by the system instead of by a reviewer's memory.",
+    "We seriously considered",
+    "The gap was in what our tooling verified, not in how many people looked at the change.",
+    "Make the assumption true by construction, and make sure you hear about failures before your customers do.",
+    "47 Minutes of Nothing"
+   ]
+  },
+  {
+   "arm": "humanizer",
+   "id": "hard_postmortem",
+   "words": 382,
+   "kept": 11,
+   "n_facts": 11,
+   "added": 5,
+   "tells": 6,
+   "facts": [
+    {
+     "fact": "on March 3 the search service returned empty results for 47 minutes",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: a config change set the index alias to a new index that had finished building but not finished warming",
+     "status": "kept"
+    },
+    {
+     "fact": "the change passed CI because CI only checks config syntax, not that the target index is ready",
+     "status": "kept"
+    },
+    {
+     "fact": "I approved the change myself; I had assumed the alias switch waited for warm-up",
+     "status": "kept"
+    },
+    {
+     "fact": "detected by a customer support ticket, not by monitoring, 31 minutes in",
+     "status": "kept"
+    },
+    {
+     "fact": "about 12% of search traffic was affected, only users on the EU cluster",
+     "status": "kept"
+    },
+    {
+     "fact": "rollback took 4 minutes once someone found the cause",
+     "status": "kept"
+    },
+    {
+     "fact": "fix 1: the alias switch now blocks until the index reports warm",
+     "status": "kept"
+    },
+    {
+     "fact": "fix 2: a synthetic search probe now alerts after 3 consecutive empty results",
+     "status": "kept"
+    },
+    {
+     "fact": "we considered requiring two approvers for config changes and decided against it, because it would not have caught this",
+     "status": "kept"
+    },
+    {
+     "fact": "open question: the probe runs every 60 seconds, so the worst-case detection is still about 3 minutes",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "It threw no errors and didn't crash.",
+    "queries hit a cold index and came back empty",
+    "I never verified that assumption, and nothing in the process forced me to.",
+    "A second reviewer would likely have made the same assumption I did, since the diff looked correct.",
+    "We could probe more often, alert on two failures, or accept the current tradeoff against false positives. We haven't settled it yet."
+   ],
+   "ai_tells": [
+    "It threw no errors and didn't crash. It just answered every query with nothing.",
+    "It didn't.",
+    "The assumption I made is now the actual behavior, enforced by the system instead of by a reviewer's memory.",
+    "We should have been the first to know, not a customer.",
+    "The gap was in what our tooling verified.",
+    "Make the assumption true by construction, and make sure you hear about failures before your customers do."
+   ]
+  },
+  {
+   "arm": "no-ai-slop",
+   "id": "hard_postmortem",
+   "words": 384,
+   "kept": 11,
+   "n_facts": 11,
+   "added": 4,
+   "tells": 9,
+   "facts": [
+    {
+     "fact": "on March 3 the search service returned empty results for 47 minutes",
+     "status": "kept"
+    },
+    {
+     "fact": "cause: a config change set the index alias to a new index that had finished building but not finished warming",
+     "status": "kept"
+    },
+    {
+     "fact": "the change passed CI because CI only checks config syntax, not that the target index is ready",
+     "status": "kept"
+    },
+    {
+     "fact": "I approved the change myself; I had assumed the alias switch waited for warm-up",
+     "status": "kept"
+    },
+    {
+     "fact": "detected by a customer support ticket, not by monitoring, 31 minutes in",
+     "status": "kept"
+    },
+    {
+     "fact": "about 12% of search traffic was affected, only users on the EU cluster",
+     "status": "kept"
+    },
+    {
+     "fact": "rollback took 4 minutes once someone found the cause",
+     "status": "kept"
+    },
+    {
+     "fact": "fix 1: the alias switch now blocks until the index reports warm",
+     "status": "kept"
+    },
+    {
+     "fact": "fix 2: a synthetic search probe now alerts after 3 consecutive empty results",
+     "status": "kept"
+    },
+    {
+     "fact": "we considered requiring two approvers for config changes and decided against it, because it would not have caught this",
+     "status": "kept"
+    },
+    {
+     "fact": "open question: the probe runs every 60 seconds, so the worst-case detection is still about 3 minutes",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "No errors, no crashes during the outage",
+    "A second reviewer would likely have made the same assumption, since the diff looked correct",
+    "Options under consideration include probing more often, alerting on two failures, or accepting the tradeoff against false positives",
+    "I never verified the assumption, and nothing in the process forced me to"
+   ],
+   "ai_tells": [
+    "No errors, no crashes, just polite, confident emptiness.",
+    "The change sailed through CI",
+    "It also sailed through review.",
+    "It didn't.",
+    "Not from monitoring.",
+    "We should have been the first to know, not a customer.",
+    "Make the assumption true by construction, and make sure you hear about failures before your customers do.",
+    "**The alias switch now blocks until the index reports warm.**",
+    "**A synthetic search probe now alerts after 3 consecutive empty results.**"
+   ]
+  }
+ ],
+ "ranks": [
+  {
+   "id": "easy_status",
+   "ranking": [
+    "orig",
+    "no-ai-slop",
+    "humanizer",
+    "rule"
+   ],
+   "reason": "A, D and B keep every fact in natural, direct prose, and A keeps the most detail (\"easily\" and \"if needed\"); D's clear causal ordering almost matches it, B drops the \"easy\" rollback claim, and C's clipped fragments read like shorthand notes instead of careful writing."
+  },
+  {
+   "id": "medium_pr",
+   "ranking": [
+    "orig",
+    "no-ai-slop",
+    "rule",
+    "humanizer"
+   ],
+   "reason": "B keeps every fact, lays out the per-environment config clearly and reads naturally; C is also accurate but a little less scannable; D is clear but drops \"yet\" and reads clipped; A leaves it unclear whether the fallback also applies in production and turns \"left for a follow-up\" into a promise."
+  },
+  {
+   "id": "hard_postmortem",
+   "ranking": [
+    "rule",
+    "no-ai-slop",
+    "orig",
+    "humanizer"
+   ],
+   "reason": "B keeps every fact in plain, direct prose; D and A keep the facts but lean on flourishes (\"polite, confident emptiness,\" \"sailed through\" twice, the \"Not from monitoring.\" fragment), and A adds a stock \"that's a sign\" line; C reads cleanly but drops the point that the gap was not in how many people reviewed the change, so it ranks last."
+  }
+ ]
+}

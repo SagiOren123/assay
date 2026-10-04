@@ -1,0 +1,11 @@
+[prompt/r1_sqlite_wal] exit=0 err=false $0.1152146 turns=5
+[research/r1_sqlite_wal] exit=0 err=false $0.35469870000000003 turns=4
+err=false $0.35469870000000003 turns=1
+[prompt/r2_pep703] exit=0 err=false $0.1688716 turns=6
+[research/r2_pep703] exit=0 err=false $0.7864981 turns=4
+err=false $0.7864981 turns=1
+[prompt/r3_early_hints] exit=0 err=false $0.1603078 turns=6
+[research/r3_early_hints] exit=0 err=false $0.7124344 turns=4
+[prompt/r4_mcp_transports] exit=0 err=false $0.1974322 turns=7
+[research/r4_mcp_transports] exit=0 err=false $0.34030309999999997 turns=4
+err=false $0.34030309999999997 turns=1

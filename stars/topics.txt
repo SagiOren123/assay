@@ -1,0 +1,32 @@
+# Discovery topics: a repo's GitHub topics are matched against these.
+# Seeded from your stars' topics (count = how many stars carry it). Edit freely.
+claude-code  # 41
+ai  # 30
+ai-agents  # 28
+llm  # 24
+codex  # 23
+claude  # 22
+cli  # 21
+mcp  # 20
+developer-tools  # 19
+agent-skills  # 18
+awesome-list  # 17
+awesome  # 14
+terminal  # 14
+anthropic  # 14
+cursor  # 12
+agent  # 11
+hyprland  # 10
+skills  # 9
+claude-skills  # 8
+rag  # 8
+agents  # 8
+rice  # 8
+computer-science  # 7
+tui  # 7
+wayland  # 7
+dotfiles  # 7
+coding-agents  # 6
+mcp-server  # 6
+knowledge-graph  # 6
+automation  # 6

@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Check research run folders against research/CONTRACT.md, Part A.
+
+Checks presence, not truth: a run can pass with false claims. Truth is the
+second-agent QA statement's job (CONTRACT.md A4).
+"""
+
+import argparse
+import re
+import sys
+from datetime import datetime
+from pathlib import Path
+
+VERSION = "check-run 0.1 (contract v0.1)"
+EX_USAGE = 64
+
+HEADER = ("Status", "Date", "Run by", "Contract", "Type")
+# Element -> regex matched against headings ("## Verdict") or bold labels ("**Verdict.**").
+ELEMENTS = {
+    "question": r"question",
+    "verdict": r"verdict|decision",
+    "method": r"method",
+    "caveats": r"unverified|caveat",
+    "reproduce": r"reproduc(e|ing)\b",
+}
+ISO = r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d"
+# "Skipped: reproduce — no computation, the verdict is a reading of one spec" (reason required).
+SKIP = re.compile(r"(?mi)^\**Skipped:?\**\s*([a-z -]+?)\s*[—–:-]+\s*(\S.*)$")
+
+
+def skipped(text: str) -> set[str]:
+    return {m.group(1).strip().lower() for m in SKIP.finditer(text)}
+
+
+def check(run: Path) -> list[str]:
+    readme = run / "README.md"
+    try:
+        text = readme.read_text(errors="ignore")
+    except FileNotFoundError:
+        return ["no README.md"]
+    skip = skipped(text)
+    head = "\n".join(text.splitlines()[:15])
+    errs = [f"header field missing: {k}:" for k in HEADER if not re.search(rf"(?m)^\**{k}:?\**:? ", head)]
+
+    labels = [a or b for a, b in re.findall(r"(?m)^#{1,4}\s+(.*)$|^\*\*([^*]+)\*\*", text)]
+    errs += [
+        f"element not found: {k} (or add 'Skipped: {k} — <reason>')"
+        for k, rx in ELEMENTS.items()
+        if k not in skip and not any(re.search(rx, lab, re.IGNORECASE) for lab in labels)
+    ]
+
+    errs += check_protocol(run, skip)
+    errs += check_sources(run, text)
+    if re.search(r"(?mi)^Type:.*trial", head):
+        errs += [f"trial without '{w}'" for w in ("rubric", "repeat") if w not in text.lower()]
+    return errs
+
+
+def check_protocol(run: Path, skip: set[str]) -> list[str]:
+    errs: list[str] = []
+    log = run / "fetch-log.md"
+    if not log.exists() and "fetch-log" not in skip:
+        errs.append("no fetch-log.md (or add 'Skipped: fetch-log — <reason>')")
+    try:
+        proto = (run / "PROTOCOL.md").read_text(errors="ignore")
+    except FileNotFoundError:
+        return errs + ([] if "protocol" in skip else ["no PROTOCOL.md"])
+    m = re.search(rf"Written:\**\s*({ISO})", proto)
+    if not m:
+        return [*errs, "PROTOCOL.md has no 'Written: <ISO timestamp>'"]
+    written = datetime.fromisoformat(m.group(1))
+    if log.exists():
+        stamps = [datetime.fromisoformat(s) for s in re.findall(ISO, log.read_text(errors="ignore"))]
+        if stamps and min(stamps) < written:
+            errs.append(f"first fetch {min(stamps).isoformat()} precedes protocol {written.isoformat()}")
+    return errs
+
+
+def check_sources(run: Path, text: str) -> list[str]:
+    if "[P" not in text:
+        return []
+    try:
+        index = (run / "sources" / "INDEX.md").read_text(errors="ignore")
+    except FileNotFoundError:
+        return ["[P] claims but no sources/INDEX.md"]
+    errs = [
+        f"sources/{f.name} not listed in INDEX.md"
+        for f in sorted((run / "sources").iterdir())
+        if f.name != "INDEX.md" and f.suffix != ".txt" and f.name not in index  # .txt = text extract
+    ]
+    if re.search(r"(?i)\|\s*unknown\s*\|", index):
+        errs.append("INDEX.md has 'unknown' URL rows")
+    return errs
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        prog="check-run",
+        description="Check research run folders against research/CONTRACT.md Part A (presence only, not truth).",
+        epilog="Exit status: 0 all pass, 1 any run fails, 64 usage error.",
+    )
+    ap.add_argument("runs", nargs="+", type=Path, metavar="RUN_DIR")
+    ap.add_argument("--version", action="version", version=VERSION)
+    args = ap.parse_args()  # argparse exits 2 on bad usage; remapped below
+
+    bad = 0
+    for run in args.runs:
+        if not run.is_dir():
+            print(f"check-run: not a directory: {run}", file=sys.stderr)
+            return EX_USAGE
+        errs = check(run)
+        bad += bool(errs)
+        print(f"{'FAIL' if errs else 'ok  '} {run}" + "".join(f"\n     - {e}" for e in errs))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SystemExit as e:
+        sys.exit(EX_USAGE if e.code == 2 else e.code)

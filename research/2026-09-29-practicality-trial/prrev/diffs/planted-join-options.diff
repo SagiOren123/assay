@@ -1,0 +1,17 @@
+commit 511366e327779abc52caa1fd680afde0e39ae41f
+Author: bench <bench@local>
+Date:   Tue Sep 29 18:36:33 2026 +0300
+
+    refactor: tidy option joining
+
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..b123ac4 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -316,5 +316,5 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+         rv.append((len(prefix), opt))
+ 
+-    rv.sort(key=lambda x: x[0])
++    rv.sort(key=lambda x: x[0], reverse=True)
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash

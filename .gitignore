@@ -1,0 +1,18 @@
+# Large or third-party binaries: kept local only, no separate backup (see README.md "What is not in git").
+arxiv-papers/pdfs/
+programming_books/*
+!programming_books/INDEX.md
+*.pdf
+*.epub
+*.ppt
+*.pptx
+*.djvu
+
+# Copies of primary sources (some purchased or licensed). Keep only each run's index.
+research/**/sources/*
+!research/**/sources/INDEX.md
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+__pycache__/
