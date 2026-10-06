@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check research run folders against research/CONTRACT.md, Part A.
+"""Check research run folders for selected items of research/CONTRACT.md Part A.
 
-Checks presence, not truth: a run can pass with false claims. Truth is the
+Checks presence, Status value, timestamp order and INDEX listing, not truth: a run can pass with false claims. Truth is the
 second-agent QA statement's job (CONTRACT.md A4).
 """
 
@@ -11,10 +11,11 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-VERSION = "check-run 0.1 (contract v0.1)"
+VERSION = "check-run 0.3 (contract v0.2)"
 EX_USAGE = 64
 
 HEADER = ("Status", "Date", "Run by", "Contract", "Type")
+STATUSES = ("protocol", "wip", "review", "done", "abandoned")
 # Element -> regex matched against headings ("## Verdict") or bold labels ("**Verdict.**").
 ELEMENTS = {
     "question": r"question",
@@ -41,6 +42,11 @@ def check(run: Path) -> list[str]:
     skip = skipped(text)
     head = "\n".join(text.splitlines()[:15])
     errs = [f"header field missing: {k}:" for k in HEADER if not re.search(rf"(?m)^\**{k}:?\**:? ", head)]
+    if m := re.search(r"(?m)^\**Status:?\**:?\s*\**([a-z]+)", head):
+        if m.group(1) not in STATUSES:
+            errs.append(f"unknown Status: {m.group(1)} (one of {', '.join(STATUSES)})")
+        elif m.group(1) == "done" and not re.search(r"(?m)^\**Reviewed by:?\**:? +\S", head):
+            errs.append("Status done needs 'Reviewed by: <who>, <date>' (only the user sets done)")
 
     labels = [a or b for a, b in re.findall(r"(?m)^#{1,4}\s+(.*)$|^\*\*([^*]+)\*\*", text)]
     errs += [
@@ -52,7 +58,14 @@ def check(run: Path) -> list[str]:
     errs += check_protocol(run, skip)
     errs += check_sources(run, text)
     if re.search(r"(?mi)^Type:.*trial", head):
-        errs += [f"trial without '{w}'" for w in ("rubric", "repeat") if w not in text.lower()]
+        try:
+            proto = (run / "PROTOCOL.md").read_text(errors="ignore").lower()
+        except FileNotFoundError:
+            proto = ""
+        if "rubric" not in proto and "grading" not in proto:
+            errs.append("trial PROTOCOL.md without a grading rubric ('rubric' or 'grading')")
+        if "repeat" not in proto:
+            errs.append("trial PROTOCOL.md without 'repeat'")
     return errs
 
 
@@ -69,10 +82,14 @@ def check_protocol(run: Path, skip: set[str]) -> list[str]:
     if not m:
         return [*errs, "PROTOCOL.md has no 'Written: <ISO timestamp>'"]
     written = datetime.fromisoformat(m.group(1))
-    if log.exists():
-        stamps = [datetime.fromisoformat(s) for s in re.findall(ISO, log.read_text(errors="ignore"))]
+    # calls.log: a trial harness's per-call log (CONTRACT.md A1), one ISO stamp per model call.
+    for name, what in (("fetch-log.md", "fetch"), ("calls.log", "model call")):
+        try:
+            stamps = [datetime.fromisoformat(s) for s in re.findall(ISO, (run / name).read_text(errors="ignore"))]
+        except FileNotFoundError:
+            continue
         if stamps and min(stamps) < written:
-            errs.append(f"first fetch {min(stamps).isoformat()} precedes protocol {written.isoformat()}")
+            errs.append(f"first {what} {min(stamps).isoformat()} precedes protocol {written.isoformat()}")
     return errs
 
 
@@ -83,10 +100,13 @@ def check_sources(run: Path, text: str) -> list[str]:
         index = (run / "sources" / "INDEX.md").read_text(errors="ignore")
     except FileNotFoundError:
         return ["[P] claims but no sources/INDEX.md"]
+    files = sorted((run / "sources").iterdir())
+    stems = {s for f in files if f.suffix != ".txt" for s in (f.stem, f.name)}  # name: "32206.32212"
     errs = [
         f"sources/{f.name} not listed in INDEX.md"
-        for f in sorted((run / "sources").iterdir())
-        if f.name != "INDEX.md" and f.suffix != ".txt" and f.name not in index  # .txt = text extract
+        for f in files
+        # A .txt next to a same-stem original is a bin/totext extract; a lone .txt is a source.
+        if f.name != "INDEX.md" and not (f.suffix == ".txt" and f.stem in stems) and f.name not in index
     ]
     if re.search(r"(?i)\|\s*unknown\s*\|", index):
         errs.append("INDEX.md has 'unknown' URL rows")
@@ -96,7 +116,7 @@ def check_sources(run: Path, text: str) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(
         prog="check-run",
-        description="Check research run folders against research/CONTRACT.md Part A (presence only, not truth).",
+        description="Check research run folders for selected items of research/CONTRACT.md Part A (presence, Status value, timestamp order, INDEX listing; not truth).",
         epilog="Exit status: 0 all pass, 1 any run fails, 64 usage error.",
     )
     ap.add_argument("runs", nargs="+", type=Path, metavar="RUN_DIR")

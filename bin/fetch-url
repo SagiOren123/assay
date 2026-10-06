@@ -82,14 +82,17 @@ is_blocked() {
 
 # try LABEL UA URL OUT -> 0 if a non-blocked document landed in OUT
 try() {
-    local label="$1" ua="$2" src="$3" out="$4" orig="$5"
+    local label="$1" ua="$2" src="$3" out="$4" orig="$5" err
     log "  [$label] $src"
-    if ! curl -fsSL --compressed --connect-timeout 20 --max-time 120 -A "$ua" -o "$out" "$src"; then
-        log "  [$label] HTTP/network failure"
+    if ! err="$(curl -fsSL --compressed --connect-timeout 20 --max-time 120 -A "$ua" -o "$out" "$src" 2>&1)"; then
+        errors+="; [$label] ${err:-HTTP/network failure}"
+        log "  [$label] ${err:-HTTP/network failure}"
         return 1
     fi
     if is_blocked "$out" "$orig"; then
-        log "  [$label] blocked ($(file --brief --mime-type "$out"))"
+        err="blocked ($(file --brief --mime-type "$out"))"
+        errors+="; [$label] $err"
+        log "  [$label] $err"
         return 1
     fi
 }
@@ -105,6 +108,7 @@ fetch_one() {
     fi
     log "Fetching $url"
     partial="$(mktemp "$tmpdir/dl.XXXXXX")"
+    errors=
     if try direct "$USER_AGENT" "$url" "$partial" "$url" ||
         try browser-ua "$BROWSER_UA" "$url" "$partial" "$url" ||
         try wayback "$USER_AGENT" "$WAYBACK/$url" "$partial" "$url"; then
@@ -118,7 +122,8 @@ fetch_one() {
         return 0
     fi
     rm -f "$partial"
-    log "FAILED: $url"
+    log "FAILED: $url -- ${errors#; }"
+    failures+=("$url -- ${errors#; }")
     return 1
 }
 
@@ -173,6 +178,8 @@ tmpdir="$(mktemp -d)"
 mkdir -p "$OUTPUT_DIR"
 
 failed=0
+errors=
+failures=()
 for i in "${!urls[@]}"; do
     fetch_one "${urls[$i]}" || failed=$((failed + 1))
     if ((i + 1 < ${#urls[@]})) && [[ "$WAIT" != 0 ]]; then
@@ -181,6 +188,7 @@ for i in "${!urls[@]}"; do
 done
 
 if ((failed)); then
-    log "$failed of ${#urls[@]} URL(s) failed"
+    log "$failed of ${#urls[@]} URL(s) failed:"
+    for f in "${failures[@]}"; do log "  $f"; done
     exit "$EX_UNAVAILABLE"
 fi
