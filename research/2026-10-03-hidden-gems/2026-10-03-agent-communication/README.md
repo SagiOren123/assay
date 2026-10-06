@@ -1,6 +1,7 @@
 # Agent communication: Grice, speech acts, KQML/FIPA-ACL → A2A/MCP
 
-Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: done — pre-contract run; decisions in `INTEGRATION.md`; redone under the contract in `2026-10-04-hidden-gems-v2/`
+Reviewed by: sagi, 2026-10-06
 
 Date: 2026-10-04. Markers: [P] read in a saved primary copy in `sources/`; [S] secondary (lecture notes, search-engine snippet of the primary, or a primary quoting another); [U] unverified / written from memory. Source map: `sources/INDEX.md`.
 

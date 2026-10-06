@@ -1,6 +1,7 @@
 # Controlled vocabularies, thesauri, faceted classification — lessons for tagging, naming, agent memory, RAG
 
-Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: done — pre-contract run; decisions in `INTEGRATION.md`; redone under the contract in `2026-10-04-hidden-gems-v2/`
+Reviewed by: sagi, 2026-10-06
 
 Date: 2026-10-04. Sibling: [../2026-10-03-knowledge-management/](../2026-10-03-knowledge-management/).
 Markers: **[P]** primary-verified (fetched, text read; copy in `sources/`) · **[S]** secondary/snippet · **[U]** unverified.

@@ -1,6 +1,7 @@
 # Software estimation and project failure — and what agents change
 
-Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: done — pre-contract run; decisions in `INTEGRATION.md`; redone under the contract in `2026-10-04-hidden-gems-v2/`
+Reviewed by: sagi, 2026-10-06
 
 Date: 2026-10-04. Markers: **[P]** primary-verified (source read, saved in `sources/`), **[S]** secondary, **[U]** unverified / written from memory.
 

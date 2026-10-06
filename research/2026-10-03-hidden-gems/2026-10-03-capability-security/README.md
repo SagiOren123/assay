@@ -1,6 +1,7 @@
 # Capability-based security → LLM agents
 
-Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: done — pre-contract run; decisions in `INTEGRATION.md`; redone under the contract in `2026-10-04-hidden-gems-v2/`
+Reviewed by: sagi, 2026-10-06
 
 Run date: 2026-10-04. Sibling notes: [`../2026-10-03-foundational-software/`](../../2026-10-03-foundational-software/README.md) (brief section C6, not repeated here), [`../2026-10-03-automation-human-factors/`](../2026-10-03-automation-human-factors/README.md) (approval fatigue).
 

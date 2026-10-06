@@ -1,6 +1,7 @@
 # Classic multi-agent coordination as ancestors of LLM orchestrator/subagent setups
 
-Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: done — pre-contract run; decisions in `INTEGRATION.md`; redone under the contract in `2026-10-04-hidden-gems-v2/`
+Reviewed by: sagi, 2026-10-06
 
 Date: 2026-10-04. Markers: [P] verified in primary source (saved copy in `sources/` where noted), [S] secondary / well-known citation not re-read this run, [U] unverified.
 

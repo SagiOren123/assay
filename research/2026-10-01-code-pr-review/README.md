@@ -1,6 +1,7 @@
 # Code-review & PR-review — god specs
 
-Status: review — specs drafted, not installed; ship needs approval
+Status: done — specs drafted, not installed; ship needs approval
+Reviewed by: sagi, 2026-10-06
 
 Research campaign: inventory how starred / cloned / installed review tools approach the problem, name the distinct **routes**, then draft two drop-in replacement skill specs.
 
