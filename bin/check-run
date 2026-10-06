@@ -2,7 +2,8 @@
 """Check research run folders for selected items of research/CONTRACT.md Part A.
 
 Checks presence, Status value, timestamp order and INDEX listing, not truth: a run can pass with false claims. Truth is the
-second-agent QA statement's job (CONTRACT.md A4).
+second-agent QA statement's job (CONTRACT.md A4). Header fields count only as plain `Key: value` lines (bin/runheader.py).
+A group folder is checked for its Status only: it must be its least-finished run's, ignoring abandoned runs.
 """
 
 import argparse
@@ -11,11 +12,12 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-VERSION = "check-run 0.4 (contract v0.2)"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import runheader  # noqa: E402
+
+VERSION = "check-run 0.5 (contract v0.2)"
 EX_USAGE = 64
 
-HEADER = ("Status", "Date", "Run by", "Contract", "Type")
-STATUSES = ("protocol", "wip", "review", "done", "abandoned")
 # Element -> regex matched against headings ("## Verdict") or bold labels ("**Verdict.**").
 ELEMENTS = {
     "question": r"question",
@@ -34,22 +36,14 @@ def skipped(text: str) -> set[str]:
 
 
 def check(run: Path) -> list[str]:
-    readme = run / "README.md"
-    try:
-        text = readme.read_text(errors="ignore")
-    except FileNotFoundError:
-        return ["no README.md"]
+    header = runheader.read(run)
+    if header.text is None:
+        return header.errors
+    if runheader.is_group(run):
+        return header.errors + check_group(run, header)
+    text = header.text
     skip = skipped(text)
-    head = "\n".join(text.splitlines()[:15])
-    errs = [f"header field missing: {k}:" for k in HEADER if not re.search(rf"(?m)^\**{k}:?\**:? ", head)]
-    # The value is one exact word; a note may follow after " — " or in parentheses.
-    if m := re.search(r"(?m)^\**Status:?\**:?\s*\**(\S+?)\**(?:\s+(?:[—–(].*)?)?$", head):
-        if m.group(1) not in STATUSES:
-            errs.append(f"unknown Status: {m.group(1)} (one of {', '.join(STATUSES)}; a note goes after ' — ')")
-        elif m.group(1) == "done" and not re.search(r"(?m)^\**Reviewed by:?\**:? +[^,\n]+, *\d{4}-\d\d-\d\d", head):
-            errs.append("Status done needs 'Reviewed by: <who>, <YYYY-MM-DD>' (only the user sets done)")
-    elif re.search(r"(?m)^\**Status:", head):
-        errs.append(f"unknown Status value (one of {', '.join(STATUSES)}; a note goes after ' — ')")
+    errs = list(header.errors)
 
     labels = [a or b for a, b in re.findall(r"(?m)^#{1,6}\s+(.*)$|^\*\*([^*]+)\*\*", text)]
     errs += [
@@ -60,7 +54,7 @@ def check(run: Path) -> list[str]:
 
     errs += check_protocol(run, skip)
     errs += check_sources(run, text)
-    if re.search(r"(?mi)^Type:.*trial", head):
+    if "trial" in (header.type or ""):
         try:
             proto = (run / "PROTOCOL.md").read_text(errors="ignore").lower()
         except FileNotFoundError:
@@ -70,6 +64,17 @@ def check(run: Path) -> list[str]:
         if "repeat" not in proto:
             errs.append("trial PROTOCOL.md without 'repeat'")
     return errs
+
+
+def check_group(group: Path, header: runheader.Header) -> list[str]:
+    """A group folder: its Status must be its least-finished run's (CONTRACT.md Status values)."""
+    children = {run.name: runheader.read(run).status for run in runheader.runs_in(group)}
+    if bad := [name for name, s in children.items() if s not in runheader.STATUSES]:
+        return [f"group Status not checked: no valid Status in {', '.join(bad)}"]
+    want = runheader.group_status(list(children.values()))
+    if header.status in runheader.STATUSES and header.status != want:
+        return [f"group Status {header.status} should be {want} (least-finished run; abandoned runs ignored)"]
+    return []
 
 
 def check_protocol(run: Path, skip: set[str]) -> list[str]:
@@ -122,7 +127,7 @@ def check_sources(run: Path, text: str) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(
         prog="check-run",
-        description="Check research run folders for selected items of research/CONTRACT.md Part A (presence, Status value, timestamp order, INDEX listing; not truth).",
+        description="Check research run folders for selected items of research/CONTRACT.md Part A (presence, Status value, timestamp order, INDEX listing; not truth). A group folder is checked for its Status only.",
         epilog="Exit status: 0 all pass, 1 any run fails, 64 usage error.",
     )
     ap.add_argument("runs", nargs="+", type=Path, metavar="RUN_DIR")

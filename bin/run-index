@@ -10,36 +10,26 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "run-index 0.1"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import runheader  # noqa: E402
+
+VERSION = "run-index 0.2"
 EX_USAGE = 64
-STATUS = re.compile(r"(?m)^\**Status:?\**:?\s*\**([a-z]+)")
 TITLE = re.compile(r"(?m)^# (.+)$")
-HEADER_LINES = 15
-
-
-def runs_in(folder: Path) -> list[Path]:
-    return sorted(p for p in folder.glob("20*") if p.is_dir())
-
-
-def is_group(folder: Path) -> bool:
-    """A group folder holds two or more dated run folders (CONTRACT.md Status values)."""
-    return len(runs_in(folder)) >= 2
 
 
 def row(run: Path, base: Path) -> str:
     rel = run.relative_to(base).as_posix()
-    try:
-        text = (run / "README.md").read_text(errors="ignore")
-    except FileNotFoundError:
+    h = runheader.read(run)
+    if h.text is None:
         return f"| {rel} | **no README** | | | |"
-    head = "\n".join(text.splitlines()[:HEADER_LINES])
-    status = m.group(1) if (m := STATUS.search(head)) else "**missing**"
-    if is_group(run):
-        status = f"{status} (group of {len(runs_in(run))})" if m else f"group of {len(runs_in(run))}"
-    contract = m.group(1) if (m := re.search(r"(?m)^Contract:\s*(\S+)", head)) else "pre-contract"
-    reviewed = m.group(1).strip() if (m := re.search(r"(?m)^\**Reviewed by:?\**:?\s*(.+)$", head)) else ""
-    title = m.group(1).strip() if (m := TITLE.search(text)) else ""
-    return f"| [{rel}]({rel}/README.md) | {status} | {reviewed.replace('|', '/')} | {contract} | {title.replace('|', '/')} |"
+    status = h.status or "**missing**"
+    if runheader.is_group(run):
+        n = len(runheader.runs_in(run))
+        status = f"{status} (group of {n})" if h.status else f"group of {n}"
+    title = m.group(1).strip() if (m := TITLE.search(h.text)) else ""
+    reviewed = (h.reviewed_by or "").replace("|", "/")
+    return f"| [{rel}]({rel}/README.md) | {status} | {reviewed} | {h.contract or 'pre-contract'} | {title.replace('|', '/')} |"
 
 
 def render(base: Path) -> str:
@@ -52,10 +42,10 @@ def render(base: Path) -> str:
         "| Run | Status | Reviewed by | Contract | Title |",
         "|---|---|---|---|---|",
     ]
-    for run in runs_in(base):
+    for run in runheader.runs_in(base):
         lines.append(row(run, base))
-        if is_group(run):
-            lines += [row(child, base) for child in runs_in(run)]
+        if runheader.is_group(run):
+            lines += [row(child, base) for child in runheader.runs_in(run)]
     return "\n".join(lines) + "\n"
 
 
