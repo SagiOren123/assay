@@ -12,7 +12,7 @@ A personal research workspace on programming and AI tooling. Each research run a
 
 ## How a run is recorded
 
-Every new run follows [`research/CONTRACT.md`](research/CONTRACT.md), which lists what must be recorded so the run can be checked and redone: a protocol written before any fetching, a fetch log, sources, a verdict with its confidence, Reproduce steps, and dated amendments. The layout is up to each run. `bin/check-run` checks that the required parts are present; the contract also requires a second agent to check the claims later (not yet done for any run). The contract is a trial (v0.1), to be reviewed after 3 runs.
+Every new run follows [`research/CONTRACT.md`](research/CONTRACT.md), which lists what must be recorded so the run can be checked and redone: a protocol written before any fetching, a fetch log, sources, a verdict with its confidence, Reproduce steps, and dated amendments. The layout is up to each run. `bin/check-run` checks that the required parts are present; a second agent checks the claims later. Version and status: see the top of `research/CONTRACT.md`.
 
 ## How claims are marked
 

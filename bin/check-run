@@ -11,7 +11,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-VERSION = "check-run 0.3 (contract v0.2)"
+VERSION = "check-run 0.4 (contract v0.2)"
 EX_USAGE = 64
 
 HEADER = ("Status", "Date", "Run by", "Contract", "Type")
@@ -19,14 +19,14 @@ STATUSES = ("protocol", "wip", "review", "done", "abandoned")
 # Element -> regex matched against headings ("## Verdict") or bold labels ("**Verdict.**").
 ELEMENTS = {
     "question": r"question",
-    "verdict": r"verdict|decision",
+    "verdict": r"\bverdict\b|^decision\b(?!\s+rule)",
     "method": r"method",
     "caveats": r"unverified|caveat",
     "reproduce": r"reproduc(e|ing)\b",
 }
-ISO = r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d"
-# "Skipped: reproduce — no computation, the verdict is a reading of one spec" (reason required).
-SKIP = re.compile(r"(?mi)^\**Skipped:?\**\s*([a-z -]+?)\s*[—–:-]+\s*(\S.*)$")
+ISO = r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:?\d\d)"
+# "Skipped: fetch-log — no fetches" (reason required; the separator needs spaces, so "fetch-log" stays whole).
+SKIP = re.compile(r"(?mi)^\**Skipped:?\**\s*([a-z][a-z -]*?)\s+[—–-]+\s+(\S.*)$")
 
 
 def skipped(text: str) -> set[str]:
@@ -42,13 +42,16 @@ def check(run: Path) -> list[str]:
     skip = skipped(text)
     head = "\n".join(text.splitlines()[:15])
     errs = [f"header field missing: {k}:" for k in HEADER if not re.search(rf"(?m)^\**{k}:?\**:? ", head)]
-    if m := re.search(r"(?m)^\**Status:?\**:?\s*\**([a-z]+)", head):
+    # The value is one exact word; a note may follow after " — " or in parentheses.
+    if m := re.search(r"(?m)^\**Status:?\**:?\s*\**(\S+?)\**(?:\s+(?:[—–(].*)?)?$", head):
         if m.group(1) not in STATUSES:
-            errs.append(f"unknown Status: {m.group(1)} (one of {', '.join(STATUSES)})")
-        elif m.group(1) == "done" and not re.search(r"(?m)^\**Reviewed by:?\**:? +\S", head):
-            errs.append("Status done needs 'Reviewed by: <who>, <date>' (only the user sets done)")
+            errs.append(f"unknown Status: {m.group(1)} (one of {', '.join(STATUSES)}; a note goes after ' — ')")
+        elif m.group(1) == "done" and not re.search(r"(?m)^\**Reviewed by:?\**:? +[^,\n]+, *\d{4}-\d\d-\d\d", head):
+            errs.append("Status done needs 'Reviewed by: <who>, <YYYY-MM-DD>' (only the user sets done)")
+    elif re.search(r"(?m)^\**Status:", head):
+        errs.append(f"unknown Status value (one of {', '.join(STATUSES)}; a note goes after ' — ')")
 
-    labels = [a or b for a, b in re.findall(r"(?m)^#{1,4}\s+(.*)$|^\*\*([^*]+)\*\*", text)]
+    labels = [a or b for a, b in re.findall(r"(?m)^#{1,6}\s+(.*)$|^\*\*([^*]+)\*\*", text)]
     errs += [
         f"element not found: {k} (or add 'Skipped: {k} — <reason>')"
         for k, rx in ELEMENTS.items()
@@ -94,7 +97,7 @@ def check_protocol(run: Path, skip: set[str]) -> list[str]:
 
 
 def check_sources(run: Path, text: str) -> list[str]:
-    if "[P" not in text:
+    if not re.search(r"\[P[\]:\s]", text):  # [P], [P: ...], [P MECIR p. 8]; not "[Page 1]"
         return []
     try:
         index = (run / "sources" / "INDEX.md").read_text(errors="ignore")
@@ -106,7 +109,10 @@ def check_sources(run: Path, text: str) -> list[str]:
         f"sources/{f.name} not listed in INDEX.md"
         for f in files
         # A .txt next to a same-stem original is a bin/totext extract; a lone .txt is a source.
-        if f.name != "INDEX.md" and not (f.suffix == ".txt" and f.stem in stems) and f.name not in index
+        if f.name != "INDEX.md"
+        and not (f.suffix == ".txt" and f.stem in stems)
+        # Whole name only: "a.md" must not count as listed because "data.md" is.
+        and not re.search(rf"(?<![\w.-]){re.escape(f.name)}(?![\w-])", index)
     ]
     if re.search(r"(?i)\|\s*unknown\s*\|", index):
         errs.append("INDEX.md has 'unknown' URL rows")

@@ -22,8 +22,8 @@ def runs_in(folder: Path) -> list[Path]:
 
 
 def is_group(folder: Path) -> bool:
-    """A group folder holds dated run folders instead of being a run itself."""
-    return bool(runs_in(folder))
+    """A group folder holds two or more dated run folders (CONTRACT.md Status values)."""
+    return len(runs_in(folder)) >= 2
 
 
 def row(run: Path, base: Path) -> str:
