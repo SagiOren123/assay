@@ -65,6 +65,7 @@ Type: literature | trial | mixed
 ## QA statement
 QA by: <model/session id>, <date>. Checked: <N> [P] claims (all in Verdict + at least 5 random others) against sources/ (trials: the run's data files).
 Result: <n ok / n wrong / n not found>. Reproduce section followed: yes/no/partly, outcome: same verdict | different (see Deviations and amendments).
+Scope: the verdict answers the PROTOCOL.md question as asked: yes | partly | no — <one line: what is missing or answered instead>.
 ```
 
 The author must not write this section.
