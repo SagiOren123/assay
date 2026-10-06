@@ -1,0 +1,21 @@
+      7 verify
+      6 grilling
+      4 shell-rules
+      3 py-rules
+      2 code-review
+      1 writing-for-agents
+      1 shell-cli-reference
+      1 shell-cli-docs
+      1 shell-cli-authoring
+      1 research
+      1 improve-codebase-architecture
+      1 grill-me
+      1 catalog
+rows: 30, first: 2026-09-29T14:46:45+03:00, last: 2026-10-06T11:53:24+03:00
+{"ts":"2026-10-02T15:38:29+03:00","args":"uncommitted SCIP fixes on branch scip before commit","cwd":"/home/sagi/gitClones/codegraph-scip"}
+{"ts":"2026-10-02T16:59:12+03:00","args":"uncommitted: post-parse index skip (src/db/index.ts, src/index.ts, foundation tests) and resolver chunk sizing + profili","cwd":"/home/sagi/gitClones/codegraph-scip"}
+{"ts":"2026-10-02T17:48:29+03:00","args":"uncommitted receiverNodes memo (name-matcher.ts) and [failed-call] profile lines (resolution/index.ts) on scip","cwd":"/home/sagi/gitClones/codegraph-scip"}
+{"ts":"2026-10-05T11:55:19+03:00","args":"cursor-rules-sync skill: config/skills/cursor-rules-sync/{SKILL.md,scripts/sync-cursor-rules} + config/index.md row","cwd":"/home/sagi/gitClones/dotclaude"}
+{"ts":"2026-10-05T12:05:56+03:00","args":"cursor-rules-sync: one-line summary output replacing cp -v","cwd":"/home/sagi/gitClones/dotclaude"}
+{"ts":"2026-10-06T10:45:23+03:00","args":"batch 2 staged: bin/check-run, bin/fetch-url, bin/run-index, CONTRACT.md, contract-review skill","cwd":"/home/sagi/gitClones/assay"}
+{"ts":"2026-10-06T11:53:24+03:00","args":"batches 1-2: contract-auditor agent + skill, bin/check-run 0.4, bin/run-index group rule, CONTRACT.md","cwd":"/home/sagi/gitClones/assay"}

@@ -69,3 +69,4 @@ change the run's README, then run `bin/run-index > research/RUNS.md`.
 | [2026-10-04-scaffold-fading-py-rules](2026-10-04-scaffold-fading-py-rules/README.md) | done | sagi, 2026-10-06 | v0.1 | Scaffold fading on the py-rules skill (2026-10-04) |
 | [2026-10-04-state-machine-mindset](2026-10-04-state-machine-mindset/README.md) | done | sagi, 2026-10-06 | v0.1 | State-machine mindset for the current Claude config (2026-10-04) |
 | [2026-10-04-widely-used-patterns](2026-10-04-widely-used-patterns/README.md) | review |  | v0.1 | Widely used patterns not yet covered (2026-10-04) |
+| [2026-10-06-opus-5-5-config-review](2026-10-06-opus-5-5-config-review/README.md) | done | sagi, 2026-10-06 | v0.2 | Opus 5.5 review of the dotclaude config (2026-10-06) |
