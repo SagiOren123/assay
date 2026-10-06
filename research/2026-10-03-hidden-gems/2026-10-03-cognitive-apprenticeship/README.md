@@ -1,6 +1,6 @@
 # Cognitive apprenticeship, worked examples, expertise reversal, deliberate practice: lessons for AI-era work
 
-Status: wip — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
 
 Run date: 2026-10-04. Sources: `sources/` (index: [sources/INDEX.md](sources/INDEX.md)).
 Tags: [P] I read the primary source in this run · [S] secondary source, or a primary source quoted inside another paper · [U] unverified or from memory.

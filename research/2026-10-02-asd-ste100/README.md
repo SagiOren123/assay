@@ -1,6 +1,6 @@
 # ASD-STE100 trial — 2026-10-02
 
-Status: wip — trial done; follow-up A/B tests open in `research/TASKS.md`
+Status: review — trial done; follow-up A/B tests open in `research/TASKS.md`
 
 Does the [asd-ste100 skill](https://github.com/danyuchn/asd-ste100-skill) (MIT, v0.4.0, `7d4a135`) earn a place over the one-line prompt in [karpathy's tweet](https://x.com/karpathy/status/2105819303471976479) ("explain in ASD-STE100", softened to "80% of the way")? The trial ran on 8 real texts from this repo, under `src/`:
 - 4 **explain** items (the tweet's use): catalog sync, the slop trial harness, codegraph/graphify routing, and the custom-row filing rule.

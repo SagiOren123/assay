@@ -1,6 +1,6 @@
 # Telecom reliability engineering: lessons for agent protocols
 
-Status: wip — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
 
 Date: 2026-10-03 (run 2026-10-04). Markers: **[P]** primary-verified (text read in saved source), **[S]** secondary, **[U]** unverified / from memory.
 

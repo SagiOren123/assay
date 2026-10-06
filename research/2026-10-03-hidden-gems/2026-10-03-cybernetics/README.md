@@ -1,6 +1,6 @@
 # Cybernetics as theory for agent systems
 
-Status: wip — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
 
 **Question.** Does classic cybernetics (Wiener 1948; Ashby 1956 requisite variety; Conant & Ashby 1970 good regulator; Ashby homeostat/ultrastability; Beer VSM + Cybersyn; second-order cybernetics) give usable design rules for supervising and organizing multi-agent AI systems? Specifically: variety matching, variety attenuation/amplification, recursion ↔ orchestrator/subagent nesting, what an agent's "model of the system" must contain.
 

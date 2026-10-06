@@ -1,6 +1,6 @@
 # Agent communication: Grice, speech acts, KQML/FIPA-ACL → A2A/MCP
 
-Status: wip — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
 
 Date: 2026-10-04. Markers: [P] read in a saved primary copy in `sources/`; [S] secondary (lecture notes, search-engine snippet of the primary, or a primary quoting another); [U] unverified / written from memory. Source map: `sources/INDEX.md`.
 

@@ -1,6 +1,6 @@
 # Capability-based security → LLM agents
 
-Status: wip — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
 
 Run date: 2026-10-04. Sibling notes: [`../2026-10-03-foundational-software/`](../../2026-10-03-foundational-software/README.md) (brief section C6, not repeated here), [`../2026-10-03-automation-human-factors/`](../2026-10-03-automation-human-factors/README.md) (approval fatigue).
 

@@ -1,6 +1,6 @@
 # GitHub scan — living research
 
-Status: wip
+Status: review
 
 One research, updated in place on each run. Latest: **2026-09-29**. Do not add a dated sibling directory; add a row to
 the run log, fold findings into the four files below, and add the run's raw rows under `data/`.

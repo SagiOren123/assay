@@ -1,6 +1,6 @@
 # GLP, lab notebooks, data integrity → lessons for agent run logs
 
-Status: wip — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
 
 **Date:** 2026-10-04 · **Markers:** [P] primary-verified (doc saved in `sources/`, text read) · [S] secondary · [U] unverified / from memory
 

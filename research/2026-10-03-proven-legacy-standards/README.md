@@ -1,6 +1,6 @@
 # Proven legacy standards for AI tooling — 2026-10-03
 
-Status: wip — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
 
 ## Question
 

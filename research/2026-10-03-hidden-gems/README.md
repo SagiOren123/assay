@@ -1,10 +1,12 @@
 # Hidden gems: proven pre-AI practices and what they teach agent work (2026-10-03 batch)
 
-Status: wip — batch of pre-contract runs; open follow-ups in `research/TASKS.md`
+Status: review — batch of pre-contract runs; open follow-ups in `research/TASKS.md`
 
 This folder groups 19 research runs, numbered #2–20 in the user's topic list. All of them ask the same question as [`proven-legacy-standards`](../2026-10-03-proven-legacy-standards/README.md): which practices, forms and protocols have stayed solid for decades, and what do they teach AI-era work? Each run is self-contained: its own `README.md`, `sources/` and `sources/INDEX.md`.
 
 The runs were moved here on 2026-10-04 without changes, and their folder names were kept.
+
+**Integration review:** [`INTEGRATION.md`](INTEGRATION.md) checks the lessons against your actual config (2026-10-04), one row per lesson, with a column for your decision.
 
 Related runs left at the top level:
 - [`2026-10-03-proven-legacy-standards`](../2026-10-03-proven-legacy-standards/README.md): the original survey this batch grew from.

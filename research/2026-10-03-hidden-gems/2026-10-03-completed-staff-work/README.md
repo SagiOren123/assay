@@ -1,6 +1,6 @@
 # Completed staff work, MDMP, and time allocation as a model for orchestrator/subagent delegation
 
-Status: wip — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
+Status: review — pre-contract run; usable findings, open follow-ups in `research/TASKS.md`, may be extended
 
 Date: 2026-10-04. Markers: [P] verified in a primary source this run (saved copy in `sources/`), [S] secondary source read this run, [U] unverified or from memory.
 
