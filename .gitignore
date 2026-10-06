@@ -1,3 +1,5 @@
+.cursor/
+
 # Large or third-party binaries: kept local only, no separate backup (see README.md "What is not in git").
 arxiv-papers/pdfs/
 programming_books/*
@@ -16,3 +18,7 @@ research/**/sources/*
 .mypy_cache/
 .ruff_cache/
 __pycache__/
+
+# Trial grader scratch: extracted code, rebuilt from out/ by the run's grader.
+research/**/work/
+research/**/work-pilot/
