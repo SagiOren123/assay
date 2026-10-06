@@ -1,0 +1,36 @@
+## Research runs: Status values (README header, first 15 lines)
+     15 done
+     25 wip
+values outside the CONTRACT set: 0
+
+## Contract runs (Contract: v0.1) and check-run result
+2026-10-04-research-scheme status=done check-run-exit=0
+2026-10-04-mistake-log status=done check-run-exit=0
+
+## TASKS.md checkbox states
+open: 13  done: 8
+open items under '## Done': 0
+done items above '## Done': 0
+
+## Feedback ledger rows (decisions)
+0
+
+## Skill invocations logged by skill-telemetry (counts by skill name only)
+      4 grilling
+      3 verify
+      2 shell-rules
+      2 py-rules
+      2 code-review
+      1 shell-cli-reference
+      1 shell-cli-docs
+      1 research
+      1 improve-codebase-architecture
+      1 catalog
+rows: 18
+
+## Skills with explicit step exit criteria ('Done when')
+decision-review/SKILL.md:3
+to-questionnaire/SKILL.md:3
+if-i-could-start-over/SKILL.md:6
+static-performance/SKILL.md:6
+skills total: 29

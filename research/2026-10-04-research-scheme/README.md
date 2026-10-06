@@ -1,6 +1,7 @@
 # Research scheme: one template, a minimal contract, or free form? (2026-10-04)
 
 Status: done
+Reviewed by: sagi, 2026-10-06
 Date: 2026-10-04 (run); all sources accessed 2026-10-04
 Run by: claude-opus-5-5 (Opus 5.5), low reasoning effort (set by the caller), as a background subagent given a written brief by the parent session. The global `/research` skill was not invoked. The brief's text is restated in `PROTOCOL.md`; the parent's verbatim prompt is not saved here (see Caveats).
 Contract: v0.1 draft (this run's own `TEMPLATE.md`, used on itself)
@@ -229,3 +230,46 @@ Saved-copy SHA-256 prefixes: `ICD-203.pdf` 7025e879b64a · `oecd_glpcm.pdf` 2fd3
   - **ACM:** still only the Wayback copy; the supplied page was the policy index, not the badging policy.
 - **2026-10-04, live ACM badging page obtained** (browser save supplied by the user). Version 1.1, August 24, 2020; the cited passages match the Wayback copy word for word. The "current live page may differ" caveat is withdrawn. All primary sources the run planned are now held as publisher or official copies, except Medawar 1963 (not attempted, still [U]).
 - **2026-10-04, repo reorganised after the run:** the 19 runs of the 2026-10-03 batch (topics #2–20) were moved under `research/2026-10-03-hidden-gems/`, with their folder names unchanged. The tables in this run are a snapshot taken before the move, and they stand. To redo the measurement, extend the scripts' glob from `research/20*/README.md` to also cover `research/20*/20*/README.md`. The input `research/2026-10-03-glp-lab-notebooks/README.md` in Reproduce is now `research/2026-10-03-hidden-gems/2026-10-03-glp-lab-notebooks/README.md`.
+- **2026-10-06, contract v0.1 trial review** (CONTRACT.md "Trial review"). Trial runs: `2026-10-04-mistake-log`, `2026-10-04-state-machine-mindset`, `2026-10-04-scaffold-fading-py-rules`; overhead and lint notes are from those runs' own reports (in `research/TASKS.md`), and the QA and reproduce results are from 2026-10-06 sessions that did not write the runs.
+  - **Did the lint catch real gaps?** Only one: run 1's `PROTOCOL.md` `Written:` was typed by hand and came out later than the first fetch. It was fixed by stamping with `date -Iseconds`, and runs 2 and 3 passed first time. It missed:
+    - a `Status:` value outside the set (checked now in `bin/check-run`);
+    - log times typed by hand;
+    - the trial timing (PROTOCOL and inputs before the first model call), which needs a manual check;
+    - `.txt` primary sources in `sources/`, which it skips as extracts.
+
+    It also didn't flag `done` without `Reviewed by:` (rule added later; the 3 runs failed it until the user signed them on 2026-10-06).
+  - **Did QA find wrong [P] claims?** 3 problems in 64 claims checked (all Verdict claims plus 5 random others per run); no verdict changed.
+    - `mistake-log`: 12 checked, 1 not found. Line 97 cites "five items" in TASKS.md line 19; every committed version says four. The run-time file was not copied into `sources/`, so the claim can't be settled.
+    - `state-machine-mindset`: 26 checked, all ok. The QA agent checked local inputs against the versions the run read, found by matching fetch-log sha256 to git blobs. This shows that recording hashes pays off.
+    - `scaffold-fading-py-rules`: 26 checked, 2 wrong. Line 37 says "every other measured rule holds at 100%", but L3 (Tooling) is 3/6 in `full` and 1/6 in `-tooling`. Line 38 says the protocol named the overlaps in advance; it named 3 of at least 6. Every number in `summary.md` recomputes from `grades.jsonl`.
+  - **Did a second agent, following Reproduce, reach the same verdict?** Yes for `state-machine-mindset`, on all 4 of its "same result" criteria. Counts drifted as the repo changed. Gaps in its Reproduce section:
+    - Step 5 lists the expected verdict, and step 1 has the reproducer read it before doing anything, so the reproduction wasn't blind.
+    - Step 4 points to the Method section, which sits beside the Verdict.
+    - Step 2 fetches into the run's frozen `sources/`.
+    - Renames needed by `totext` appear only in the fetch-log notes.
+    - One cited local book is missing from the steps.
+    - No rule tells drift from disagreement.
+    - Separately, `scripts/state-inventory.sh` hardcodes the old Status set, so after `review` was added it reports 41 values outside the set.
+  - **Overhead per run:** about 6 minutes of contract work each time: 6 of 10, 6 of 10, and 6 of 22 (plus 6 minutes of Part C setup, which is the trial itself). PROTOCOL took 1–3 minutes, the fetch log 2–3, INDEX under 2.
+  - **Was a required element skipped often?** No `Skipped:` line in any of the 3. Friction instead:
+    - `fetch-log.md` is shaped for web fetches, so a trial logs harness runs awkwardly.
+    - `sources/INDEX.md` is required even when a trial has no sources.
+    - There's no slot for "protocol rule implemented wrongly".
+    - `bin/fetch-url` hides its final error.
+  - **Candidate revisions (not applied):**
+    - Stamp `PROTOCOL.md` with `date` in the same command that creates it.
+    - Copy cited live repo files into `sources/` (or cite a commit and blob).
+    - Put the "same result" criteria where a reproducer reads them only after writing a verdict, and give a scratch output directory.
+    - Let trials with no sources skip `sources/INDEX.md`.
+    - Add a trial-timing check and a `.txt`-source check to the lint.
+  - **Decision (user, 2026-10-06): revised to v0.2.** Applied to `research/CONTRACT.md`:
+    - the first 4 candidate revisions above;
+    - Reproduce lists every input instead of pointing to Method;
+    - trials may log a harness run as one row;
+    - an "implementation error" deviation type;
+    - claims about the run's own process quote PROTOCOL.md;
+    - result numbers come from a generated file, not retyped.
+
+    Tools, the same day: `bin/check-run` 0.3 checks `calls.log` against the PROTOCOL time and flags a lone `.txt` in `sources/`; `bin/fetch-url` lists every method's error for a failed URL.
+- **2026-10-04, status set changed during the trial** (moved here from CONTRACT.md on 2026-10-06): at the user's request, `review` was added and `amended` dropped; the Amendments section still records every change.
+- **2026-10-06, contract history entry: v0.2 wording pass** (`/contract-review` audit by a second agent; applied at the user's go). Same rules, reworded: duty words made `must`/`must not`/`may`, rules in one voice to the run's author, "element" for "item", history and extra examples removed, MECIR p. 8 and PRISMA-S p. 2 cited, the ACM quote dropped. Decisions by the user: `bin/check-run` looks for "rubric" or "grading", and "repeat", in PROTOCOL.md (was "rubric"/"repeat" in the README); Part A elements not on the skip list must not be skipped; group status order `protocol` < `wip` < `review` < `done`, `abandoned` ignored; one reproduce per group folder; `wip` starts at the first fetch or tool run; contract changes are called contract history entries; Part B gets a "Deviations and amendments" section; the version is no longer copied into CLAUDE.md, README.md or research/README.md.

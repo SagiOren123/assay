@@ -1,6 +1,7 @@
 # Mistake and repetition log: a negative feedback loop that gets read (2026-10-04)
 
 Status: done
+Reviewed by: sagi, 2026-10-06
 Date: 2026-10-04 (run); sources accessed 2026-10-04
 Run by: claude-opus-5-5 (subagent of a Claude Code session), effort default, plain prompt summarised in PROTOCOL.md (question verbatim there)
 Contract: v0.1
@@ -93,12 +94,12 @@ What the numbers say (inference):
 
 ## Feeds other TASKS.md items (inference)
 
-`research/TASKS.md` says one logging setup could feed five items [P: TASKS.md line 19]. The miner covers:
+`research/TASKS.md` says one logging setup could feed ~~five~~ four items [P: TASKS.md line 19 at commit e940722] (amended 2026-10-06, see Amendments). The miner covers:
 - **Approval-prompt budget:** `toolDenialKind` counts are already in the transcript (79 denials in main sessions). Approvals are not logged as a field; they would need the PermissionRequest hook event or a heuristic [U].
 - **Model comparison:** `cost-state` entries carry `modelUsage`, `totalCostUSD` and durations, and assistant entries carry `effort` [P: schema keys, local]. Corrective turns per task can be counted the same way corrections are here.
 - **Estimates / fan-out sizing:** timestamps and `Agent` tool calls give durations and fan-out per session [P: schema keys]. Not computed here.
 
-One miner with several report modes, not five loggers: that fits the single-source rule (inference).
+One miner with several report modes, not ~~five~~ four loggers (amended 2026-10-06): that fits the single-source rule (inference).
 
 ## Method (as run)
 
@@ -154,7 +155,7 @@ Run wall clock 14:11 → 14:21 (+03:00), about 10–11 min of tool time; model t
 
 ## Amendments
 
-None.
+- **2026-10-06, line 97 count corrected (QA finding).** Was: "one logging setup could feed five items [P: TASKS.md line 19]". Every TASKS.md version on record (commits e940722 and a9d45b6) says "Four open items need logs of real sessions", and the bullets below list four (approval-prompt budget, model comparison, estimates, fan-out sizing). The version this run read was not saved, so "five" can't be checked; the citation now names a commit. The "not five loggers" line below it changed the same way. The verdict is unchanged. Changed by the parent session at the user's request; reviewed by the user the same day.
 
 ## Relation to earlier runs
 
@@ -168,3 +169,11 @@ None.
   2. Pipeline keys use only the stages that do work. Viewers such as tail, head, grep and sleep are dropped, and a pipeline needs at least 2 substantive stages to count. A first pass on the raw shapes gave 42 open candidates, mostly `X | tail` noise; this rule cut them to 26 and surfaced real repeats such as `uvx ruff -> uvx mypy` and `shellcheck -> shfmt`.
 
   Also built: `feedback/LEDGER.md`, the `/retro` skill (user-invoked only), `config/hooks/feedback-surface.sh` (SessionStart `startup`; about 60 tokens when candidates are open, 0 otherwise), and a `settings.json` SessionStart entry. Everything is linked by `sync.sh`. The user disabled hookify separately.
+
+## QA statement
+QA by: claude-opus-5-5 (QA subagent of a Claude Code session), 2026-10-06. Checked: 12 [P] claims (all 7 in Verdict + random 5 others) against sources/.
+Result: 11 ok / 0 wrong / 1 not found. Reproduce section followed: no.
+
+- Random 5 picked with `shuf -n 5` (seeded `--random-source=<(yes 20261006)`) from the 49 [P] tags outside the Verdict: lines 35, 44, 49, 82, 97.
+- Not found, line 97: "`research/TASKS.md` says one logging setup could feed five items [P: TASKS.md line 19]". TASKS.md has no copy in `sources/`. The live file and both commits (e940722, a9d45b6, 2026-10-04) say at lines 19–20: "Four open items need logs of real sessions: the model comparison, the approval-prompt budget, the fan-out sizing and the estimates". There is no "five" anywhere. The run-time version (before the first commit) can't be recovered, so the claim may have been true then.
+- Scope notes (ok, with caveats): lines 18 and 20 cite the run's own `scripts/*.out.*`, not `sources/`. I checked them there: dates 2026-08-26..2026-10-04 and rg_share 0.00 → 0.99 match. Line 18 calls transcripts "append-only"; `mine_transcripts.out.md` shows that tool calls, `is_error`, denials and interruptions are recorded, but nothing in it shows append-only. Line 19 (Fowler ch. 2) was checked in `programming_books/Refactoring Improving the Design of Existing Code.epub`, `ch02.html`, "The Rule of Three", because INDEX.md says the book was not copied. IG-12-012 pp. 5 and 20 were checked in the proven-legacy-standards run's `sources/IG-12-012.pdf`.
