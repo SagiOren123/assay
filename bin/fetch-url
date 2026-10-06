@@ -4,17 +4,18 @@
 set -euo pipefail
 
 readonly PROGNAME=fetch-url
-readonly VERSION=1.0.0
+readonly VERSION=1.1.0
 readonly INVOKED_AS="${0##*/}"
 readonly EX_USAGE=64
 readonly EX_UNAVAILABLE=69
 
 readonly USER_AGENT="${USER_AGENT:-research-fetch-url/1.0 (personal research)}"
 readonly BROWSER_UA="Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0"
-readonly WAYBACK="https://web.archive.org/web/2id_"
+readonly WAYBACK="${WAYBACK:-https://web.archive.org/web/2id_}"
 readonly WAIT="${WAIT:-1}"
 OUTPUT_DIR=.
 FORCE=0
+LOG_FILE=
 
 usage() {
     cat <<EOF
@@ -29,15 +30,19 @@ Options:
   -V, --version         Show version
   -o, --output-dir DIR  Where to save (default: .)
   -f, --force           Overwrite existing files
+  -l, --log FILE        Append one Markdown table row per attempt (access time,
+                        URL, method, result) to FILE; a new FILE gets a header
 
 Environment:
   USER_AGENT  First-try User-Agent (default identifies this script)
   WAIT        Seconds between URLs (default: 1)
+  WAYBACK     Raw-copy URL prefix (default: https://web.archive.org/web/2id_)
 
 Exit status: 0 all saved, 69 if any URL could not be fetched, 64 usage error.
 
 Examples:
   ${INVOKED_AS} -o research/x/sources https://example.org/paper.pdf
+  ${INVOKED_AS} -o research/x/sources -l research/x/fetches.md URL...
   xargs -a urls.txt ${INVOKED_AS} -o sources   # one URL per line
 EOF
 }
@@ -49,6 +54,17 @@ die_usage() {
 }
 
 log() { printf '%s\n' "$*" >&2; }
+
+# log_row TIME URL METHOD RESULT -> one table row in the --log file (no-op without --log)
+log_row() {
+    [[ -n "$LOG_FILE" ]] || return 0
+    local cell row="|"
+    for cell in "$@"; do
+        cell="${cell//$'\n'/ }"
+        row+=" ${cell//|/\\|} |"
+    done
+    printf '%s\n' "$row" >>"$LOG_FILE"
+}
 
 # Last path segment, query/fragment/trailing slash dropped; host for bare domains.
 dest_name() {
@@ -80,21 +96,24 @@ is_blocked() {
     return 1
 }
 
-# try LABEL UA URL OUT -> 0 if a non-blocked document landed in OUT
+# try LABEL UA URL OUT ORIG -> 0 if a non-blocked document landed in OUT.
+# Sets attempt_at and attempt_label for the caller's success row.
 try() {
     local label="$1" ua="$2" src="$3" out="$4" orig="$5" err
+    attempt_at="$(date -Iseconds)"
+    attempt_label="$label"
     log "  [$label] $src"
     if ! err="$(curl -fsSL --compressed --connect-timeout 20 --max-time 120 -A "$ua" -o "$out" "$src" 2>&1)"; then
-        errors+="; [$label] ${err:-HTTP/network failure}"
-        log "  [$label] ${err:-HTTP/network failure}"
-        return 1
-    fi
-    if is_blocked "$out" "$orig"; then
+        err="${err:-HTTP/network failure}"
+    elif is_blocked "$out" "$orig"; then
         err="blocked ($(file --brief --mime-type "$out"))"
-        errors+="; [$label] $err"
-        log "  [$label] $err"
-        return 1
+    else
+        return 0
     fi
+    errors+="; [$label] $err"
+    log "  [$label] $err"
+    log_row "$attempt_at" "$orig" "$label" "$err"
+    return 1
 }
 
 fetch_one() {
@@ -103,6 +122,7 @@ fetch_one() {
     [[ ! -f "$dest" && -f "$dest.html" ]] && dest+=.html
     if [[ -f "$dest" ]] && ((!FORCE)); then
         log "Skip (exists): $dest"
+        log_row "$(date -Iseconds)" "$url" skip "exists: \`$dest\`, not fetched"
         printf '%s\n' "$dest"
         return 0
     fi
@@ -118,6 +138,7 @@ fetch_one() {
         fi
         mv -f "$partial" "$dest"
         log "Saved: $dest"
+        log_row "$attempt_at" "$url" "$attempt_label" "saved \`$dest\`"
         printf '%s\n' "$dest"
         return 0
     fi
@@ -147,6 +168,11 @@ while [[ $# -gt 0 ]]; do
             FORCE=1
             shift
             ;;
+        -l | --log)
+            [[ $# -ge 2 ]] || die_usage "Missing argument for $1"
+            LOG_FILE="$2"
+            shift 2
+            ;;
         --)
             shift
             urls+=("$@")
@@ -170,6 +196,13 @@ for cmd in curl file; do
         exit "$EX_UNAVAILABLE"
     }
 done
+
+if [[ -n "$LOG_FILE" && ! -s "$LOG_FILE" ]]; then
+    [[ -d "$(dirname "$LOG_FILE")" ]] || die_usage "No such directory for --log: $LOG_FILE"
+    printf '%s\n' "# fetch-url log" "" \
+        "Written by \`bin/fetch-url --log\`, one row per attempt; never edited by hand." "" \
+        "| Access time | URL | Method | Result |" "|---|---|---|---|" >"$LOG_FILE"
+fi
 
 tmpdir=
 cleanup() { [[ -n "$tmpdir" && -d "$tmpdir" ]] && rm -rf "$tmpdir"; }

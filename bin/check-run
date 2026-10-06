@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import runheader  # noqa: E402
 
-VERSION = "check-run 0.5 (contract v0.2)"
+VERSION = "check-run 0.6 (contract v0.2)"
 EX_USAGE = 64
 
 # Element -> regex matched against headings ("## Verdict") or bold labels ("**Verdict.**").
@@ -90,8 +90,8 @@ def check_protocol(run: Path, skip: set[str]) -> list[str]:
     if not m:
         return [*errs, "PROTOCOL.md has no 'Written: <ISO timestamp>'"]
     written = datetime.fromisoformat(m.group(1))
-    # calls.log: a trial harness's per-call log (CONTRACT.md A1), one ISO stamp per model call.
-    for name, what in (("fetch-log.md", "fetch"), ("calls.log", "model call")):
+    # calls.log: a trial harness's per-call log; fetches.md: bin/fetch-url --log rows (CONTRACT.md A1).
+    for name, what in (("fetch-log.md", "fetch"), ("fetches.md", "fetch"), ("calls.log", "model call")):
         try:
             stamps = [datetime.fromisoformat(s) for s in re.findall(ISO, (run / name).read_text(errors="ignore"))]
         except FileNotFoundError:
