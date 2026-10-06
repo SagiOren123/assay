@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 `research/CONTRACT.md` is the base every research run follows. This skill audits it; it does not add rules.
 
-1. **Spawn a fresh subagent** (general-purpose) to do the audit, not the session that edited the contract. Give it this file's checklist and report format. It reads, it does not edit.
+1. **Spawn the `contract-auditor` agent** (`.claude/agents/contract-auditor.md`: Opus, high effort, read-only tools) to do the audit, not the session that edited the contract. It reads steps 2 and 3 of this file itself.
 2. **Checklist.** Each finding names its check number.
    1. **Duty words.** In rule sentences (not headings, quotes, code, or Review questions), duties use `must`, `must not`/`never`, and `may`. Flag `should`, `shall`, `required`, `optional`, `can`/`cannot`, `is allowed`, and soft words ("try to", "ideally").
    2. **One word for one thing.** Each concept keeps one term (e.g. run, verdict, Same result, amendment); take the terms from the contract itself. Flag a synonym used for the same thing, and one word used for two things.
