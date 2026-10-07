@@ -1,6 +1,6 @@
 # assay
 
-Standalone research workspace on programming + AI tooling. Git repo; commit only when the user says. Large files stay out of git (see `README.md`, "What is not in git"). Notes don't link outside it; frozen records (copied `sources/`, trial `src/`/`out/`/`prompts/`) are left as they were, broken links included.
+Standalone research workspace on programming + AI tooling. Git repo; commit only when the user says. Work and commit on master: no branches or worktrees. Large files stay out of git (see `README.md`, "What is not in git"). Notes don't link outside it; frozen records (copied `sources/`, trial `src/`/`out/`/`prompts/`) are left as they were, broken links included.
 
 ## Layout
 
