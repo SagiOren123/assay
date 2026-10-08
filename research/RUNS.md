@@ -71,3 +71,4 @@ change the run's README, then run `bin/run-index > research/RUNS.md`.
 | [2026-10-04-widely-used-patterns](2026-10-04-widely-used-patterns/README.md) | review |  | v0.1 | Widely used patterns not yet covered (2026-10-04) |
 | [2026-10-06-opus-5-5-config-review](2026-10-06-opus-5-5-config-review/README.md) | done | sagi, 2026-10-06 | v0.2 | Opus 5.5 review of the dotclaude config (2026-10-06) |
 | [2026-10-06-software-factories](2026-10-06-software-factories/README.md) | done | sagi, 2026-10-06 | v0.2 | Software factories: an old idea or a new paradigm? (2026-10-06) |
+| [2026-10-07-programming-books](2026-10-07-programming-books/README.md) | wip |  | v0.2 | Programming books: patterns to adopt as agent skills, rules and agents (2026-10-07) |
