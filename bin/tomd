@@ -1,0 +1,164 @@
+#!/bin/sh
+'''exec' uv run --project "$(dirname -- "$0")" python -- "$0" "$@"
+'''
+"""Convert documents to Markdown with docling (files or directories).
+
+Writes a .md copy next to each source. PDF path: standard pipeline, OCR off,
+tables on with TableFormerMode.FAST.
+
+Examples:
+  bin/tomd book.pdf
+  bin/tomd programming_books/
+  bin/tomd a.pdf b.docx some_dir/
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+from docling.datamodel.base_models import InputFormat
+from docling.datamodel.pipeline_options import PdfPipelineOptions, TableFormerMode
+from docling.document_converter import DocumentConverter, PdfFormatOption
+from docling.exceptions import ConversionError
+
+PROGNAME = "tomd"
+VERSION = "0.3"
+EX_USAGE = 64
+
+# Common docling inputs when walking a directory (not exhaustive).
+# Skip .md so directory walks don't rewrite markdown as input.
+DIR_SUFFIXES = frozenset(
+    {
+        ".pdf",
+        ".docx",
+        ".pptx",
+        ".xlsx",
+        ".doc",
+        ".ppt",
+        ".xls",
+        ".odt",
+        ".ods",
+        ".odp",
+        ".epub",
+        ".html",
+        ".htm",
+        ".xhtml",
+        ".asciidoc",
+        ".adoc",
+        ".tex",
+        ".csv",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".tif",
+        ".tiff",
+        ".bmp",
+        ".webp",
+        ".eml",
+        ".msg",
+    }
+)
+
+
+def iter_sources(paths: list[Path], *, recursive: bool) -> list[Path]:
+    """Expand PATH args into a deduped, sorted list of files to convert."""
+    out: list[Path] = []
+    seen: set[Path] = set()
+
+    def add(p: Path) -> None:
+        key = p.resolve()
+        if key in seen:
+            return
+        seen.add(key)
+        out.append(p)
+
+    for path in paths:
+        if path.is_file():
+            add(path)
+            continue
+        if not path.is_dir():
+            print(f"{PROGNAME}: {path}: no such file or directory", file=sys.stderr)
+            continue
+        pattern = "**/*" if recursive else "*"
+        for child in sorted(path.glob(pattern)):
+            if not child.is_file():
+                continue
+            if any(part.startswith(".") for part in child.parts):
+                continue
+            if child.suffix.lower() not in DIR_SUFFIXES:
+                continue
+            add(child)
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        prog=PROGNAME,
+        description="Convert documents to Markdown via docling (FILE or DIR).",
+        epilog="Writes <stem>.md next to each source (or -o FILE for one input). "
+        "Prints each written path on stdout. Exit: 0 all ok, 1 any failed, 64 usage. "
+        "PDFs: layout + TableFormer FAST, OCR off; pass --ocr for scans.",
+    )
+    ap.add_argument("paths", nargs="+", type=Path, metavar="PATH", help="file and/or directory")
+    ap.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        metavar="FILE",
+        help="output .md path (single input file only)",
+    )
+    ap.add_argument("--stdout", action="store_true", help="print markdown instead of writing a file")
+    ap.add_argument("-f", "--force", action="store_true", help="rewrite a .md that is newer than its source")
+    ap.add_argument(
+        "-n",
+        "--no-recurse",
+        action="store_true",
+        help="for directories, only convert files in the top level",
+    )
+    ap.add_argument("--ocr", action="store_true", help="enable OCR (slow on CPU; for scanned PDFs)")
+    ap.add_argument("--version", action="version", version=f"{PROGNAME} {VERSION}")
+    a = ap.parse_args()
+
+    sources = iter_sources(a.paths, recursive=not a.no_recurse)
+    if not sources:
+        print(f"{PROGNAME}: nothing to convert", file=sys.stderr)
+        return 1
+
+    if a.output is not None and (a.stdout or len(sources) != 1):
+        print(f"{PROGNAME}: -o requires exactly one convertible file and no --stdout", file=sys.stderr)
+        return EX_USAGE
+
+    pipeline_options = PdfPipelineOptions()
+    pipeline_options.do_ocr = a.ocr
+    pipeline_options.do_table_structure = True
+    pipeline_options.table_structure_options.mode = TableFormerMode.FAST
+    converter = DocumentConverter(
+        format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline_options)}
+    )
+
+    failed = 0
+    for src in sources:
+        out = a.output if a.output is not None else src.with_suffix(".md")
+        if not a.stdout and not a.force and out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
+            print(out)
+            continue
+        try:
+            result = converter.convert(src)
+        except (OSError, ConversionError, ValueError, RuntimeError) as e:
+            print(f"{PROGNAME}: {src}: {e}", file=sys.stderr)
+            failed += 1
+            continue
+        if a.stdout:
+            md = result.document.export_to_markdown()
+            sys.stdout.write(md if md.endswith("\n") else md + "\n")
+        else:
+            result.document.save_as_markdown(out)
+            print(out)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SystemExit as e:
+        sys.exit(EX_USAGE if e.code == 2 else e.code)
