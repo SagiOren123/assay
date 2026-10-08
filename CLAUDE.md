@@ -10,6 +10,8 @@ Standalone research workspace on programming + AI tooling. Git repo; commit only
 - `arxiv-papers/` — PDFs by arXiv category; `fetch.sh` pulls more.
 - `bin/totext FILE...` — text extract (PDF, HTML, EPUB; `--ocr` for scans) written as a `.txt` next to each source, for grepping; cite the original. `--help` for usage.
 - `bin/check-run RUN_DIR` — contract lint (presence, not truth); `bin/run-index` — prints `research/RUNS.md`.
+- `bin/prep-read FILE...` — full-reading pipeline: `bin/totext`, then chunks of ~50 KB (PDF page markers / `[Lnnn]` line anchors) under `~/.cache/assay/chunks/<stem>/`; prints a TSV row of fetch-log fields (sha256, mtime, pages, .txt bytes, chunk count). `--compact` joins wrapped lines in PDF chunks (~8% fewer bytes to read; `.txt` unchanged). `--pages START END FILE` prints a page range. `bin/mdtable` — add a row / append to a cell in a markdown table. `--help` for usage.
+- `bin/intake RUN HEADING FILE:SLUG...` — hardlink local books into a run's `sources/`, run `bin/prep-read`, log the input and extraction rows in its fetch-log. `bin/quotecheck DIGEST SOURCE` — every quoted fragment in a digest must be in the source `.txt` and near its cited page/line; exit 1 lists the ones to check by hand. Tests (`bin/tests/`): `python3 -m unittest discover -s bin/tests`; `bats bin/tests`.
 - `bin/fetch-url` — download a source a run couldn't fetch (honest UA → browser UA → Wayback raw); save into the run's `sources/`. `--help` for usage.
 - `programming_books/` — reference books (PDF/EPUB); `INDEX.md` lists each with what it is and which task it feeds.
 

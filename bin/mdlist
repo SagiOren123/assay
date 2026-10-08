@@ -1,0 +1,255 @@
+#!/bin/sh
+'''exec' uv run --project "$(dirname -- "$0")" python -- "$0" "$@"
+'''
+"""Convert markdown pipe tables to lists, and lists in that shape back to tables.
+
+A row's first cell is the bullet. Further cells stay in that same item, indented
+two spaces, with no extra bullet. A blank line starts the next row.
+Rewrites the given file in place; stdin (`-`) prints to stdout. See --help.
+"""
+
+import argparse
+import re
+import sys
+from collections.abc import Callable
+from pathlib import Path
+
+PROGNAME = "mdlist"
+VERSION = "0.1"
+EX_USAGE = 64
+
+type Take = Callable[[list[str], int], tuple[list[str], int] | None]
+
+_UNESCAPED_PIPE = re.compile(r"(?<!\\)\|")
+_DELIMITER = re.compile(r":?-{3,}:?")
+_ROW_START = re.compile(r"^- ([^:]+):\s*(.*)$")
+_ROW_CONT = re.compile(r"^  ([^:]+):\s*(.*)$")
+
+
+def pipe_cells(line: str) -> list[str] | None:
+    raw = line.rstrip()
+    if not raw.startswith("|") or not raw.endswith("|"):
+        return None
+    parts = _UNESCAPED_PIPE.split(raw)
+    if len(parts) < 3 or parts[0] != "" or parts[-1] != "":
+        return None
+    return [part.strip().replace("\\|", "|") for part in parts[1:-1]]
+
+
+def is_delimiter(cells: list[str]) -> bool:
+    return bool(cells) and all(_DELIMITER.fullmatch(cell) for cell in cells)
+
+
+def read_table(lines: list[str], i: int) -> tuple[list[list[str]], int] | None:
+    header = pipe_cells(lines[i])
+    if header is None or is_delimiter(header) or i + 1 >= len(lines):
+        return None
+    rule = pipe_cells(lines[i + 1])
+    if rule is None or not is_delimiter(rule) or len(rule) != len(header):
+        return None
+    table = [header]
+    j = i + 2
+    while j < len(lines):
+        cells = pipe_cells(lines[j])
+        if cells is None or len(cells) != len(header) or is_delimiter(cells):
+            break
+        table.append(cells)
+        j += 1
+    if len(table) == 1:
+        return None
+    return table, j
+
+
+def format_list(table: list[list[str]]) -> list[str]:
+    header = table[0]
+    for name in header:
+        if not name:
+            raise ValueError("empty table heading")
+        if ":" in name:
+            raise ValueError(f"table heading contains ':': {name!r}")
+    lines: list[str] = []
+    for row_index, row in enumerate(table[1:]):
+        if row_index:
+            lines.append("")
+        for index, (name, value) in enumerate(zip(header, row, strict=True)):
+            prefix = "- " if index == 0 else "  "
+            body = f"{name}: {value}" if value else f"{name}:"
+            lines.append(prefix + body)
+    return lines
+
+
+def take_table(lines: list[str], i: int) -> tuple[list[str], int] | None:
+    found = read_table(lines, i)
+    if found is None:
+        return None
+    table, end = found
+    return format_list(table), end
+
+
+def field_at(line: str, pattern: re.Pattern[str]) -> tuple[str, str] | None:
+    match = pattern.match(line)
+    if match is None:
+        return None
+    heading = match.group(1).strip()
+    if not heading:
+        return None
+    return heading, match.group(2).strip()
+
+
+def read_record(lines: list[str], i: int) -> tuple[list[tuple[str, str]], int] | None:
+    if i >= len(lines):
+        return None
+    start = field_at(lines[i], _ROW_START)
+    if start is None:
+        return None
+    row = [start]
+    j = i + 1
+    while j < len(lines):
+        cont = field_at(lines[j], _ROW_CONT)
+        if cont is None:
+            break
+        row.append(cont)
+        j += 1
+    return row, j
+
+
+def scan_list(lines: list[str], i: int) -> tuple[list[list[tuple[str, str]]], int] | None:
+    found = read_record(lines, i)
+    if found is None:
+        return None
+    row, j = found
+    rows = [row]
+    headings = [name for name, _ in row]
+    while j < len(lines) and not lines[j].strip() and j + 1 < len(lines):
+        nxt = read_record(lines, j + 1)
+        if nxt is None:
+            break
+        nrow, nj = nxt
+        if [name for name, _ in nrow] != headings:
+            break
+        rows.append(nrow)
+        j = nj
+    return rows, j
+
+
+def format_table(rows: list[list[tuple[str, str]]]) -> list[str]:
+    def cell(text: str) -> str:
+        return text.replace("|", "\\|")
+
+    header = [cell(name) for name, _ in rows[0]]
+    rule = ["---"] * len(header)
+    body = [[cell(value) for _, value in row] for row in rows]
+    return [
+        "| " + " | ".join(header) + " |",
+        "| " + " | ".join(rule) + " |",
+        *("| " + " | ".join(cells) + " |" for cells in body),
+    ]
+
+
+def take_list(lines: list[str], i: int) -> tuple[list[str], int] | None:
+    scanned = scan_list(lines, i)
+    if scanned is None:
+        return None
+    rows, end = scanned
+    return format_table(rows), end
+
+
+def convert_lines(lines: list[str], take: Take) -> list[str]:
+    out: list[str] = []
+    i = 0
+    fence: str | None = None
+    while i < len(lines):
+        stripped = lines[i].lstrip()
+        if stripped.startswith("```"):
+            marker: str | None = "```"
+        elif stripped.startswith("~~~"):
+            marker = "~~~"
+        else:
+            marker = None
+        if marker is not None and (fence is None or fence == marker):
+            fence = None if fence else marker
+            out.append(lines[i])
+            i += 1
+            continue
+        if fence is None:
+            got = take(lines, i)
+            if got is not None:
+                chunk, i = got
+                out.extend(chunk)
+                continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
+def convert(text: str, take: Take) -> str:
+    ended = text.endswith("\n")
+    out = "\n".join(convert_lines(text.splitlines(), take))
+    if ended:
+        out += "\n"
+    return out
+
+
+def main() -> int:
+    epilog = """\
+list shape — indent continues the same row; a blank line starts the next row:
+
+  - Name: Alice
+    Age: 30
+    Role: Engineer
+
+  - Name: Bob
+    Age: 25
+    Role: Designer
+
+Examples:
+  mdlist -l notes.md
+  mdlist -t notes.md -o out.md
+  mdlist -l - < notes.md
+"""
+    parser = argparse.ArgumentParser(
+        prog=PROGNAME,
+        description="Convert markdown pipe tables to heading: value lists, and back.",
+        epilog=epilog,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("--version", action="version", version=f"{PROGNAME} {VERSION}")
+    direction = parser.add_mutually_exclusive_group(required=True)
+    direction.add_argument("-l", action="store_true", help="tables to lists")
+    direction.add_argument("-t", action="store_true", help="lists to tables")
+    parser.add_argument("-o", "--output", type=Path, help="write here instead of the input file")
+    parser.add_argument("file", type=Path, help="markdown file, or - for stdin")
+    args = parser.parse_args()
+    take = take_table if args.l else take_list
+    from_stdin = str(args.file) == "-"
+    try:
+        text = sys.stdin.read() if from_stdin else args.file.read_text()
+    except OSError as err:
+        print(f"{PROGNAME}: {args.file}: {err.strerror or err}", file=sys.stderr)
+        return 1
+    try:
+        out = convert(text, take)
+    except ValueError as err:
+        print(f"{PROGNAME}: {args.file}: {err}", file=sys.stderr)
+        return 1
+    if args.output is not None:
+        dest: Path | None = None if str(args.output) == "-" else args.output
+    else:
+        dest = None if from_stdin else args.file
+    try:
+        if dest is None:
+            sys.stdout.write(out)
+        else:
+            dest.write_text(out)
+    except OSError as err:
+        label = dest if dest is not None else "-"
+        print(f"{PROGNAME}: {label}: {err.strerror or err}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SystemExit as exc:
+        sys.exit(EX_USAGE if exc.code == 2 else exc.code)

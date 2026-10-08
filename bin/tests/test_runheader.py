@@ -1,10 +1,12 @@
-"""Tests for runheader. Run: python3 -m unittest discover bin"""
+"""Tests for runheader. Run: python3 -m unittest discover -s bin/tests"""
 
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-import runheader
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import runheader  # noqa: E402
 
 PLAIN = "# T\nStatus: review\nDate: 2026-01-01\nRun by: me\nContract: v0.2\nType: trial\n"
 

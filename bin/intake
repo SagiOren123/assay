@@ -1,0 +1,112 @@
+#!/bin/sh
+'''exec' uv run --project "$(dirname -- "$0")" python -- "$0" "$@"
+'''
+"""Bring local books into a run: hardlink into RUN/sources/, extract and chunk (bin/prep-read), log in fetch-log.md.
+
+Each FILE:SLUG becomes RUN/sources/SLUG<ext> (a hardlink, no copy). For each source this call linked and prep-read
+succeeded on, one row goes into the table under HEADING in RUN/fetch-log.md:
+  | Time | `<FILE name>` | `<SLUG><ext>` | sha256 | mtime (stat -c %y) |
+and one row per call goes under "## Text extraction" (| Time | Command | Result |).
+prep-read's TSV rows are echoed on stdout. The reading row and the sources/INDEX.md row stay with the reader:
+they need what was read and what the book is.
+"""
+
+import argparse
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+PROGNAME = "intake"
+VERSION = "0.1"
+EX_USAGE = 64
+HERE = Path(__file__).resolve().parent
+EXTRACTION = "## Text extraction"
+
+
+def stat_mtime(p: Path) -> str:
+    """Same text as `stat -c %y`."""
+    ns = p.stat().st_mtime_ns
+    dt = datetime.fromtimestamp(ns // 1_000_000_000).astimezone()
+    return f"{dt:%Y-%m-%d %H:%M:%S}.{ns % 1_000_000_000:09d} {dt:%z}"
+
+
+def link(src: Path, dest: Path) -> bool:
+    """Hardlink src to dest; False if dest was already that link (its input row is already logged)."""
+    if dest.exists():
+        if not dest.samefile(src):
+            raise OSError(f"{dest} exists and is not a link to {src}")
+        return False
+    dest.hardlink_to(src)
+    return True
+
+
+def add_row(log: Path, heading: str, row: str) -> None:
+    r = subprocess.run([str(HERE / "mdtable"), "add-row", str(log), heading, row], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip())
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        prog=PROGNAME,
+        description="Hardlink books into RUN/sources/, run bin/prep-read, and log input and extraction rows in RUN/fetch-log.md.",
+        epilog="Exit: 0 all ok, 1 any file failed (its row is not logged), 64 usage. "
+        'Example: intake research/2026-10-07-programming-books "## Local inputs: books (Batch 3)" '
+        '"programming_books/Release It.pdf:nygard-release-it"',
+    )
+    ap.add_argument("run", type=Path, metavar="RUN")
+    ap.add_argument("heading", metavar="HEADING", help="exact heading line of the input table in fetch-log.md")
+    ap.add_argument("items", nargs="+", metavar="FILE:SLUG")
+    ap.add_argument("-o", "--outdir", type=Path, help="chunk root passed to prep-read (default: prep-read's)")
+    ap.add_argument("--version", action="version", version=f"{PROGNAME} {VERSION}")
+    a = ap.parse_args()
+
+    log = a.run / "fetch-log.md"
+    if not log.is_file():
+        ap.error(f"{log}: no such file")
+    lines = log.read_text().split("\n")
+    for h in (a.heading, EXTRACTION):
+        if h not in lines:
+            ap.error(f"{log}: heading not found: {h!r}")
+    pairs = []
+    for item in a.items:
+        file, sep, slug = item.rpartition(":")
+        if not sep or not file or not slug or "/" in slug:
+            ap.error(f"bad FILE:SLUG: {item!r}")
+        pairs.append((Path(file), slug))
+
+    failed, done = 0, []
+    for src, slug in pairs:
+        dest = a.run / "sources" / f"{slug}{src.suffix.lower()}"
+        try:
+            if not src.is_file():
+                raise OSError("no such file")
+            new = link(src, dest)
+            cmd = [str(HERE / "prep-read"), *(["-o", str(a.outdir)] if a.outdir else []), str(dest)]
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            if r.returncode != 0:
+                raise RuntimeError(r.stderr.strip())
+        except (OSError, RuntimeError) as e:
+            print(f"{PROGNAME}: {src}: {e}", file=sys.stderr)
+            failed += 1
+            continue
+        tsv = r.stdout.strip()
+        print(tsv)
+        f = tsv.split("\t")  # source, sha256, mtime, pdfinfo pages, extracted pages, .txt bytes, chunk dir, chunks
+        now = datetime.now().astimezone().isoformat(timespec="seconds")
+        if new:
+            add_row(log, a.heading, f"| {now} | `{src.name}` | `{dest.name}` | {f[1]} | {stat_mtime(src)} |")
+        done.append(f"{dest.name}: pages {f[3]}/{f[4]} (pdfinfo/extracted), .txt {f[5]} bytes, {f[7]} chunks")
+
+    if done:
+        now = datetime.now().astimezone().isoformat(timespec="seconds")
+        add_row(log, EXTRACTION, f"| {now} | `bin/intake` ({len(done)} files) | exit 0 per file; " + "; ".join(done) + " |")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SystemExit as e:
+        sys.exit(EX_USAGE if e.code == 2 else e.code)

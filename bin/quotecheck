@@ -1,0 +1,215 @@
+#!/bin/sh
+'''exec' uv run --project "$(dirname -- "$0")" python -- "$0" "$@"
+'''
+"""Check a digest's quotes against the source text: is each quote in the book, and near the page or line it cites?
+
+Every "quoted" fragment (12+ chars, within one line of the digest) is searched in SOURCE (the bin/totext .txt),
+after normalising case, curly quotes, dashes, ligatures, whitespace, line-end hyphens and the book's own
+"(116)" page cross-references. A "..." elision passes if each piece is found. If the exact search fails,
+a letters-only search that tolerates a page break (first and last 40 letters) is tried.
+
+Cites are read from the same digest line: "pdf pN" / "[pdf N]" (PDF page), "[LN]" / "LN" (line of SOURCE),
+"pN" / "pp. N-M" (printed page; pdf = printed + offset, inferred from the quotes unless --offset is given).
+A found quote is "ok" if a cite of its kind is within 1 page (or 30 lines) of where it was found.
+
+Statuses: ok, fuzzy (found only by the letters-only search), uncited (no cite on the line),
+moved (cited elsewhere), missing (not in SOURCE: own wording in quote marks, or a misquote).
+Only missing and moved need a look by hand; they set exit 1.
+"""
+
+import argparse
+import bisect
+import re
+import sys
+import unicodedata
+from collections import Counter
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+
+PROGNAME = "quotecheck"
+VERSION = "0.1"
+EX_USAGE = 64
+PAGE_SLACK = 1
+LINE_SLACK = 30
+FRAG = re.compile(r'["“]([^"“”|\n]{12,}?)["”]')
+PDF_CITE = re.compile(r"pdf\.?\s*p?\.?\s*(\d+)(?:\s*[-–]\s*(\d+))?", re.I)
+LINE_CITE = re.compile(r"\bL(\d+)(?:\s*[-–]\s*L?(\d+))?\b")
+PRINTED_CITE = re.compile(r"\bpp?\.?\s*(\d+)(?:\s*[-–]\s*(\d+))?\b")
+
+
+def norm(s: str) -> str:
+    s = unicodedata.normalize("NFKC", s).lower()
+    s = re.sub("[\"“”‘’']", "'", s)
+    s = re.sub(r"[—–]", "-", s)
+    s = re.sub(r"\s*\(\d{2,3}\)", "", s)
+    return re.sub(r"\s+", " ", s).strip(" .,;:")
+
+
+def letters(s: str) -> str:
+    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKC", s).lower())
+
+
+class Index:
+    """Normalised and letters-only copies of SOURCE, each mapping a position back to a page or line number."""
+
+    def __init__(self, text: str) -> None:
+        self.paged = "\f" in text
+        if self.paged:
+            units = [re.sub(r"-\n\s*", "", p) for p in text.split("\f")]
+        else:
+            units = text.split("\n")
+        self.norm, self.norm_starts = self._join(units, norm, " ")
+        self.lett, self.lett_starts = self._join(units, letters, "")
+
+    @staticmethod
+    def _join(units: list[str], f: Callable[[str], str], sep: str) -> tuple[str, list[int]]:
+        parts, starts, pos = [], [], 0
+        for u in units:
+            n = f(u)
+            starts.append(pos)
+            parts.append(n)
+            pos += len(n) + len(sep)
+        return sep.join(parts), starts
+
+    @staticmethod
+    def _find_all(hay: str, needle: str) -> list[int]:
+        out, i = [], hay.find(needle)
+        while i != -1:
+            out.append(i)
+            i = hay.find(needle, i + 1)
+        return out
+
+    @staticmethod
+    def _unit(starts: list[int], pos: int) -> int:
+        return bisect.bisect_right(starts, pos)  # 1-based page or line
+
+    def locate(self, frag: str) -> tuple[str, set[int]]:
+        pieces = [p for p in (norm(x) for x in re.split(r"\s*(?:\.\.\.|…)\s*", frag)) if len(p) >= 8]
+        if not pieces:
+            return "skip", set()
+        hits = [self._find_all(self.norm, p) for p in pieces]
+        if all(hits):
+            return "exact", {self._unit(self.norm_starts, i) for i in hits[0]}
+        found: set[int] = set()
+        for p in (letters(x) for x in re.split(r"\.\.\.|…", frag)):
+            if len(p) < 15:
+                continue
+            if p in self.lett:
+                at = self._find_all(self.lett, p)
+            elif p[:40] in self.lett and p[-40:] in self.lett:
+                at = self._find_all(self.lett, p[:40])
+            else:
+                return "missing", set()
+            found = found or {self._unit(self.lett_starts, i) for i in at}
+        return ("fuzzy", found) if found else ("missing", set())
+
+
+@dataclass(frozen=True, slots=True)
+class Cites:
+    pdf: tuple[int, ...]
+    lines: tuple[int, ...]
+    printed: tuple[int, ...]
+
+
+def spans(rx: re.Pattern[str], s: str) -> tuple[list[int], str]:
+    out = []
+    for m in rx.finditer(s):
+        a = int(m.group(1))
+        b = int(m.group(2)) if m.group(2) else a
+        out.extend(range(a, b + 1) if 0 <= b - a <= 200 else (a,))
+    return out, rx.sub(" ", s)
+
+
+def cites(line: str) -> Cites:
+    pdf, rest = spans(PDF_CITE, line)
+    lines, rest = spans(LINE_CITE, rest)
+    printed, _ = spans(PRINTED_CITE, rest)
+    return Cites(tuple(pdf), tuple(lines), tuple(printed))
+
+
+@dataclass(frozen=True, slots=True)
+class Quote:
+    digest_line: int
+    text: str
+    how: str
+    at: frozenset[int]
+    cites: Cites
+
+
+def near(at: frozenset[int], targets: list[int], slack: int) -> bool:
+    return any(abs(a - t) <= slack for a in at for t in targets)
+
+
+def status(q: Quote, paged: bool, offset: int | None) -> str:
+    if q.how == "missing":
+        return "missing"
+    if paged:
+        targets = list(q.cites.pdf) + ([p + offset for p in q.cites.printed] if offset is not None else [])
+        slack = PAGE_SLACK
+    else:
+        targets, slack = list(q.cites.lines), LINE_SLACK
+    if not targets:
+        return "uncited"
+    if near(q.at, targets, slack):
+        return "ok" if q.how == "exact" else "fuzzy"
+    return "moved"
+
+
+def infer_offset(quotes: list[Quote]) -> int | None:
+    """Most common pdf-minus-printed difference over quotes found on one page and citing one printed page."""
+    diffs = Counter(
+        next(iter(q.at)) - q.cites.printed[0]
+        for q in quotes
+        if q.how == "exact" and len(q.at) == 1 and len(q.cites.printed) == 1
+    )
+    return diffs.most_common(1)[0][0] if diffs else None
+
+
+def check(digest: Path, source: Path, offset: int | None) -> tuple[list[tuple[Quote, str]], int | None, bool]:
+    idx = Index(source.read_text(errors="replace"))
+    quotes = []
+    for n, line in enumerate(digest.read_text().splitlines(), 1):
+        c = cites(line)
+        for frag in FRAG.findall(line):
+            how, at = idx.locate(frag)
+            if how != "skip":
+                quotes.append(Quote(n, frag, how, frozenset(at), c))
+    if offset is None and idx.paged:
+        offset = infer_offset(quotes)
+    return [(q, status(q, idx.paged, offset)) for q in quotes], offset, idx.paged
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        prog=PROGNAME,
+        description="Check a digest's quotes against the source .txt: present, and near the cited page or line.",
+        epilog="Exit: 0 every quote ok/fuzzy/uncited, 1 any missing or moved, 64 usage.",
+    )
+    ap.add_argument("digest", type=Path, metavar="DIGEST")
+    ap.add_argument("source", type=Path, metavar="SOURCE", help="the bin/totext .txt of the book")
+    ap.add_argument("--offset", type=int, help="pdf page = printed page + OFFSET (default: inferred)")
+    ap.add_argument("--all", action="store_true", help="list every quote, not only the ones to check")
+    ap.add_argument("--version", action="version", version=f"{PROGNAME} {VERSION}")
+    a = ap.parse_args()
+    for p in (a.digest, a.source):
+        if not p.is_file():
+            print(f"{PROGNAME}: {p}: no such file", file=sys.stderr)
+            return EX_USAGE
+    results, offset, paged = check(a.digest, a.source, a.offset)
+    counts = Counter(s for _, s in results)
+    unit = "page" if paged else "line"
+    off = f"offset {offset}" if paged else "line cites"
+    print(f"{a.digest}: {len(results)} quotes; " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) + f"; {off}")
+    for q, s in results:
+        if a.all or s in ("missing", "moved"):
+            where = ",".join(map(str, sorted(q.at)[:5])) or "-"
+            print(f"{s}\tdigest l.{q.digest_line}\tfound {unit} {where}\t{q.text[:120]}")
+    return 1 if counts["missing"] or counts["moved"] else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SystemExit as e:
+        sys.exit(EX_USAGE if e.code == 2 else e.code)

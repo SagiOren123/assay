@@ -1,0 +1,165 @@
+#!/bin/sh
+'''exec' uv run --project "$(dirname -- "$0")" python -- "$0" "$@"
+'''
+"""Prepare saved sources for full reading: extract text, split it into reading chunks, print log fields.
+
+Pipeline per FILE: bin/totext (PDF, HTML, EPUB -> .txt next to the source; skipped when FILE is a .txt),
+then split the .txt into chunks of about --size bytes under OUTDIR/<stem>/NNN.txt.
+PDF text keeps one form feed per page, so chunks carry "=== [pdf pN] ===" page markers;
+other text gets a "[Lnnn]" line anchor every 50 lines of the .txt.
+--compact (PDF only) joins wrapped lines within a page to cut per-line overhead when reading.
+Chunks are a reading aid outside the repo; cite the original source, not the extract.
+"""
+
+import argparse
+import hashlib
+import re
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+PROGNAME = "prep-read"
+VERSION = "0.1"
+EX_USAGE = 64
+HERE = Path(__file__).resolve().parent
+DEFAULT_OUT = Path.home() / ".cache" / "assay" / "chunks"
+ANCHOR_EVERY = 50
+WRAP_MIN = 40  # a line at least this long was wrapped by the layout, so the next line continues it
+MAX_LINE = 1500  # stay under the Read tool's ~2000-char line cut
+
+
+def squeeze(text: str) -> str:
+    return re.sub(r"\n\s*\n+", "\n", re.sub(r"[ \t]+", " ", text)).strip()
+
+
+def pdf_pages(text: str) -> list[str]:
+    """Pages split on form feeds; pdftotext ends every page with one, so drop the empty tail."""
+    pages = text.split("\f")
+    if len(pages) > 1 and not pages[-1].strip():
+        pages.pop()
+    return pages
+
+
+def compact(page: str) -> str:
+    """Join each line onto the previous when that raw line was >= WRAP_MIN chars, up to MAX_LINE;
+    drop line-end hyphens before a lowercase word, as bin/quotecheck does when matching."""
+    out: list[str] = []
+    prev_raw = 0
+    for line in page.splitlines():
+        line = line.strip()
+        if out and prev_raw >= WRAP_MIN and len(out[-1]) + len(line) < MAX_LINE:
+            if out[-1].endswith("-") and line[:1].islower():
+                out[-1] = out[-1][:-1] + line
+            else:
+                out[-1] += " " + line
+        else:
+            out.append(line)
+        prev_raw = len(line)
+    return "\n".join(out)
+
+
+def units(text: str, compacted: bool = False) -> list[str]:
+    if "\f" in text:
+        fix = compact if compacted else str
+        return [f"=== [pdf p{i}] ===\n{fix(squeeze(p))}\n" for i, p in enumerate(pdf_pages(text), 1)]
+    out = []
+    for i, line in enumerate(text.splitlines()):
+        line = re.sub(r"[ \t]+", " ", line).strip()
+        if line:
+            out.append(f"[L{i + 1}] {line}\n" if i % ANCHOR_EVERY == 0 else line + "\n")
+    return out
+
+
+def chunk(text: str, size: int, compacted: bool = False) -> list[str]:
+    chunks, buf = [], ""
+    for u in units(text, compacted):
+        if buf and len(buf) + len(u) > size:
+            chunks.append(buf)
+            buf = ""
+        buf += u
+    return chunks + [buf] if buf else chunks
+
+
+def to_txt(src: Path) -> Path:
+    if src.suffix.lower() == ".txt":
+        return src
+    r = subprocess.run([str(HERE / "totext"), str(src)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip() or f"totext exit {r.returncode}")
+    return src.with_suffix(".txt")
+
+
+def pdfinfo_pages(src: Path) -> str:
+    if src.suffix.lower() != ".pdf":
+        return "-"
+    info = subprocess.run(["pdfinfo", str(src)], capture_output=True, text=True).stdout
+    m = re.search(r"(?m)^Pages:\s+(\d+)", info)
+    return m.group(1) if m else "?"
+
+
+def prepare(src: Path, outdir: Path, size: int, compacted: bool = False) -> str:
+    txt = to_txt(src)
+    text = txt.read_text(errors="ignore")
+    dest = outdir / src.stem
+    dest.mkdir(parents=True, exist_ok=True)
+    for old in dest.glob("[0-9][0-9][0-9].txt"):
+        old.unlink()
+    parts = chunk(text, size, compacted)
+    for n, part in enumerate(parts, 1):
+        (dest / f"{n:03d}.txt").write_text(part)
+    sha = hashlib.sha256(src.read_bytes()).hexdigest()
+    mtime = datetime.fromtimestamp(src.stat().st_mtime).astimezone().isoformat(sep=" ")
+    split = len(pdf_pages(text)) if "\f" in text else "-"
+    return "\t".join(map(str, [src, sha, mtime, pdfinfo_pages(src), split, txt.stat().st_size, dest, len(parts)]))
+
+
+def show_pages(src: Path, start: int, end: int) -> None:
+    text = to_txt(src).read_text(errors="ignore")
+    if "\f" in text:
+        pages = pdf_pages(text)
+        for i in range(start, min(end, len(pages)) + 1):
+            print(f"=== [pdf p{i}] ===\n{squeeze(pages[i - 1])}")
+    else:
+        print(squeeze("\n".join(text.splitlines()[start - 1 : end])))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        prog=PROGNAME,
+        description="Extract (bin/totext) and chunk sources for full reading; print one TSV row per FILE: "
+        "source, sha256, mtime, pdfinfo pages, extracted pages, .txt bytes, chunk dir, chunk count.",
+        epilog="Exit: 0 all ok, 1 any file failed, 64 usage. With --pages, print pages START..END of one FILE "
+        "(PDF pages by form feed; line numbers for other text).",
+    )
+    ap.add_argument("files", nargs="+", type=Path, metavar="FILE")
+    ap.add_argument("-o", "--outdir", type=Path, default=DEFAULT_OUT, help=f"chunk root (default {DEFAULT_OUT})")
+    ap.add_argument("--size", type=int, default=50_000, help="target chunk size in bytes (default 50000)")
+    ap.add_argument("--compact", action="store_true", help="PDF chunks: join wrapped lines within a page")
+    ap.add_argument("--pages", nargs=2, type=int, metavar=("START", "END"), help="print a page range instead")
+    ap.add_argument("--version", action="version", version=f"{PROGNAME} {VERSION}")
+    a = ap.parse_args()
+    if a.pages:
+        if len(a.files) != 1:
+            ap.error("--pages takes exactly one FILE")
+        show_pages(a.files[0], *a.pages)
+        return 0
+    failed = 0
+    for src in a.files:
+        if not src.is_file():
+            print(f"{PROGNAME}: {src}: no such file", file=sys.stderr)
+            failed += 1
+            continue
+        try:
+            print(prepare(src, a.outdir, a.size, a.compact))
+        except (OSError, RuntimeError) as e:
+            print(f"{PROGNAME}: {src}: {e}", file=sys.stderr)
+            failed += 1
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except SystemExit as e:
+        sys.exit(EX_USAGE if e.code == 2 else e.code)

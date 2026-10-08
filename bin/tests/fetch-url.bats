@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# fetch-url --log against a local HTTP server; no outside network. Run: bats bin
+# fetch-url --log against a local HTTP server; no outside network. Run: bats bin/tests
 
 setup_file() {
     export SITE="$BATS_FILE_TMPDIR/site"
@@ -22,7 +22,7 @@ setup() {
     OUT="$BATS_TEST_TMPDIR/sources"
     LOG="$BATS_TEST_TMPDIR/fetches.md"
     mkdir -p "$OUT"
-    FETCH="$BATS_TEST_DIRNAME/fetch-url"
+    FETCH="$BATS_TEST_DIRNAME/../fetch-url"
 }
 
 @test "saved fetch writes header and one direct row" {
