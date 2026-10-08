@@ -2,7 +2,7 @@
 
 One row per file. Rows are grouped by topic, and within each group the books that feed `research/TASKS.md` come first.
 
-- **Identity** (author, edition, year, pages) comes from each file's own metadata or title page, checked 2026-10-04. A year is left blank when the file doesn't state it.
+- **Identity** (author, edition, year, pages) comes from each file's own metadata or title page, checked 2026-10-04. The 21 files added on 2026-10-07 were checked that day. A year is left blank when the file doesn't state it.
 - **Main points** are written from general knowledge and have not been checked against the book [U]. The "Explore `programming_books/`" item in `research/TASKS.md` will verify them with page numbers.
 - **Feeds** names the `research/TASKS.md` item or research run the book is a primary source for.
 
@@ -29,6 +29,18 @@ Local copies only: the books are kept out of git, and only this index is tracked
 | `sicp.pdf` | Abelson & Sussman, *Structure and Interpretation of Computer Programs* | 634 | Abstraction barriers; metalinguistic abstraction; interpreters | `foundational-software` |
 | `Software-design-decoded-66-ways-experts-think.pdf` | Petre, van der Hoek & Quach, *Software Design Decoded* | 185 | 66 short observations of how expert designers work | `cognitive-apprenticeship` (expert behaviour) |
 | `Hands-On Design Patterns with Swift.pdf` | Vilmart, Scalzo & De Simone, *Hands-On Design Patterns with Swift*, Packt, 2018 | 401 | GoF patterns in Swift | Low priority |
+| `2018-John Ousterhout-A Philosophy of Software Design.pdf` | Ousterhout, *A Philosophy of Software Design*, 1st ed. (v1.01), Yaknyam Press, 2018 | 188 | Complexity as the enemy; deep vs shallow modules; information hiding; define errors out of existence; design it twice | `2026-10-07-programming-books` Batch 1; source of the "deep modules" vocabulary in `codebase-design` |
+| `[Robert C. Martin series] Feathers, Michael C - Working effectively with legacy code (2013, Prentice Hall PTR) - libgen.li.pdf` | Feathers, *Working Effectively with Legacy Code*, Prentice Hall, © 2005, first printing 2004 (the filename's 2013 is not the book's date) | 457 | Legacy code = code without tests; seams; characterization tests; dependency-breaking techniques catalogue | `2026-10-07-programming-books` Batch 1 |
+| `2018-Martin Fowler-Refactoring Improving the Design of Existing Code.pdf` | Fowler, *Refactoring*, 2nd ed., Pearson, © 2019, ISBN 978-0-13-475759-9 | 455 | Same as the 1st ed., examples in JavaScript; revised catalogue and smells | `2026-10-07-programming-books` Batch 1 (main *Refactoring* source) |
+| `Refactoring-Improving-the-Design-of-Existing-Code-Addison-Wesley-Professional-1999.pdf` | Fowler, Beck, Brant, Opdyke, Roberts, *Refactoring*, 1st ed., 1999. Unofficial reflowed copy: its page numbers are this file's, not the printed book's | 337 | Same as the 1st ed. epub | Rule of three (Q2); edition comparison |
+| `Implementation Patterns - Kent Beck.epub` | Beck, *Implementation Patterns*, Pearson, 2008 (epub date) | epub | About 77 small patterns for code that communicates; values: communication, simplicity, flexibility | `2026-10-07-programming-books` Batch 1 |
+| `Code Simplicity - Max Kanat-Alexander.pdf` | Kanat-Alexander, *Code Simplicity*, 1st ed., O'Reilly, 2012 | 90 | Laws of software design; cost of change; simplicity and maintainability | `2026-10-07-programming-books` Batch 1 |
+| `dokumen.pub_tidy-first-a-personal-exercise-in-empirical-software-design-1nbsped-1098151240-9781098151249-i-6847419.pdf` | Beck, *Tidy First?*, 1st ed., O'Reilly, © 2024 | 125 | Small tidyings; separate structure changes from behaviour changes; coupling, cohesion and the economics of when to tidy | `2026-10-07-programming-books` Batch 1 |
+| `David_J._Agans-Debugging-The_9_Indispensable_Rules_for_Finding_Even_the_Most_Elusive_Hardware_and_Software_Problem__2002.pdf` | Agans, *Debugging: The 9 Indispensable Rules*, AMACOM, © 2002 | 106 | Nine rules: understand the system, make it fail, quit thinking and look, divide and conquer, change one thing at a time, keep an audit trail, check the plug, get a fresh view, if you didn't fix it it ain't fixed | `2026-10-07-programming-books` Batch 1 |
+| `B.W.Kernighan, R.Pike - The Practice of Programming.pdf` | Kernighan & Pike, *The Practice of Programming*, Addison-Wesley, © 1999 (converted from a DjVu scan; has a text layer) | 272 | Style, interfaces, debugging, testing, performance, portability, notation | `2026-10-07-programming-books` Batch 1 |
+| `Effective Unit Testing.pdf` | Koskela, *Effective Unit Testing*, Manning, © 2013 | 249 | Readable, maintainable, trustworthy tests; test smells catalogue; test doubles | `2026-10-07-programming-books` Batch 2 |
+| `Developer Testing_ Building Quality into S - Alexander Tarlinder.epub` | Tarlinder, *Developer Testing: Building Quality into Software*, Addison-Wesley, 2017 (epub date) | epub | Testing techniques for developers: boundaries, equivalence partitions, test doubles, property-based tests | `2026-10-07-programming-books` Batch 2 |
+| `Re-Engineering Legacy Software - Chris Birchall.epub` | Birchall, *Re-Engineering Legacy Software*, Manning (year not stated in the file) | epub | Assessing a legacy codebase; refactor vs rewrite; tooling and team practices | `2026-10-07-programming-books` Batch 2 |
 
 ## Process and requirements
 
@@ -41,6 +53,9 @@ Local copies only: the books are kept out of git, and only this index is tracked
 | `Extreme-programming-explained-embrace-change-2.pdf` | Beck, *Extreme Programming Explained*, 2nd ed. | 294 | Values and practices; short feedback loops; pair programming | Mistake log (feedback loops) |
 | `the-essentials-of-modern-software-engineering-....epub` | Jacobson, Lawson, Ng, McMahon & Goedicke, *The Essentials of Modern Software Engineering*, 2019 | epub | Essence kernel: alphas with states, practices separated from methods | State-machine item (alpha states); research-scheme item |
 | `Software-engineering-a-practitioners-approach.epub` | Pressman, *Software Engineering: A Practitioner's Approach* (edition not stated) | epub | Broad textbook: process models, quality, testing | Low priority |
+| `Accelerate The Science of Lean Software and DevOps Building and Scaling High Performing Technology Organizations by Nicole Forsgren Jez Humble Gene Kim.pdf` | Forsgren, Humble & Kim, *Accelerate*, 1st ed., IT Revolution, © 2018 | 286 | Survey research: four key metrics (lead time, deploy frequency, MTTR, change fail rate); capabilities that drive them | `2026-10-07-programming-books` Batch 3 |
+| `Continuous Delivery Reliable Software Releases Through Build, Test And Deployment Automation.pdf` | Humble & Farley, *Continuous Delivery*, Addison-Wesley, © 2011, first printing 2010 | 497 | Deployment pipeline; build once, deploy many; everything in version control; automated acceptance tests | `2026-10-07-programming-books` Batch 3 |
+| `swe_at_google.2.pdf` | Winters, Manshreck & Wright (eds.), *Software Engineering at Google*, 1st ed., O'Reilly, © 2020 | 602 | Programming integrated over time; Hyrum's law; code review; testing at scale; deprecation | `2026-10-07-programming-books` Batch 1 |
 
 ## Architecture, data and systems
 
@@ -56,6 +71,12 @@ Local copies only: the books are kept out of git, and only this index is tracked
 | `Sam Newman-Building Microservices-O'Reilly Media (2015).pdf` | Newman, *Building Microservices*, 1st ed., 2015 | 473 | Service boundaries; independent deployment; resilience patterns | Backpressure and circuit breakers |
 | `Mastering-API-Architecture-Design-Operate-and-Evolve-API-Based-Systems.pdf` | Gough, Bryant & Auburn, *Mastering API Architecture* | 289 | API design, gateways, versioning, ADRs | Research-scheme item (ADRs) |
 | `Communication-Patterns-a-Guide-for-Developers-and-Architects.pdf` | Read, *Communication Patterns* | 394 | Diagrams, documentation and how to communicate as a developer | `pre-web-technical-writing`; research-scheme item |
+| `2013-Vaughn-Implementing Domain Driven Design.pdf` | Vernon, *Implementing Domain-Driven Design*, Pearson, © 2013 (second printing) | 657 | Bounded contexts and context maps in practice; aggregate design rules; domain events | `2026-10-07-programming-books` Batch 2 |
+| `Domain-Driven Design Distilled - Vernon, Vaughn.pdf` | Vernon, *Domain-Driven Design Distilled*, Pearson, © 2016 | 137 | Short DDD overview: strategic design first; event storming | `2026-10-07-programming-books` Batch 2 |
+| `2015-Scott-Patterns, Principles, and Practices of Domain Driven Design.pdf` | Millett & Tune, *Patterns, Principles, and Practices of Domain-Driven Design*, Wiley, © 2015 | 795 | DDD strategic and tactical patterns with C# examples; integrating bounded contexts | `2026-10-07-programming-books` Batch 2 |
+| `Release It!_ Design and Deploy Production-Ready Software ( PDFDrive ).pdf` | Nygard, *Release It!*, 2nd ed., Pragmatic Bookshelf, © 2018 | 366 | Stability antipatterns and patterns (circuit breaker, bulkheads, timeouts, back pressure); production-ready design | `2026-10-07-programming-books` Batch 3; `2026-10-04-widely-used-patterns` read ch. 5 only |
+| `Site Reliability Engineering.pdf` | Beyer, Jones, Petoff & Murphy (eds.), *Site Reliability Engineering*, 1st ed., O'Reilly, © 2016 | 550 | SLOs and error budgets; eliminating toil; blameless postmortems; monitoring | `2026-10-07-programming-books` Batch 3; mistake log (ch. 15 read in `2026-10-04-mistake-log` from the web copy) |
+| `the-site-reliability-workbook-next18.pdf` | Beyer, Murphy, Rensin, Kawahara & Thorne (eds.), *The Site Reliability Workbook*, 1st ed., O'Reilly, © 2018 (the filename says "next18", possibly a conference edition [U]) | 508 | Hands-on SRE: implementing SLOs, alerting on SLOs, postmortem examples | `2026-10-07-programming-books` Batch 3 |
 
 ## AI and ML
 
@@ -97,6 +118,7 @@ Local copies only: the books are kept out of git, and only this index is tracked
 - **Likely duplicates:**
   - *Head First Design Patterns*: the 2nd and probably the 1st edition.
   - *Domain-Driven Design*: the 2003 manuscript is complete; the other copy lacks its front matter.
+  - *Refactoring* 1st ed.: the epub and the 1999 PDF are the same edition. Neither has the printed book's page numbers.
 - **Scans with no text layer:** Martin's *Agile Software Development* and Jacobson 1992 need OCR before they can be searched.
 - **Incomplete or draft copies:**
   - *Explainable AI* is an early release.
