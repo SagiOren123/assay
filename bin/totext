@@ -1,4 +1,6 @@
-#!/usr/bin/env python3
+#!/bin/sh
+'''exec' uv run --project "$(dirname -- "$0")" python -- "$0" "$@"
+'''
 """Extract plain text from saved sources (PDF, HTML, EPUB) into a .txt next to each file.
 
 The .txt is a derived extract for grepping; cite the original file, not the extract.
@@ -15,7 +17,8 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
-VERSION = "totext 0.1"
+PROGNAME = "totext"
+VERSION = "0.1"
 EX_USAGE, EX_UNAVAILABLE = 64, 69
 MIN_CHARS_PER_PAGE = 50  # below this a PDF is treated as a scan with no text layer
 
@@ -82,7 +85,7 @@ def extract(path: Path, ocr: bool) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        prog="totext",
+        prog=PROGNAME,
         description="Extract text from PDF, HTML or EPUB sources into a .txt next to each file.",
         epilog="Prints each written .txt path on stdout. Exit: 0 all ok, 1 any file failed, 64 usage, "
         "69 pdftotext missing.",
@@ -91,17 +94,17 @@ def main() -> int:
     ap.add_argument("--stdout", action="store_true", help="print the text instead of writing .txt files")
     ap.add_argument("-f", "--force", action="store_true", help="rewrite a .txt that is newer than its source")
     ap.add_argument("--ocr", action="store_true", help="OCR PDFs with no text layer (tesseract)")
-    ap.add_argument("--version", action="version", version=VERSION)
+    ap.add_argument("--version", action="version", version=f"{PROGNAME} {VERSION}")
     a = ap.parse_args()
     if any(f.suffix.lower() == ".pdf" for f in a.files) and not shutil.which("pdftotext"):
-        print("totext: pdftotext not found (poppler)", file=sys.stderr)
+        print(f"{PROGNAME}: pdftotext not found (poppler)", file=sys.stderr)
         return EX_UNAVAILABLE
 
     failed = 0
     for src in a.files:
         out = src.with_suffix(".txt")
         if not src.is_file():
-            print(f"totext: {src}: no such file", file=sys.stderr)
+            print(f"{PROGNAME}: {src}: no such file", file=sys.stderr)
             failed += 1
             continue
         if not a.stdout and not a.force and out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
@@ -110,7 +113,7 @@ def main() -> int:
         try:
             text = extract(src, a.ocr)
         except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, subprocess.CalledProcessError) as e:
-            print(f"totext: {src}: {e}", file=sys.stderr)
+            print(f"{PROGNAME}: {src}: {e}", file=sys.stderr)
             failed += 1
             continue
         if a.stdout:

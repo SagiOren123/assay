@@ -1,0 +1,19 @@
+[project]
+name = "bin"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "docling>=2.135.0",
+    # Listed only so tool.uv.sources can point them at the CPU index (no GPU here).
+    "torch",
+    "torchvision",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+torchvision = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

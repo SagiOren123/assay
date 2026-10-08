@@ -1,4 +1,6 @@
-#!/usr/bin/env python3
+#!/bin/sh
+'''exec' uv run --project "$(dirname -- "$0")" python -- "$0" "$@"
+'''
 """Print the research run index (Markdown) built from each run's README `Status:` line.
 
 The README header is the source of truth (research/CONTRACT.md A2); this index is a render.
@@ -13,7 +15,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import runheader  # noqa: E402
 
-VERSION = "run-index 0.2"
+PROGNAME = "run-index"
+VERSION = "0.2"
 EX_USAGE = 64
 TITLE = re.compile(r"(?m)^# (.+)$")
 
@@ -51,13 +54,13 @@ def render(base: Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        prog="run-index", description="Print the research run index built from README Status: lines."
+        prog=PROGNAME, description="Print the research run index built from README Status: lines."
     )
     ap.add_argument("research_dir", nargs="?", type=Path, default=Path(__file__).parent.parent / "research")
-    ap.add_argument("--version", action="version", version=VERSION)
+    ap.add_argument("--version", action="version", version=f"{PROGNAME} {VERSION}")
     args = ap.parse_args()
     if not args.research_dir.is_dir():
-        print(f"run-index: not a directory: {args.research_dir}", file=sys.stderr)
+        print(f"{PROGNAME}: not a directory: {args.research_dir}", file=sys.stderr)
         return EX_USAGE
     sys.stdout.write(render(args.research_dir))
     return 0

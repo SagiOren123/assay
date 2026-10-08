@@ -1,4 +1,6 @@
-#!/usr/bin/env python3
+#!/bin/sh
+'''exec' uv run --project "$(dirname -- "$0")" python -- "$0" "$@"
+'''
 """Check research run folders for selected items of research/CONTRACT.md Part A.
 
 Checks presence, Status value, timestamp order and INDEX listing, not truth: a run can pass with false claims. Truth is the
@@ -15,7 +17,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import runheader  # noqa: E402
 
-VERSION = "check-run 0.6 (contract v0.2)"
+PROGNAME = "check-run"
+VERSION = "0.6 (contract v0.2)"
 EX_USAGE = 64
 
 # Element -> regex matched against headings ("## Verdict") or bold labels ("**Verdict.**").
@@ -126,18 +129,18 @@ def check_sources(run: Path, text: str) -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        prog="check-run",
+        prog=PROGNAME,
         description="Check research run folders for selected items of research/CONTRACT.md Part A (presence, Status value, timestamp order, INDEX listing; not truth). A group folder is checked for its Status only.",
         epilog="Exit status: 0 all pass, 1 any run fails, 64 usage error.",
     )
     ap.add_argument("runs", nargs="+", type=Path, metavar="RUN_DIR")
-    ap.add_argument("--version", action="version", version=VERSION)
+    ap.add_argument("--version", action="version", version=f"{PROGNAME} {VERSION}")
     args = ap.parse_args()  # argparse exits 2 on bad usage; remapped below
 
     bad = 0
     for run in args.runs:
         if not run.is_dir():
-            print(f"check-run: not a directory: {run}", file=sys.stderr)
+            print(f"{PROGNAME}: not a directory: {run}", file=sys.stderr)
             return EX_USAGE
         errs = check(run)
         bad += bool(errs)
