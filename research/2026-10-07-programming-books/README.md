@@ -1,8 +1,9 @@
 # Programming books: patterns to adopt as agent skills, rules and agents (2026-10-07)
 
-Status: wip
+Status: done
+Reviewed by: sagi, 2026-10-09
 Date: 2026-10-07 (run); sources accessed 2026-10-07
-Run by: claude-opus-5-5, effort high, inline in a Claude Code session (no subagents), plain prompt in PROTOCOL.md; from 2026-10-08, one Opus reader subagent per book plus the main session as judge (READER-BRIEF.md)
+Run by: claude-opus-5-5, effort high, inline in a Claude Code session (no subagents), plain prompt in PROTOCOL.md; from 2026-10-08, one Opus reader subagent per book plus the main session as judge (READER-BRIEF.md); on 2026-10-09 the last four Batch 3 readers ran in parallel at the user's request
 Contract: v0.2
 Type: literature
 
@@ -12,120 +13,126 @@ See [PROTOCOL.md](PROTOCOL.md) (user's prompt verbatim, plus the TASKS.md item i
 
 ## Verdict
 
-Interim, after Batch 2 of 3. That is 32 books on code craft, design, testing, domain-driven design and legacy code: 28 read in full, 2 in part (Meyer, Koskela), 2 (SICP, McConnell) only from verified outside-model quotes, and Booch skipped (Deviations). [CANDIDATES.md](CANDIDATES.md) holds 68 candidates; the tables below show them all once. Batch 3 may re-rank and move rows between tables; the format stays.
+Final, after Batch 3 of 3. Of 49 books in the plan: 33 read in full (one, Use-Case 2.0, is a 30-page article), 8 in part (Meyer, Koskela; Kleppmann, Beyer et al. SRE, Humble & Farley, Jacobson et al. Essence, Bass et al., Newman), 2 (SICP, McConnell) only from verified outside-model quotes, and 6 skipped (Booch; Jacobson 1992, the SRE Workbook, Hohpe, Gough et al., Read; see Deviations). [CANDIDATES.md](CANDIDATES.md) holds 91 candidates; 4 are folded into another row, so the tables below show 87 rows and each candidate exactly once (checked by a script). 36 are must-haves, 51 maybe.
 
 **How to read the tables.**
-- **Conflicts** come first: the book and your config disagree, and the other tables assume your side until you decide.
-- **New** means a new file: a skill, rule or agent (including skills config already points to that don't exist). **Change** means an edit to an existing file, named in `Target` (file + section; dotclaude @13b8bb2).
-- **Must** means three things together: at least 3 supporting authors, a gap in config, and a direct effect on what the agent does. **Suggested** holds the rest; there `Why` says why it is not a must.
-- **Sources (n)**: the first 3 supporting authors and the count of distinct supporting authors, from a row's Books and Evidence cells in CANDIDATES.md. Authors who dispute a row are not counted; `Why` names them. Papers add evidence, not authors (Cheng 2025). Rows that back the same idea are folded into one: `C61 (+C2)`, counting authors across both.
-- **Order**: by Sources count, then by size of the config gap (not covered, then dangling reference, then partly covered).
-- **Theme**: testing, debugging, refactoring/legacy, design, DDD, agent-process.
-- New testing rules go into one new rule file, `testing.md`: config has no language-general testing rule (`py-testing` and `ts-engineering` are per language).
+- **Must** means three things together: at least 3 independent authors, a gap in dotclaude @13b8bb2 (not covered, a skill that config points to but that does not exist, or partly covered where the missing part is the candidate's core), and a direct effect on what the agent does. **Maybe** holds the rest, each with a one-line reason.
+- **Authors**: the count of distinct authors named in a row's Books and Evidence cells in CANDIDATES.md, counted by a script, then the first three. It includes authors who qualify or contest the row (named in `Why must`/`Why maybe` where it matters). Author groups that share a person count once (Humble: Accelerate and Continuous Delivery; Jacobson: Use-Case 2.0 and Essence). Papers add evidence, not authors (Cheng 2025). Mentions of an author as a check still to make ("convergence pending", "check X") are not counted. Folded rows show as `C61 (+C2)` and count authors across both.
+- **Order** (Must): by Authors, then by the size of the config gap (not covered, then dangling reference, then partly covered).
+- **Config @13b8bb2**: what dotclaude already has, from the `rg` rows in fetch-log.md.
+- Conflicts with your config (C53, C4) are in Maybe with the reason; they need your call before either is adopted.
 - **Decision** is yours: `adopt`, `test` (try on agents first), `skip` or `later`, with an optional note after a dash.
 
-### Conflicts: settle first
+### Must have
 
-| ID | Book position | Your config | Sources (n) | Recommend | Decision |
-|---|---|---|---|---|---|
-| C53 | Reuse only within one bounded context; across contexts, duplicate and say why | engineering-discipline §2 rung 2 "Already in this codebase? → reuse it" (no context scope) | Millett & Tune, Evans, Vernon, … (7) | Add a context-scope clause to rung 2 | |
-| C4 | Leave the design as if planned for the change; restructure when it isn't | engineering-discipline §3 surgical changes | Ousterhout, Beck, Martin, … (4) | Keep §3; take Beck's bounded version: clean only inside the task's own diff, list the rest (C9) | |
-
-### Must: new additions
-
-| ID | Name | Form | Theme | What + when | Why | Sources (n) | Decision |
+| # | ID | Candidate | Form | Authors | Config @13b8bb2 | Why must | Decision |
 |---|---|---|---|---|---|---|---|
-| C26 (+C37) | Never weaken a failing test to get green | rule (`testing.md`) | testing | When a test fails: no skip, delete, loosened assert or xfail; only a behaviour change may edit an existing assertion | The agent failure users notice most; Koskela adds a diff check | Beck, Thomas & Hunt, Martin, … (10) | |
-| C27 | Acceptance test through the real entry point first (`tdd`) | skill | testing | Before units, one failing test that drives the real CLI/route/`main` in domain words | `implement` l.9 points to `/tdd`, which does not exist | Freeman & Pryce, Thomas & Hunt, Beck, … (10) | |
-| C24 | Test pain is a design question | rule (`testing.md`) | testing | Long setup, many mocks or private access in a test: stop and name the coupling as a design issue | Stops mocking around a bad design | Beck, Thomas & Hunt, Feathers, … (9) | |
-| C14 (+C31) | Refactoring pass (`refactoring-pass`) | skill | refactoring/legacy | Restructuring without behaviour change: named catalog steps, tests after each, compiler as worklist | `clean-code` points to it; draft is untracked, finish and commit it | Fowler, Feathers, Beck, … (9) | |
-| C61 (+C2) | Contract-first change (`contract-first`) | skill | design | Before a non-trivial function/class/CLI: pre/postconditions (one owner each), invariant, interface comment | Contract before code; a hard-to-write comment is a stop signal | Meyer, Evans, Fowler, … (9) | |
-| C19 | Rewrite gate | rule (step in `legacy-code-changes`) | refactoring/legacy | When a rewrite is proposed: answer the written conditions (cost, why better, small steps) first | Rewrites are the costliest wrong call; not covered | Kanat, Fowler, Beck, … (7) | |
-| C35 | Debugging procedure (`debug`) | skill | debugging | Cause unknown after one look: reproduce, check the plug, look, isolate, one change, fix toggle | No debug skill exists | Agans, Thomas & Hunt, Beck, … (7) | |
-| C21 | Property test from the contract; pin the failing case | skill step (`tdd`) | testing | Code with a stateable invariant: one property test; copy the shrunk failure into a unit test | `py-testing` covers Python only | Thomas & Hunt, Kernighan & Pike, Evans, … (7) | |
-| C28 | Precise, non-vacuous assertions | rule (`testing.md`) | testing | Writing a test: assert what the scenario drives; expected values never derived from the code under test | Vacuous asserts pass on broken code | Freeman & Pryce, Beck, Kanat, … (7) | |
-| C36 | Sibling-bug sweep | skill step (`debug`) | debugging | After a fix: name the mistake as a pattern, search for it, fix or list each hit | Fix the class of bug, not one instance | Kernighan & Pike, Thomas & Hunt, Agans, … (6) | |
-| C7 (+C8) | Legacy change procedure (`legacy-code-changes`) | skill | refactoring/legacy | Changing untested code: characterize current behaviour, find a seam, then change | `clean-code` points to it; does not exist | Feathers, van Deursen & Seemann, Birchall, … (6) | |
-| C55 | Test behaviour through a stable seam | rule + Humble Object (`testing.md`) | testing | Business-rule tests drive a use case or public API, not the class structure | Tests that survive refactoring; Koskela disputes how tight the cut is | Martin, Winters, Freeman & Pryce, … (6) | |
-| C64 | Test-smell review | review flag set (`testing.md`) | testing | After writing or editing tests: flag mock-of-mock, call-count checks, conditional stubs, sleeps | Three books devoted to it; agent-written tests are the risk | Tarlinder, Koskela, Birchall (3) | |
+| 1 | C1 | Red-flag design review | step in `decision-review` (or fresh-eyes agent) | 16: Ousterhout, Fowler, Beck, … | partly: `decision-review` lenses and `thermo-nuclear-code-quality-review` have no fixed red-flag list | Widest convergence; every review names the flag and the line || adopt, applied `816c30c` |
+| 2 | C16 | Revert to green on surprise; stop when unsure | rule (engineering-discipline §4) | 13: Feathers, Fowler, Beck, … | not covered | Ends debugging spirals: restore last green, redo smaller || adopt, applied `816c30c` |
+| 3 | C15 | A test must be seen to fail | rule in `verify` | 12: Feathers, Fowler, Beck, … | partly: `verify` asks for evidence, not a seen failure | A test proves nothing until it has been seen to fail || adopt, applied `816c30c` (`testing`) |
+| 4 | C26 (+C37) | Never weaken a failing test to get green | rule (`testing.md`) | 11: Beck, Thomas & Hunt, Martin, … | not covered (TS strictness only) | The agent failure users notice most: weakening a test to pass || adopt, applied `816c30c` (`testing`) |
+| 5 | C27 | Acceptance test through the real entry point first | skill `tdd` (acceptance test first) | 11: Fowler, Beck, Thomas & Hunt, … | dangling: `implement` l.9 points to `/tdd`, which does not exist | Drives the real entry point before units; fills a missing skill || adopt, applied `816c30c` (`testing`) |
+| 6 | C32 | Invariant placement ladder | rule (engineering-discipline §5) | 11: Ousterhout, Fowler, Martin, … | partly: no placement ladder; `py-data-modeling` makes illegal states unrepresentable (Python only) | One home per constraint: impossible, type, test, comment, manual || adopt, applied `816c30c` |
+| 7 | C61 (+C2) | Contract-first change (`contract-first`) | skill `contract-first` | 11: Fowler, Martin, Evans, … | partly: `codebase-design` lists invariants as part of a design | Contract before code; a hard-to-write comment is a stop signal || adopt, applied `816c30c` (`contract-first`) |
+| 8 | C48 | Pattern-fit gate | rule (engineering-discipline §2) | 10: Fowler, Martin, Evans, … | partly: §2 "no speculative abstractions"; `minimalist` agent | Names the force before adding a pattern, layer or component || adopt, applied `816c30c` |
+| 9 | C23 | Success-criteria question | grilling step in `to-spec` | 9: Kanat-Alexander, Thomas & Hunt, Vernon, … | not covered (rg: `to-spec`, `grill-me`, `grilling`) | One question that pins "done" before work starts || adopt, applied `816c30c` (`grilling`) |
+| 10 | C24 | Test pain is a design question | rule (`testing.md`) | 9: Feathers, Beck, Thomas & Hunt, … | not covered | Test pain stops mocking around a bad design || adopt, applied `816c30c` (`testing`) |
+| 11 | C35 | Debugging procedure (`debug`) | skill `debug` | 9: Beck, Thomas & Hunt, Martin, … | not covered (no debug skill) | A fixed procedure when the cause is unknown || adopt, applied `8963c69` (`diagnosing-bugs` installed) |
+| 12 | C14 (+C31) | Refactoring pass (`refactoring-pass`) | skill `refactoring-pass` | 9: Feathers, Fowler, Beck, … | dangling: `clean-code` points to it; draft is untracked | Named steps, tests after each; finish and commit the draft || adopt, applied `8963c69` (`refactoring-pass`) |
+| 13 | C9 | Single-goal editing | rule (engineering-discipline §3) | 9: Feathers, Fowler, Beck, … | partly: §3 covers dead code only | Second change parked on a list; diffs match the request || adopt, applied `816c30c` |
+| 14 | C29 | Escaped-defect follow-up | step in a bug-fix flow (engineering-discipline §4) | 9: Beck, Martin, Agans, … | partly: §4 has the reproducing test, not why it escaped | Each escaped defect ends in a guard, not a promise || adopt, applied `816c30c` |
+| 15 | C28 | Precise, non-vacuous assertions | rule (`testing.md`) | 8: Beck, Kanat-Alexander, Freeman & Pryce, … | partly: `py-testing` (Python only) | Vacuous asserts pass on broken code || adopt, applied `816c30c` (`testing`) |
+| 16 | C40 | One owner per check (no layered defensive checks) | rule (engineering-discipline §5) | 8: Thomas & Hunt, Evans, van Deursen & Seemann, … | partly: §2 "No error handling for impossible scenarios", §5 boundary validation; no owner rule | No layered defensive checks; contested by van Deursen & Seemann, Nygard || adopt, applied `816c30c`, narrowed (D5) |
+| 17 | C55 | Test behavior through a stable seam, not the class structure | rule + Humble Object (`testing.md`) | 8: Martin, Freeman & Pryce, Winters, … | partly: `clean-code` reference l.157 | Tests that survive refactoring; Koskela disputes how tight || adopt, applied `816c30c` (`testing`) |
+| 18 | C19 | Rewrite gate | step in `legacy-code-changes` | 7: Fowler, Beck, Kanat-Alexander, … | not covered | Rewrites are the costliest wrong call || adopt, covered by `legacy-code-changes` (`8963c69`) |
+| 19 | C36 | Sibling-bug sweep | skill step (`debug`) | 7: Thomas & Hunt, Agans, Kernighan & Pike, … | not covered | Fix the class of bug, not one instance || adopt, applied `816c30c` (`diagnosing-bugs` fork) |
+| 20 | C21 | Property test from the contract; pin the failing case | skill step (`tdd`) | 7: Thomas & Hunt, Martin, Kernighan & Pike, … | partly: `py-testing` l.37 (Python only) | Property test from the contract; pin the shrunk case || adopt, applied `816c30c` (`testing`) |
+| 21 | C34 | Reversibility triage for design decisions | rule (engineering-discipline §1) | 7: Beck, Martin, Petre, … | partly: §1 asks before destructive actions | Care goes to one-way doors only || adopt, applied `816c30c` |
+| 22 | C17 | Hard-to-name stop signal | rule (engineering-discipline §1) | 6: Ousterhout, Fowler, Beck, … | not covered | A cheap stop before a design goes wrong || adopt, applied `816c30c` |
+| 23 | C20 | Redesign for the next feature (preparatory refactoring) | new step in `implement` | 6: Fowler, Beck, Kanat-Alexander, … | partly: `to-tickets` (planning only) | Prep refactor first when a change is awkward || adopt, covered by `refactoring-pass` (`8963c69`) |
+| 24 | C58 | Progress as working slices; halfway cut | rule (delegation, long tasks) | 6: Martin, Meyer, Cohn, … | partly: delegation l.5 (budget); `to-tickets` slices | Working slices and a halfway cut; batch done is not goal done || adopt, applied `816c30c` |
+| 25 | C33 | Temporary things carry an expiry | rule (engineering-discipline §3) | 5: Clausen, Winters, Meyer, … | not covered | Every shim, flag or workaround carries its removal condition || adopt, applied `816c30c` |
+| 26 | C63 | Test list from the specification (`test-design`) | skill `test-design` | 5: Tarlinder, Koskela, Cohn, … | partly: `py-testing` (Python only) | Cases from the spec: partitions, boundaries, one per failure path || adopt, applied `816c30c` (`testing`) |
+| 27 | C69 | Integration-point failure review (cynical reviewer) | review lens in `decision-review` (or agent) | 5: Nygard, Kleppmann, Beyer et al. (SRE), … | partly: `static-performance` P0s (performance lens only); no timeout or breaker text | How I/O code fails; five authors, three of them new in Batch 3 || adopt, applied `816c30c` (`decision-review`) |
+| 28 | C60 | Lifetime and concurrency review | review flag set in `decision-review` | 4: van Deursen & Seemann, Abelson & Sussman, Nygard, … | not covered | Races, lifetimes, clocks and fencing are invisible in a diff || adopt, applied `816c30c` (`decision-review`) |
+| 29 | C75 | Name the end user and who speaks for them | review flag (`to-spec`) | 4: Cohn, Cockburn, Jacobson (Use-Case 2.0 / Essence), … | not covered | Names the end user and the proxy before guessing their needs || adopt, applied `816c30c` (`to-spec`) |
+| 30 | C71 | Rollout-safe change plan (`rollout-plan`) | skill `rollout-plan` | 4: Nygard, Kleppmann, Humble (Accelerate / CD), … | partly: `to-tickets` l.40 expand–contract (code only) | Data and deploy changes that survive old and new code side by side || adopt as archived skill `rollout-plan` (`816c30c`), not installed |
+| 31 | C77 | Failure-first spec: stakeholders, two exits, extension list | change to `to-spec` (new sections) | 4: Cockburn, Jacobson (Use-Case 2.0 / Essence), Kleppmann, … | partly: `to-spec` has no stakeholder, end-condition or failure section | Failures listed before handled; policy questions go to the user || adopt, applied `816c30c` (`to-spec`) |
+| 32 | C73 | Spec ambiguity lint (`spec-lint`) | step in `to-spec` and briefs | 3: Cohn, Cockburn, Jacobson (Use-Case 2.0 / Essence) | not covered | Settles vague words before work || adopt, applied `816c30c` (`to-spec`) |
+| 33 | C89 | Quality words become scenarios (`quality-scenarios`) | skill / step in `to-spec` | 3: Cohn, Beyer et al. (SRE), Bass et al. | not covered | A quality word becomes a number the user signs and a test checks || adopt, applied `816c30c` (`to-spec`) |
+| 34 | C7 (+C8) | Legacy change procedure (`legacy-code-changes`) | skill `legacy-code-changes` | 3: Feathers, van Deursen & Seemann, Birchall | dangling: `clean-code` points to it; does not exist | Characterize, find a seam, then change || adopt, applied `8963c69` (`legacy-code-changes`) |
+| 35 | C64 | Test-smell review: doubles, isolation, truthfulness | review flag set (`testing.md`) | 3: Tarlinder, Koskela, Birchall | partly: `py-testing` anti-patterns (Python only) | Agent-written tests are the risk; three books devoted to it || adopt, applied `816c30c` (`testing`) |
+| 36 | C74 | Acceptance checks by an independent author | fresh-context agent | 3: Cohn, Cockburn, Humble (Accelerate / CD) | partly: `decision-review` l.59 reviews after the code | The oracle cannot inherit the implementer's misreading; Forsgren et al. qualify || adopt, applied `816c30c` (`decision-review`; agent stands in for Cohn's customer, mini-QA 2026-10-09) |
 
-### Must: changes to current config
+### Maybe
 
-| ID | Name | Target | Theme | What + when | Why | Sources (n) | Decision |
-|---|---|---|---|---|---|---|---|
-| C1 | Red-flag design review | `decision-review` (new step) | design | Reviewing a diff or design: walk a fixed red-flag list; each finding cites a line and names the flag | Widest convergence; McConnell's data: reviews find what tests miss | Ousterhout, Fowler, Beck, … (12) | |
-| C16 | Revert to green on surprise; stop when unsure | engineering-discipline §4 | agent-process | A step breaks tests and the cause isn't obvious: restore last green, redo smaller | Ends debugging spirals; most-cited agent habit in the run | Fowler, Freeman & Pryce, Martin, … (11) | |
-| C15 | A test must be seen to fail | `verify` Rules | testing | Before trusting a test as proof: inject the fault or revert the fix, see red, restore | `verify` asks for evidence, not a seen failure | Fowler, Feathers, Thomas & Hunt, … (10) | |
-| C32 | Invariant placement ladder | engineering-discipline §5 | design | Stating a constraint: make it impossible, then type, then test, then comment, then manual check | One home for each rule | Clausen, Winters, Vernon, … (9) | |
-| C9 | Single-goal editing | engineering-discipline §3 | agent-process | A second change suggests itself mid-task: park it on a list, finish the first goal | §3 covers dead code only; diffs that match the request | Feathers, Fowler, Beck, … (8) | |
-| C48 | Pattern-fit gate | engineering-discipline §2 | design | Before adding a named pattern, layer or framework: state the force it resolves and the cheaper option | Stops speculative abstractions and pattern cargo | Evans, Vernon, Millett & Tune, … (8) | |
-| C17 | Hard-to-name stop signal | engineering-discipline §1 | design | No short accurate name for a new thing: stop and raise it as a design question | A cheap stop before a design goes wrong | Ousterhout, Fowler, Beck, … (6) | |
-| C29 | Escaped-defect follow-up | engineering-discipline §4 | debugging | Fixing a bug that reached the user: add "why wasn't it caught?" and one preventive change | §4 has the reproducing test, not the follow-up | Beck, Martin, Agans, … (6) | |
-| C23 | Success-criteria question | `to-spec` (grilling step) | agent-process | Starting a spec or a task with a stated solution: "how will we know this succeeded?"; value tables | One question that pins "done" | Thomas & Hunt, Kanat, Vernon, … (5) | |
-| C33 | Temporary things carry an expiry | engineering-discipline §3 | agent-process | Adding a workaround, flag, shim or TODO: write its removal condition and log it as a task | Flags and shims removed on time; not covered | Clausen, Winters, Meyer, … (5) | |
-| C34 | Reversibility triage | engineering-discipline §1 | agent-process | Choosing a design: label it reversible or not; slow down only on one-way doors | Care goes where it pays | Beck, Petre, Winters, … (5) | |
-| C20 | Redesign for the next feature | `implement` (new step) | refactoring/legacy | A change is awkward in the current structure: bounded prep refactor first, then the change | `to-tickets` has it for planning only | Fowler, Kanat, Beck, … (5) | |
-| C40 | One owner per check | engineering-discipline §5 | design | Adding a guard: decide caller or callee owns the condition, never both | No layered defensive checks; disputed by van Deursen & Seemann | Meyer, Thomas & Hunt, Evans, … (5) | |
-
-### Suggested: new additions
-
-| ID | Name | Form | Theme | What + when | Why only suggested | Sources (n) | Decision |
-|---|---|---|---|---|---|---|---|
-| C45 | Find the missing concept | skill | design | Awkward code: collect domain-term evidence, propose 1–3 candidate concepts | Heavy skill; overlaps C1 and C17 | Evans, Vernon, Millett & Tune, … (6) | |
-| C25 | Learning test before an unfamiliar API | skill step (`tdd`) | testing | Before relying on an unverified API behaviour: a tiny probe test | Partly covered by `verify` | Beck, Thomas & Hunt, Freeman & Pryce, … (4) | |
-| C11 | Story of the system | skill | design | Onboarding to a repo: architecture in 2–3 concepts and its simplifications | Onboarding only | Feathers, Evans, Meyer (3) | |
-| C66 | Slow-suite triage | skill | testing | Suite or CI slow: time per phase and test, then a fixed checklist | Not covered, but triggers rarely | Koskela, Tarlinder, McConnell (3) | |
-| C42 | Context map and integration strategy | skill | DDD | Integrating with another system: map as-is, ask if needed, name one relationship per contact | DDD-specific | Evans, Vernon, Millett & Tune (3) | |
-| C54 | Dependency-direction audit | skill (script + report) | design | Reviewing a layout: import graph, cycles, policy importing I/O | Tool work; per project | Martin, van Deursen & Seemann, Abelson & Sussman (3) | |
-| C10 | Scratch refactoring to understand | skill step (`legacy-code-changes`) | refactoring/legacy | Code too tangled to read: refactor in a throwaway worktree, note findings, discard | Niche | Feathers, Birchall (2) | |
-| C65 | Flaky-test triage | skill | testing | Intermittent failure, or about to add a sleep or retry: avoid, control, isolate | Not covered; triggers rarely | Koskela, Tarlinder (2) | |
-| C63 | Test list from the specification (`test-design`) | skill | testing | Before the first test: partitions, boundaries, 0-1-many from the spec | Two authors | Tarlinder, Koskela (2) | |
-| C57 | State-event matrix audit | skill | design | Code with modes or states: transition table, every unhandled cell gets a test | One author | Martin (1) | |
-| C67 | Evidence before keeping or removing legacy behaviour (`spec-recovery`) | skill | refactoring/legacy | Rewriting or deleting old code: classify each branch keep/drop/ask from its history | One author; strong for rewrites | Birchall (1) | |
-| C68 | Cold-start onboarding audit | agent | agent-process | New or inherited repo: fresh agent follows only the README, logs every guess | One author; cheap to try | Birchall (1) | |
-
-### Suggested: changes to current config
-
-| ID | Name | Target | Theme | What + when | Why only suggested | Sources (n) | Decision |
-|---|---|---|---|---|---|---|---|
-| C43 | Anticorruption translation at one seam | `codebase-design` | DDD | Consuming a foreign model: translate in one adapter; foreign names stay inside it | DDD-specific; adapters cover part | Evans, Vernon, Millett & Tune, … (6) | |
-| C12 | Change-impact sketch | `implement` | refactoring/legacy | Before changing code the agent didn't write: list effect paths, name the pinch point | codegraph already gives call paths | Feathers, Fowler, Beck, … (5) | |
-| C44 | Consistency boundary per invariant | `codebase-design` | DDD | A rule spanning several records: name the cluster that holds it at commit | DDD aggregates only | Evans, Vernon, Millett & Tune, … (4) | |
-| C18 | Change interface or implementation, not both | `to-tickets` | design | Changing a published interface: one side per step, old form deprecated | Expand–contract in `to-tickets` covers it | Beck, Fowler, Kernighan & Pike, … (4) | |
-| C41 | Language drift check | `domain-modeling` | DDD | A term in the request isn't in code or glossary: list mismatches both ways | `domain-modeling` covers part; Vernon disputes keeping a glossary | Evans, Vernon, Millett & Tune, … (4) | |
-| C13 | Mechanical edits separated | git-workflow | agent-process | Codemod, rename or sed across files: own commit, no hand edits mixed in | Fowler 2e disputes it | Feathers, Beck, Winters (3) | |
-| C46 | Use the established formalism first | `domain-modeling` | DDD | Modeling money, time, units, graphs: consult the published model first | Rare trigger | Evans, Millett & Tune, Fowler (3) | |
-| C22 | Don't keep coincidental fixes | failure-evidence | debugging | A symptom went away unexplained: find the cause or revert the extra edits | Partly in failure-evidence | Thomas & Hunt, Martin, Agans (3) | |
-| C30 | Say no with an offer | engineering-discipline §1 | agent-process | Request can't be met as asked: say why, offer the doable part with a gap list | "Push back when warranted" covers most | Martin, Beck, Meyer (3) | |
-| C39 | Baseline before change | `verify` | testing | Repo status unknown: run checks before the first edit, report only new failures | Partly covered | Winters, Abelson & Sussman, McConnell (3) | |
-| C47 | Core-first triage | `improve-codebase-architecture` | design | Choosing what to work on first: state the core concern; generic work stays minimal | Skill uses hot spots instead | Evans, Millett & Tune, Birchall (3) | |
-| C50 | Structure rules with flagged exceptions | `writing-for-agents` | agent-process | Adding or breaking a project rule: flag each exception; many exceptions → change the rule | Meta-rule for your config; low urgency | Evans, Martin, Meyer (3) | |
-| C5 | Why goes in the code, not the commit | git-workflow | agent-process | Committing a subtle fix: the reason a reader needs goes in a code comment | `clean-code` reference covers comments | Ousterhout, Beck, Winters (3) | |
-| C59 | Fail closed; suppressions carry a reason | engineering-discipline §5 | design | Dispatch or auth code: ambiguity errors, missing policy denies; each suppression gives a reason | Partly in §5 | van Deursen & Seemann, Meyer, Birchall (3) | |
-| C60 | Lifetime and concurrency review | `decision-review` | design | Caches, singletons, pools, async handlers: check captive dependencies and disposal | Not covered; Batch 3 (Nygard, Kleppmann) may raise it | van Deursen & Seemann, Abelson & Sussman (2) | |
-| C3 | Define errors out of existence | engineering-discipline §5 | design | Adding an error path: redefine, mask, aggregate, crash or expose, by choice | Partly in §2 | Ousterhout, Fowler (2) | |
-| C38 | Dependency intake check | engineering-discipline §2 | agent-process | Adding a third-party dependency: tests, maintainer, compatibility, pin the version | Partly in the §2 ladder | Winters, van Deursen & Seemann (2) | |
-| C51 | Redelivery-safe message handler | `codebase-design` | design | Writing a message or webhook consumer: idempotent, order-tolerant | Waits for Nygard (Batch 3) | Vernon, Millett & Tune (2) | |
-| C52 | Events-first modeling | `domain-modeling` | DDD | Modeling a new workflow: past-tense events first, then commands, then aggregates | DDD-specific | Vernon, Meyer (2) | |
-| C58 | Progress as working slices; halfway cut | delegation | agent-process | Multi-step work with a budget: report working slices; at half budget, ask what to cut | Agent-specific and promising; few authors | Martin, Meyer (2) | |
-| C62 | Command–query separation | `clean-code` | design | A function returns a value: flag hidden writes; `--check` modes must not fix | Two authors | Meyer, Fowler (2) | |
-| C6 | Config-parameter question | engineering-discipline §2 | design | Adding an option: can the caller choose better than the module can compute? | §2 "no configurability" covers it | Ousterhout, Meyer (2) | |
-| C49 | Escalate only design-doc-changing edits | engineering-discipline §1 | agent-process | A change would alter the glossary, architecture doc or an ADR: ask first | One author | Evans (1) | |
-| C56 | Unstated-behaviour sweep | `verify` | agent-process | Before calling a spec done: list behaviours the spec didn't state, ask about each | One author | Martin (1) | |
+| ID | Candidate | Form | Authors | Why maybe |
+|---|---|---|---|---|
+| C53 | Reuse only within a context (context-scoped DRY) | rule | 8: Martin, Evans, Vernon, … | conflicts with engineering-discipline §2 rung 2 (reuse with no context scope); settle first |
+| C25 | Learning test before relying on an unfamiliar API | skill step | 7: Beck, Thomas & Hunt, Martin, … | partly covered by `verify`; overlaps C83 (verify the actual guarantee) |
+| C18 | Change interface or implementation, not both | rule line | 7: Fowler, Beck, Clausen, … | covered by `to-tickets` expand–contract; overlaps C71 |
+| C43 | Anticorruption translation at one seam | rule | 7: Fowler, Martin, Evans, … | DDD-specific; adapters in `codebase-design` cover part |
+| C12 | Change-impact sketch | skill step | 6: Feathers, Fowler, Beck, … | covered in part by codegraph call paths |
+| C45 | Find the missing concept | skill | 6: Evans, Vernon, Millett & Tune, … | heavy skill; overlaps C1 and C17 |
+| C44 | Consistency boundary per invariant | skill step (design) / review question | 5: Fowler, Evans, Vernon, … | DDD-specific (aggregates); Kleppmann qualifies |
+| C4 | Leave the design as if planned for the change | rule | 4: Ousterhout, Beck, Martin, … | conflicts with engineering-discipline §3 (surgical changes); Beck's bounded version is C9 |
+| C22 | Don't keep coincidental fixes | rule | 4: Thomas & Hunt, Martin, Agans, … | partly covered by failure-evidence |
+| C30 | Say no with an offer | rule | 4: Beck, Martin, Meyer, … | covered by engineering-discipline §1 ("push back when warranted") |
+| C38 | Dependency intake check | rule | 4: Winters, van Deursen & Seemann, Humble (Accelerate / CD), … | partly covered by the §2 ladder; Forsgren et al. qualify |
+| C41 | Language drift check | rule + skill step in `domain-modeling` | 4: Evans, Vernon, Millett & Tune, … | DDD-specific; `domain-modeling` covers part |
+| C5 | Why goes in the code, not the commit | rule | 4: Ousterhout, Beck, Winters, … | `clean-code` covers comments; Humble & Farley qualify (intent in the message) |
+| C6 | Config-parameter question | rule line | 4: Ousterhout, Meyer, Nygard, … | covered by §2 "no configurability" |
+| C13 | Mechanical edits separated | rule | 4: Feathers, Fowler, Beck, … | contested by Fowler 2e |
+| C54 | Dependency-direction audit | skill (script + report) | 4: Martin, van Deursen & Seemann, Abelson & Sussman, … | tool work per project; `clean-code` states the rule |
+| C11 | Story of the system | skill (or a step in `improve-codebase-architecture`/`handoff`) | 3: Feathers, Evans, Meyer | onboarding only |
+| C3 | Define-errors-out-of-existence check | rule (few lines) | 3: Ousterhout, Fowler, Cockburn | partly in §2 and §5 |
+| C42 | Context map and integration strategy | skill | 3: Evans, Vernon, Millett & Tune | DDD-specific |
+| C46 | Use the established formalism first | skill step (before modeling) | 3: Fowler, Evans, Millett & Tune | rare trigger |
+| C47 | Core-first triage | rule | 3: Evans, Millett & Tune, Birchall | `improve-codebase-architecture` uses hot spots instead |
+| C50 | Structure rules with flagged exceptions | rule (for project architecture rules and for the agent config itself) | 3: Martin, Evans, Meyer | meta-rule for config; low urgency |
+| C51 | Redelivery-safe message handler | rule + test step | 3: Vernon, Millett & Tune, Kleppmann | overlaps C69 (retries) and C84; message consumers only |
+| C52 | Events-first modeling (storm before schema) | skill step in `domain-modeling` (or `to-spec`) | 3: Vernon, Meyer, Kleppmann | DDD-specific |
+| C59 | Fail closed; every suppression carries a reason | rule | 3: van Deursen & Seemann, Meyer, Birchall | partly in §5 |
+| C39 | Baseline before change | rule | 3: Winters, Abelson & Sussman, McConnell | partly covered by `verify` |
+| C65 | Flaky-test triage: avoid, control, isolate | skill | 3: Tarlinder, Koskela, Humble (Accelerate / CD) | not covered, but triggers rarely |
+| C66 | Slow-suite triage: measure, then a fixed checklist | skill | 3: McConnell, Tarlinder, Koskela | not covered, but triggers rarely |
+| C10 | Scratch refactoring to understand | skill step | 2: Feathers, Birchall | two authors; niche |
+| C49 | Escalate only design-doc-changing edits | rule | 2: Evans, Humble (Accelerate / CD) | two authors (Evans; Forsgren et al. qualify) |
+| C56 | Unstated-behavior sweep | rule + review flag | 2: Martin, Cohn | two authors; overlaps C77 |
+| C62 | Command–query separation, for code and for the agent's own operations | rule + review flag | 2: Fowler, Meyer | two authors |
+| C68 | Cold-start onboarding audit | agent (fresh context, no prior knowledge of the repo) | 2: Birchall, Humble (Accelerate / CD) | two author groups; strong for inherited repos |
+| C70 | Governor on bulk and unsafe actions | rule (engineering-discipline §1 or §5) | 2: Nygard, Beyer et al. (SRE) | two authors; partly covered by engineering-discipline l.17 |
+| C78 | Brief rigor follows the reader's distance | change to delegation (Brief) | 2: Cockburn, Jacobson (Use-Case 2.0 / Essence) | two author groups; overlaps C87 (both change the delegation brief) |
+| C82 | Environments change only through version control | rule (few lines) | 2: Nygard, Humble (Accelerate / CD) | two authors; cheap rule, test it first |
+| C83 | Measurement design for evals and research claims (`measure-design`) | skill (for skill trials and research protocols) | 2: Humble (Accelerate / CD), Beyer et al. (SRE) | two author groups; feeds the with/without skill trials |
+| C84 | Dataflow map before adding a derived store | skill step (in `codebase-design`) or review flag | 2: Kleppmann, Newman | two authors; data-system changes only |
+| C91 | Delivery pipeline audit (`pipeline-audit`) | skill (checklist with file:line evidence) | 2: Nygard, Humble (Accelerate / CD) | two independent author groups (Humble co-wrote two); CI/CD work only |
+| C57 | State-event matrix audit | skill (or a review step for protocol/UI code) | 1: Martin | one author |
+| C67 | Evidence before keeping or removing legacy behaviour (`spec-recovery`) | skill | 1: Birchall | one author; strong for rewrites |
+| C72 | Logs written for the operator | review flag | 1: Nygard | one author; service code only |
+| C76 | Blind multi-agent estimate (`delphi`) | agent workflow | 1: Cohn | one author; costs N parallel runs |
+| C79 | Merge review comments in one pass | rule (few lines) | 1: Cockburn | one author; small |
+| C80 | Outcome metrics for delivery and for agent work (`delivery-metrics`) | skill (script + report) | 1: Humble (Accelerate / CD) | one author group; needs CI history |
+| C81 | Testability and deployability as the architecture test | change to `improve-codebase-architecture` (or `codebase-design`) | 1: Humble (Accelerate / CD) | one author group; overlaps C54 and C90 |
+| C85 | Append-only action log for long agent tasks | agent workflow (ambitious) | 1: Kleppmann | one author; ambitious, untested |
+| C86 | Personal-data review flag | review flag | 1: Kleppmann | one author; domain-specific (personal data) |
+| C87 | Budget and criticality flow down to subagents | change to delegation (Brief) | 1: Beyer et al. (SRE) | one author group; partly covered by delegation l.5, l.8 |
+| C88 | Progress as states with checkpoint gates (`state-ledger`) | skill + rule (gate at task start), optional fresh-context health-check agent | 1: Jacobson (Use-Case 2.0 / Essence) | one independent author (Jacobson in both sources); overlaps C58 |
+| C90 | Scenario-based architecture evaluation (ATAM-lite) | agent (fresh context, did not write the design) + skill wrapper | 1: Bass et al. | one author group; overlaps C1 and C69 |
 
 ## Method
 
-PROTOCOL.md reading plan. Each book was hardlinked into `sources/`, then extracted with `bin/totext` and chunked with `bin/prep-read`. It was read in full, chunk by chunk (Batch 1 inline; from Batch 2 book 7 on by one Opus reader subagent per book, READER-BRIEF.md). Exceptions are in Deviations: Meyer and Koskela read in part; SICP and McConnell taken only from outside-model quotes verified against the `.txt`. A digest was written per book (`digests/`, PROTOCOL fields), and the candidates were merged into CANDIDATES.md after each book. Coverage of each candidate was checked against dotclaude config @13b8bb2 with `rg` (every query is in fetch-log.md). Each quote was checked against the `.txt` before it went into a digest. Exemplar check: the digests' "Exemplar trace" sections.
+PROTOCOL.md reading plan. Each book was hardlinked into `sources/`, then extracted with `bin/totext` and chunked with `bin/prep-read` (Batch 3 through `bin/intake`). It was read chunk by chunk (Batch 1 inline; from Batch 2 book 7 on by one Opus reader subagent per book, READER-BRIEF.md; the last four Batch 3 books by four readers in parallel at the user's request). Partial reads (Meyer, Koskela, and six Batch 3 books) followed cuts agreed with the user; the judge checked each cut against the book's own contents and gave the reader chunk and line ranges ("Read ONLY these ranges"). SICP and McConnell were taken only from outside-model quotes verified against the `.txt`. A digest was written per book (`digests/`, PROTOCOL fields). The judge re-ran `bin/quotecheck`, did a recall check against the contents, ran the Candidate test against dotclaude config @13b8bb2 with `rg` (every query is in fetch-log.md), and merged candidates into CANDIDATES.md with `bin/mdtable` (pre-merge backups, a 12-column check, and a check that every book quote added to CANDIDATES is in the book's `.txt`). The Verdict's Authors counts come from a script over CANDIDATES.md's Books and Evidence cells; must/maybe placement is the judge's, by the rule above. Exemplar check: the digests' "Exemplar trace" sections.
 
 ## Unverified / caveats
 
 - Inferences are marked: the effect on agent and on user, and every "Aged badly" section.
-- Studies the books cite were [S] via the book. Those you supplied were checked on 2026-10-07 in [digests/source-checks.md](digests/source-checks.md): 3 confirmed, 6 partly (the book drops a condition or bends a number: Martin's TDD multiples, Hsee, Knightmare, Winters's "almost all" single reviewer and readability for Java, Sadowski 2015 sample size), Aristotle secondary only. The rest are still [S]; see research/MISSING_SOURCES.md, section programming-books.
-- Page anchors: K&P is OCR from a DjVu scan, and its code listings are partly garbled (prose is fine). Fowler 2e is an online-reader export with no printed pages (cited by pdf page). EPUBs are cited by chapter/section plus `.txt` line.
-- Convergence counts are by distinct author, taken from the Books and Evidence columns. A "partly covered" verdict rests on `rg` hits, not on a full read of every config file.
+- Studies the books cite were [S] via the book. Those you supplied were checked on 2026-10-07 in [digests/source-checks.md](digests/source-checks.md): 3 confirmed, 6 partly (the book drops a condition or bends a number: Martin's TDD multiples, Hsee, Knightmare, Winters's "almost all" single reviewer and readability for Java, Sadowski 2015 sample size), Aristotle secondary only. The rest, including all Batch 3 citations, are still [S]; see research/MISSING_SOURCES.md, section programming-books.
+- Page anchors: K&P is OCR from a DjVu scan, and its code listings are partly garbled (prose is fine). Fowler 2e is an online-reader export with no printed pages (cited by pdf page); so are Accelerate (calibre reflow) and Newman. Nygard's pdf-to-printed offset drifts from 14 to 4 (blank versos dropped); quotecheck's "moved" lines there were re-checked against the running heads. EPUBs are cited by chapter/section plus `.txt` line. Accelerate's text drops the fi/fl/ff/Th ligatures; its reader quoted fragments without them.
+- Partial reads: eight books were read only in agreed chapters (Deviations). A candidate from those books may miss support or dissent elsewhere in the same book; their digests mark anything taken from outside the ranges. Figures and tables that are images (GoF; Essence's alpha state cards and Ch 11 tables; Accelerate's figures) were not read.
+- Authors are counted by a script with an alias list (book abbreviations such as GOOS, PoEAA, OOSC map to their authors). It counts every author named in the Books and Evidence cells, supporters, qualifiers and contesters alike, except pending-check mentions; author groups sharing a person count once. A "partly covered" verdict rests on `rg` hits, not on a full read of every config file. Must/maybe placement is a judgment by the stated rule; the Authors column is mechanical.
 - SICP and McConnell rest on quotes another model chose (verified here, but no recall check); their rows add evidence only.
-- The Verdict's Sources count is supporting authors only, from a script over CANDIDATES.md's Books and Evidence cells, with dissent judged by hand (C13 Fowler, C40 van Deursen & Seemann, C55 Koskela). Authors who qualify a row but agree with its core are counted.
-- No second-agent QA yet (contract layer 3).
+- No second-agent QA yet for Batches 2–3 (contract layer 3).
 
 ## Reproduce
 
@@ -158,8 +165,16 @@ For one book: `bin/prep-read sources/<book>` and read the chunks it prints. Chec
   - **Skip (5):** Jacobson 1992 (a scan needing OCR of 546 pages; its use-case ideas come through Cockburn and Use-Case 2.0); *The Site Reliability Workbook* (overlaps the SRE book); Hohpe *Architect Elevator*; Gough et al. *Mastering API Architecture* (overlaps Newman); Read *Communication Patterns*.
   - Same rules as Batch 2: one reader at a time, ask the user before each book, re-rank the Verdict (must-have / maybe tables, no cap) after the batch, then stop.
 - 2026-10-08 — Verdict format (user, in a grilling session, all recommended options): five tables instead of must-have/maybe: Conflicts, Must new, Must change, Suggested new, Suggested change. Columns `ID | Name | Form/Target | Theme | What + when | Why | Sources (n) | Decision`; Decision values `adopt | test | skip | later`. Sources now counts supporting authors only, so C13 (4→3), C21 (9→7), C26 (8→7 before the merge), C40 (6→5) and C55 (7→6) dropped; C21 and C26 had counted authors named only as "check X" or not in the cells. Folded rows: C2 into C61, C37 into C26, C8 into C7, C31 into C14 (marked in CANDIDATES.md). Must/Suggested assignments unchanged except C53 and C4, which moved to Conflicts. Ranking is re-done after Batch 3; the format stays.
+- 2026-10-09T08:11+03:00 — Batch 3 started in a new session, by the approved cut (2026-10-08T22:00). All 11 books were taken in by one `bin/intake` call under the new fetch-log heading "Local inputs: books (Batch 3)"; Cockburn from `~/Downloads/Books/` (same sha256 as the programming_books copy). The judge checked each partial cut against the book's contents and mapped it to chunk and line ranges (Kleppmann Ch 7–8, 11–12; SRE Ch 4, 5, 15, 21, 22; Continuous Delivery Ch 2, 4, 5; Essence Ch 5, 6, 11; SAiP Ch 3, 21; Newman Ch 4, 11). The user was asked before each book. Two choices on the way: SRE without Ch 3 (error budgets; user: "Go as cut"); Essence without the optional Ch 8 (games), taken as the default when the user asked to run the rest in parallel.
+- 2026-10-09T08:53+03:00 — Accelerate's text drops the fi/fl/ff and Th ligatures (Type 3 fonts; no other extractor available). The reader was told to quote the real words and flag the misses; in the end it chose fragments without ligatures, and quotecheck found all 133.
+- 2026-10-09 — Parallel readers (user: "do thhe othesrs to in paralell", after asking how many were left): Essence, SAiP and Newman were launched alongside the running Continuous Delivery reader. The judge steps stayed sequential.
+- 2026-10-09T13:14+03:00 — Verdict format (user's Batch 3 instruction): two tables, Must have and Maybe, with no cap, replacing the five-table format of 2026-10-08. Authors now counts every author named in a row's Books and Evidence cells, including those who qualify or contest it; author groups that share a person count once. The Conflicts table is gone: C53 and C4 are in Maybe, marked as conflicts. Must/maybe moves against Batch 2: C58, C60 and C63 moved up (Batch 3 authors), C40 stayed despite Nygard's dissent; the five-table rows C25, C18, C12, C22, C30, C39 stayed in Maybe; seven Batch 3 rows (C69, C71, C73, C74, C75, C77, C89) entered Must.
+
+- 2026-10-09 — Closed (user: "lets close this reaseach"). Must rows: Decision cells filled from APPLY-PLAN.md (all applied in dotclaude or archived). Maybe rows: 12 promoted and applied (APPLY-PLAN rows marked P); the other Maybe rows are not adopted. APPLY-PLAN row 8.2 (TASKS.md follow-ups) not done; QA for Batches 2–3 limited to the mini-QA (user, 2026-10-09).
 
 ## QA statement
 QA by: claude-opus-5-5 (subagent session), 2026-10-07. Checked: 37 [P] claims (all in Verdict + 22 random others) against sources/. Details: qa-claims.md.
 Result: 37 ok / 0 wrong / 0 not found. Reproduce section followed: partly (Kanat: prep-read and one claim re-derived; dotclaude coverage rg not re-run), outcome: same verdict.
 Scope: the verdict answers the PROTOCOL.md question as asked: partly — interim answer for Batch 1's 17 books only (Batches 2–3 pending), and the top 10 holds skills and rules but no agent-form candidate.
+
+Mini-QA, 2026-10-09, by claude-opus-5-5 (subagent session; not the run's author): 15 [P] claims behind the config rows applied from APPLY-PLAN.md, seeded sample, all from Batch 2–3 books. Result: 13 ok / 1 page wrong / 1 overstated / 0 wrong / 0 not found. Details: qa-claims.md, section "Mini-QA (2026-10-09)". Fixed: C29's Forsgren pages (CANDIDATES.md). Not changed: C23's Cockburn step-count wording, which is overstated (the book gives 3–8 steps as typical, 11 as the most it has seen, and "nothing magical about those numbers"). Config row 5.1 doesn't use that part. Rule-vs-book gaps found, decision open: row 1.4 (C70) "dry-run first, halt on first unexpected result" is not in Nygard pp135–136 ("slow things down … for humans to get involved"); row 3.4 (C74) swaps Cohn's customer-written acceptance tests for a fresh-context agent. Batch 2–3 claims outside these rows have no QA (scope cut by the user, 2026-10-09).
