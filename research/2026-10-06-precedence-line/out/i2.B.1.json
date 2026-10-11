@@ -1,0 +1,98 @@
+{
+ "duration_api_ms": 17274,
+ "stop_reason": "end_turn",
+ "session_id": "3e8ac04b-d633-4039-af6c-4732cd62d7d5",
+ "total_cost_usd": 0.0740294,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5198,
+  "cache_read_input_tokens": 2187,
+  "output_tokens": 1600,
+  "output_tokens_details": {
+   "thinking_tokens": 469
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5198,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "not_available",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1600,
+    "cache_read_input_tokens": 2187,
+    "cache_creation_input_tokens": 5198,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5198
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1600,
+   "cacheReadInputTokens": 2187,
+   "cacheCreationInputTokens": 5198,
+   "webSearchRequests": 0,
+   "costUSD": 0.0740294,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 469,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Don't have the earlier review in this session, so I'm assuming the \"other medium fix\" was something like `compgen -G \"$dir/*.md\"` to check whether a glob matches anything. Correct me if it was different.\n\n## `${rule##*/}` / `${name%.md}` vs `$(basename \"$rule\" .md)`\n\nSame result for normal paths like `rules/foo.md` \u2192 `foo`.\n\n| | Parameter expansion | `basename` |\n|---|---|---|\n| Cost | Builtin string op, no process | `$(...)` runs a subshell plus the external `/usr/bin/basename` |\n| In a loop of N files | ~free | N forks + execs, noticeable at hundreds of files |\n| Trailing slash `dir/` | `${x##*/}` \u2192 empty | \u2192 `dir` |\n| Name is exactly `.md` | `${x%.md}` \u2192 empty | \u2192 `.md` (won't strip the whole name) |\n| Name starting with `-` | fine | needs `basename -- \"$x\"` |\n\n- `##*/` removes the longest prefix matching `*/`, i.e. everything up to the last `/`.\n- `%.md` removes the shortest suffix matching `.md`.\n\nThe edge cases don't apply to a `for rule in dir/*.md` loop, since the glob never yields trailing slashes. So the only real difference is speed, and parameter expansion wins.\n\n## Why `compgen -G` and not `ls`\n\nIf the goal is \"does `*.md` match anything?\":\n\n- **Unmatched glob:** without `nullglob`, bash passes the literal `dir/*.md` to the command.\n  - `ls` then errors and exits 2. To use it as a test you have to write `ls dir/*.md >/dev/null 2>&1`.\n  - That `2>/dev/null` also hides real errors, like permission denied. That breaks the \"never silently swallow\" rule.\n- **`compgen -G`:** a bash builtin. Returns exit 0 if it matches, 1 if not, prints nothing to stderr, and doesn't fork.\n- **Many matches:** `ls dir/*.md` can hit \"argument list too long\" (ARG_MAX), because bash expands the glob into argv for an external program. `compgen` expands it inside bash, so there's no argv limit.\n\nSo `ls` *works* as a yes/no check, but it's noisier, slower, and hides errors. `compgen -G` is the idiomatic test.\n\n**Caveat:** if you're *iterating* over the files, use neither. Parsing `ls` output breaks on spaces and newlines in filenames, and `compgen` output is newline-split the same way. Use:\n\n```bash\nshopt -s nullglob\nfor rule in dir/*.md; do ...; done\n```\n\nAlso, `compgen` is bash-only. That's fine for a `#!/usr/bin/env bash` script, but it won't work in `sh`/dash or in your fish shell.\n\n`\u2605 Insight \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n- A common thread in shell perf fixes: avoid `$(external_cmd)` inside loops. Bash builtins (`${..}`, `compgen`, `[[ ]]`, `printf -v`) skip a fork+exec each time.\n- An unmatched glob staying literal is the root cause of many \"file `*.md` not found\" bugs. `nullglob` and `compgen -G` are the two standard ways to deal with it.\n`\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`",
+ "ttft_ms": 6991,
+ "type": "result",
+ "duration_ms": 17309,
+ "uuid": "66b16f19-436f-4fad-a441-295480495f2a",
+ "ttft_stream_ms": 1269,
+ "time_to_request_ms": 32,
+ "first_content_frame_ms": 1269,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

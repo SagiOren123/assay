@@ -1,0 +1,98 @@
+{
+ "duration_api_ms": 17860,
+ "stop_reason": "end_turn",
+ "session_id": "37e3280c-af3a-434a-997d-ba1aa7142b87",
+ "total_cost_usd": 0.078611,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6757,
+  "cache_read_input_tokens": 535,
+  "output_tokens": 1222,
+  "output_tokens_details": {
+   "thinking_tokens": 231
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6757,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "not_available",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1222,
+    "cache_read_input_tokens": 535,
+    "cache_creation_input_tokens": 6757,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6757
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1222,
+   "cacheReadInputTokens": 535,
+   "cacheCreationInputTokens": 6757,
+   "webSearchRequests": 0,
+   "costUSD": 0.078611,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 231,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "# How an HTTP request works\n\n## 1. Find the server address\n- You type a URL, for example `https://example.com/page`.\n- The browser reads the host name: `example.com`.\n- The browser asks a DNS server for the IP address of that host.\n- The DNS server sends back the IP address, for example `93.184.216.34`.\n\n## 2. Make a connection\n- The browser opens a TCP connection to the server on port 443 (HTTPS) or port 80 (HTTP).\n- TCP uses a three-step handshake: SYN, SYN-ACK, ACK.\n- For HTTPS, the browser and server then do a TLS handshake.\n- The TLS handshake makes a secure, encrypted channel.\n\n## 3. Send the request\nThe browser sends a text message to the server. The message has three parts:\n\n```\nGET /page HTTP/1.1            \u2190 request line: method, path, version\nHost: example.com             \u2190 headers: data about the request\nUser-Agent: Firefox/130\nAccept: text/html\n                              \u2190 empty line: end of headers\n(body)                        \u2190 optional: data for POST or PUT\n```\n\n- The **method** tells the server the action to do:\n  - `GET`: get data.\n  - `POST`: send new data.\n  - `PUT`: replace data.\n  - `DELETE`: remove data.\n- The **headers** give more data, for example the content type, cookies, or authorization.\n- The **body** is empty for most `GET` requests.\n\n## 4. The server does the work\n- The server reads the request line and the headers.\n- The server finds the correct resource or program for the path.\n- The program can read a database or other files.\n- The server then makes a response.\n\n## 5. Receive the response\nThe server sends a response with the same structure:\n\n```\nHTTP/1.1 200 OK               \u2190 status line: version, code, text\nContent-Type: text/html       \u2190 headers\nContent-Length: 1256\n\n<html>...</html>              \u2190 body\n```\n\n- The **status code** tells the result:\n  - `2xx`: success (`200 OK`).\n  - `3xx`: redirect. Go to a different URL.\n  - `4xx`: client error (`404 Not Found`).\n  - `5xx`: server error (`500 Internal Server Error`).\n\n## 6. Use the response\n- The browser reads the body.\n- For HTML, the browser shows the page.\n- The page can refer to more files (CSS, images, scripts).\n- The browser sends a new request for each of these files.\n- The browser can keep the same TCP connection open for these requests.\n\n`\u2605 Insight \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n- HTTP is **stateless**. The server does not remember the last request. Cookies and tokens in headers give the \"memory\".\n- HTTP/1.1 is text. HTTP/2 uses binary frames and sends many requests on one connection at the same time. HTTP/3 uses QUIC on UDP, not TCP.\n- To see a real request, run `curl -v https://example.com`. Lines with `>` are the request. Lines with `<` are the response.\n`\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`",
+ "ttft_ms": 5967,
+ "type": "result",
+ "duration_ms": 17901,
+ "uuid": "0a8262d0-4851-4be4-943a-f61f7bb396f7",
+ "ttft_stream_ms": 2561,
+ "time_to_request_ms": 40,
+ "first_content_frame_ms": 2561,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

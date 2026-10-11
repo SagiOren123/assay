@@ -1,0 +1,98 @@
+{
+ "duration_api_ms": 20107,
+ "stop_reason": "end_turn",
+ "session_id": "d2dfb551-c304-49ad-9100-1c99b0418cf1",
+ "total_cost_usd": 0.09423100000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6757,
+  "cache_read_input_tokens": 535,
+  "output_tokens": 2003,
+  "output_tokens_details": {
+   "thinking_tokens": 511
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6757,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "not_available",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2003,
+    "cache_read_input_tokens": 535,
+    "cache_creation_input_tokens": 6757,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6757
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2003,
+   "cacheReadInputTokens": 535,
+   "cacheCreationInputTokens": 6757,
+   "webSearchRequests": 0,
+   "costUSD": 0.09423100000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 511,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "# How an HTTP Request Works\n\n## General\n\nHTTP (Hypertext Transfer Protocol) is a set of rules. A client and a server use these rules to send data. The client is usually a web browser. The server is a computer that keeps web pages and data.\n\nThe client sends a **request**. The server sends a **response**. Each request has one response.\n\n## Procedure: From URL to Page\n\n1. **Read the URL.** The browser divides the URL into parts:\n   - Scheme: `https`\n   - Host: `example.com`\n   - Port: `443` (the default for HTTPS)\n   - Path: `/index.html`\n\n2. **Find the IP address (DNS).** The browser asks a DNS server for the IP address of the host. The DNS server sends back the address, for example `93.184.215.14`.\n\n3. **Open a TCP connection.** The client and the server do a \"three-way handshake\":\n   - The client sends `SYN`.\n   - The server sends `SYN-ACK`.\n   - The client sends `ACK`.\n\n   The connection is now open.\n\n4. **Make the connection secure (HTTPS only).** The client and the server do a TLS handshake. The server sends its certificate. The client makes sure that the certificate is valid. Then both sides make shared keys. After this step, all data is encrypted.\n\n5. **Send the request.** The client sends a text message to the server:\n\n   ```http\n   GET /index.html HTTP/1.1\n   Host: example.com\n   User-Agent: Mozilla/5.0\n   Accept: text/html\n   ```\n\n6. **Process the request.** The server reads the method and the path. It finds the file, or it runs a program to make the data.\n\n7. **Send the response.** The server sends a text message back:\n\n   ```http\n   HTTP/1.1 200 OK\n   Content-Type: text/html\n   Content-Length: 1256\n\n   <html>...</html>\n   ```\n\n8. **Show the page.** The browser reads the HTML. If the HTML refers to more files (images, CSS, scripts), the browser sends more requests for them.\n\n9. **Close or keep the connection.** In HTTP/1.1, the connection usually stays open for more requests (\"keep-alive\"). After a period with no data, one side closes it.\n\n## Parts of a Request\n\n| Part | Function | Example |\n|---|---|---|\n| Method | Tells the server what to do | `GET`, `POST`, `PUT`, `DELETE` |\n| Path | Tells the server which resource to use | `/users/42` |\n| Version | Tells the HTTP version | `HTTP/1.1` |\n| Headers | Give more data about the request | `Host`, `Cookie`, `Accept` |\n| Body | Contains data to send (optional) | JSON for a `POST` |\n\n## Parts of a Response\n\n| Part | Function | Example |\n|---|---|---|\n| Status code | Tells the result | `200`, `404` |\n| Headers | Give more data about the response | `Content-Type`, `Set-Cookie` |\n| Body | Contains the resource | HTML, JSON, an image |\n\n## Status Code Groups\n\n| Group | Meaning | Example |\n|---|---|---|\n| 1xx | Information | `101 Switching Protocols` |\n| 2xx | Success | `200 OK`, `201 Created` |\n| 3xx | Go to a different location | `301 Moved Permanently` |\n| 4xx | Error from the client | `404 Not Found`, `403 Forbidden` |\n| 5xx | Error from the server | `500 Internal Server Error` |\n\n## Important Notes\n\n- HTTP is **stateless**. The server does not keep data about the last request. Cookies and tokens give a \"memory\" to the server.\n- **HTTP** sends plain text. Other persons on the network can read it. Use **HTTPS** to prevent this.\n- **HTTP/2** sends many requests on one connection at the same time. **HTTP/3** uses QUIC on UDP, not TCP.\n\n## Try It\n\nUse this command to see a real request and response:\n\n```bash\ncurl -v https://example.com\n```\n\nLines with `>` show the request. Lines with `<` show the response.\n\n`\u2605 Insight \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n- STE rules applied: short sentences (max ~20 words), active voice, simple present tense, one meaning per word (\"send\", \"make\", \"show\").\n- The other ~20%: technical names (`handshake`, `encrypted`, `stateless`, `keep-alive`) are kept. STE allows technical names, and simpler words would lose precision.\n`\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`",
+ "ttft_ms": 7128,
+ "type": "result",
+ "duration_ms": 20150,
+ "uuid": "b13fceee-eb7a-4e02-b5fe-d2175d3a0afd",
+ "ttft_stream_ms": 1474,
+ "time_to_request_ms": 40,
+ "first_content_frame_ms": 1474,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

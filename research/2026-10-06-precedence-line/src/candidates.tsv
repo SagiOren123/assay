@@ -1,0 +1,215 @@
+2026-10-06T16:04:37.601Z	-home-sagi-gitClones-assay	11	fix the stale P1 line in TASKS suggest reserach for contract
+2026-10-06T15:56:54.408Z	-home-sagi-gitClones-assay	9	push these changes to master directoly no other branches/merges
+2026-10-06T14:07:18.620Z	-tmp-tmp-7hTomGrw3g	9	explain how http request works (using 80% of ASD-STE100)
+2026-10-06T13:52:41.799Z	-home-sagi-gitClones-assay-research-2026-10-06-software-factories	14	so should i add "Explain 80% of the way in ASD-STE100" to root CLAUDE.md
+2026-10-06T12:44:01.396Z	-home-sagi-gitClones-assay-research-2026-10-06-software-factories	12	use "80% of the way to ASD-STE100" prompt vs skill vs none
+2026-10-06T12:36:33.799Z	-home-sagi-gitClones-assay-research-2026-10-06-software-factories	13	revisit the asd-ste research with /home/sagi/Downloads/ASD-STE100_ISSUE9.pdf. let me know the plan before apply
+2026-10-06T12:14:14.576Z	-home-sagi-gitClones-assay	8	v2 will replace it so what u suggest?
+2026-10-06T12:13:06.992Z	-home-sagi-gitClones-assay	21	if u ignore the current state of hidden gems v2 can change it instead of 19 independet researches to single one?
+2026-10-06T12:11:30.908Z	-home-sagi-gitClones-assay	9	mark the old hidden gems in runs.md as done
+2026-10-06T11:55:49.597Z	-home-sagi-gitClones-assay	24	F9- put in claude.md and limit to 5. Do F7. Explain f6. Search about "factory gets cheaper over time." , "How they are built"
+2026-10-06T11:49:17.062Z	-home-sagi-gitClones-assay	10	Ok, so what the conclusion about implementing using these factories?
+2026-10-06T11:28:49.956Z	-home-sagi-gitClones-assay	11	what others sources u could not fetch that are not covered?
+2026-10-06T10:38:03.371Z	-home-sagi-gitClones-assay	26	1. i can give u the chat but i dont know if it will make u bais.(want it anyway?) 2. dont run qa, ill tell u
+2026-10-06T10:34:14.396Z	-home-sagi-gitClones-assay	13	@research/TASKS.md start p3 "[research] Software factories: an old idea or a new paradigm?"
+2026-10-06T10:31:33.288Z	-home-sagi-gitClones-assay	17	do 1. commit in dotclaude, here commit the reasearch runs.md and tasks.md, dont touch v2 and temp_notes
+2026-10-06T10:24:39.554Z	-home-sagi-gitClones-assay	15	i also disable the plugin so will see how it turns out after few sessions
+2026-10-06T10:22:44.599Z	-home-sagi-gitClones-assay	13	so now just start new sessions like test research sessions or something else?
+2026-10-06T10:21:19.666Z	-home-sagi-gitClones-assay	17	write "then run ~/.claude/skills/retro/scripts/feedback-mine --stops and compare the Opus 5.5 row with the baseline in research/baselines/2026-10-06-turn-ends.md." somewhere
+2026-10-06T10:08:46.645Z	-home-sagi-gitClones-assay	21	- Apply S7 and S12 in dotclaude. - Turn the 4 test rows (S1, S2, S3, S6) into items in research/TASKS.md.
+2026-10-06T09:12:57.368Z	-home-sagi-gitClones-assay	11	start @research/TASKS.md p2 "[research] Review the dotclaude config for Opus 5.5."
+2026-10-06T09:11:19.001Z	-home-sagi-gitClones-assay	11	start @research/TASKS.md p2 "[research] Review the dotclaude config for Opus 5.5."
+2026-10-06T09:09:24.788Z	-home-sagi-gitClones-assay	11	start @research/TASKS.md p2 "[research] Review the dotclaude config for Opus 5.5."
+2026-10-06T09:08:26.806Z	-home-sagi-gitClones-assay	15	but do u think i can start it with those findeings or wait until v2?
+2026-10-06T09:05:30.834Z	-home-sagi-gitClones-assay	11	start @research/TASKS.md p2 "[research] Review the dotclaude config for Opus 5.5."
+2026-10-06T08:35:05.643Z	-home-sagi-gitClones-assay	10	- https://chatgpt.com/share/6ac4afdf-1858-83eb-bc95-e5db8e21c6e2 + review in /home/sagi/Downloads/contract-v0.2-outside-review.md - cursor finished review
+2026-10-06T07:38:49.561Z	-home-sagi-gitClones-assay	37	the contract looks much better, thanks. add a task to refine the skill it in future. id like to start to commit in batches, help plan what to commit and what order, ill give u the approval.
+2026-10-06T07:10:12.024Z	-home-sagi-gitClones-assay	20	spawn a review agent to review the skill, give it the context of current problems we see in the contract,
+2026-10-06T07:04:33.730Z	-home-sagi-gitClones-assay	25	i just want a contract reviewer that audit it and make sure the wording are correct, single direction... its to much for me simplify it
+2026-10-06T06:58:40.478Z	-home-sagi-gitClones-assay	57	delete plan, i want a redo on "add a skill here or some rule that will verify/build the contract and make sure these principles are applied to avoid problems in future, this is the base which needs to be solid and single headed and direction. (will using "/prompt:ste " guide help or write ur own)" with /grill-me
+2026-10-06T06:44:53.715Z	-home-sagi-gitClones-assay	48	add a skill here or some rule that will verify/build the contract and make sure these principles are applied to avoid problems in future, this is the base which needs to be solid and single headed and direction. (will using "/prompt:ste " guide help or write ur own)
+2026-10-06T06:38:20.044Z	-home-sagi-gitClones-assay	9	is it written with "same head" "line of direction"
+2026-10-06T06:35:17.667Z	-home-sagi-gitClones-assay	18	can u verify the v0.2 contract is written correctly and properly and if there is noise remove it.
+2026-10-06T06:31:31.790Z	-home-sagi-gitClones-assay	11	so what about contract?, should do an extranl reviewer about it?
+2026-10-06T06:03:17.867Z	-home-sagi-gitClones-assay	8	can u explain what qa did and find?
+2026-10-06T05:50:57.157Z	-home-sagi-gitClones-assay	9	go, add Reviewed by: sagi, 2026-10-06 to all 3
+2026-10-05T18:16:03.393Z	-home-sagi-gitClones-assay	65	add research on "Software Factories" topic. this is just a mini chat i had https://chatgpt.com/share/6ac3e86d-cfa8-83ed-bdb5-b3843e9bb347, adapt/tune it. also add a task to update update/review current skills/rules conifg in @../dotclaude/ if they need some changes,With opus 5.5 being more efficient and according to official docs, dev posts/blogs and https://youtu.be/5TNXByrtHc4 what changes should I apply to current setup, what changes to what skills and rules Claude md.
+2026-10-05T09:07:30.867Z	-home-sagi-gitClones-dotclaude	12	not that put back the oneline just dont replace home with ~
+2026-10-05T08:54:54.216Z	-home-sagi-gitClones-dotclaude	15	review the skill, fix it and commit and push the skill and script and sync.
+2026-10-05T08:49:10.934Z	-home-sagi-gitClones-dotclaude	13	so if i have 10k rules in theory will it be slightly faster?
+2026-10-05T08:46:46.587Z	-home-sagi-gitClones-dotclaude	22	explain " name=${rule##*/} name=${name%.md}" vs $(basename "$rule" .md). for the other mediume fix, wont simple ls do the same job, why compgen?
+2026-10-05T08:43:54.031Z	-home-sagi-gitClones-dotclaude	8	apply the High fix and the help-text fix
+2026-10-05T08:39:42.766Z	-home-sagi-gitClones-dotclaude	11	to make simple can accept path or defualt to current dir
+2026-10-05T08:35:48.922Z	-home-sagi-gitClones-dotclaude	19	but im not accepting dir as an arg u need to run the script while inside the project dir
+2026-10-05T08:35:31.672Z	-home-sagi-gitClones-dotclaude	17	but im not accepting dir as an arg u need to run the script inside the project
+2026-10-05T08:23:21.045Z	-home-sagi-gitClones-dotclaude	14	amazing, good job, isn't it nice simple clean, that's the spirit, clean direct simple.
+2026-10-05T08:18:40.102Z	-home-sagi-gitClones-dotclaude	45	that look unessecry complecated and not readeable why not just accept project path, cp the files from ~/.claude/rules to mktemp dir, renamame their extension to mdc append cursor rule template, mkdir -p .cursro/rules, cp the rules from temp dir to rules dir and cleanup temp?
+2026-10-05T08:11:03.826Z	-home-sagi-gitClones-dotclaude	12	u forgat again PROGRAM variable seperate to VERSION and INVOKED_AS /shell-rules /shell-cli-authoring
+2026-10-05T08:06:27.674Z	-home-sagi-gitClones-dotclaude	50	i asked cursor "add a skill that will contain a single script that in copy the rules from claude config to .cursor/rules/**.mdc, and apply them intellgently." he made changes and i think the work done is not good and could be better and simpler even simple shell script could solve
+2026-10-04T19:37:08.869Z	-home-sagi-gitClones-assay	24	-"- Drop amended as a status. The values become protocol, wip, review, done and abandoned." agreed. before that explain when each status is applied
+2026-10-04T19:32:22.052Z	-home-sagi-gitClones-assay	22	- for now put instead of wip status the review. - what is amended exectly do i need it is done enough?
+2026-10-04T19:28:25.924Z	-home-sagi-gitClones-assay	22	add pending review status and reviewer, to make it clear which require me to review wip and done might be not clear?
+2026-10-04T19:15:58.586Z	-home-sagi-gitClones-assay	28	are there any other patteren u think i should adopt or it require u to reresearc/ or review deeply the sources? if heavy recoomend from these cursor recommendations.
+2026-10-04T18:13:53.094Z	-home-sagi-gitClones-assay	54	add task: Research on role prompts points the same way. Zheng et al. (2023/24), "When 'A Helpful Assistant' Is Not Really Helpful", found persona system prompts don't reliably improve accuracy. and other papers discussions about that topic, telling weaker models to immitate stronger ones by given them their persons work process chain of thouys.
+2026-10-04T18:12:00.528Z	-home-sagi-gitClones-assay	30	add task: Research on role prompts points the same way. Zheng et al. (2023/24), "When 'A Helpful Assistant' Is Not Really Helpful", found persona system prompts don't reliably improve accuracy.
+2026-10-04T18:07:05.716Z	-home-sagi-gitClones-assay	34	- "A scan of the diff for credentials found nothing. master now matches origin/master. One small thing is left: config/index.md still has a row for the archived skill, and sync.sh warns about it." fix
+2026-10-04T17:57:03.593Z	-home-sagi-gitClones-assay	55	few things: - can u commit and push the changes in @../dotclaude/ - can what to commit here? - can u also create instructoins for cursor to reresearch @research/2026-10-03-hidden-gems/, do in new dir. i think the origins of these are in @TEMP_NOTES.txt . - other researches that i can delegate now? - cursor finished qa.
+2026-10-04T17:55:55.160Z	-home-sagi-gitClones-assay	45	few things: - can u commit and push the changes in @../dotclaude/ - can what to commit here? - can u also create instructoins for cursor to reresearch @research/2026-10-03-hidden-gems/, do in new dir. - other researches that i can delegate now? - cursor finished qa.
+2026-10-04T17:25:33.023Z	-home-sagi-gitClones-assay	16	ok, i may want u to do that if it wont turn up nice,just heads up
+2026-10-04T17:23:41.758Z	-home-sagi-gitClones-assay	9	run it with cusror and opus review or wait?
+2026-10-04T17:22:28.429Z	-home-sagi-gitClones-assay	11	in curent usage limits will i be able to execute it?
+2026-10-04T16:24:29.395Z	-home-sagi-gitClones-assay	9	can u please add a task to reresearch @research/2026-10-03-hidden-gems/
+2026-10-04T16:16:48.006Z	-home-sagi-gitClones-assay	9	delete "2026-10-04-precedence-rfc2119" and dont include it in the runs
+2026-10-04T16:11:39.863Z	-home-sagi-gitClones-assay	8	u can tick it in task mark done
+2026-10-04T14:37:21.375Z	-home-sagi-gitClones-assay	11	stop stop , hold ur horses please review me the @research/2026-10-03-hidden-gems/
+2026-10-04T14:35:33.344Z	-home-sagi-gitClones-assay	12	apply change again it was open in editor and couldnot overite save
+2026-10-04T14:33:31.081Z	-home-sagi-gitClones-assay	10	fix the test description in @../TASKS.md , dont run it
+2026-10-04T13:30:57.680Z	-home-sagi-gitClones-assay	8	what researches left in P1 Contract trial review
+2026-10-04T13:23:00.166Z	-home-sagi-gitClones-assay	20	"P1: your pass over each run's status, including the 3 folders with no README.": create or change files to readmes
+2026-10-04T13:04:24.545Z	-home-sagi-gitClones-assay	14	tick "[setup] Research run status: pending, wip, done" in @research/TASKS.md?, are there stale lines?
+2026-10-04T13:03:58.723Z	-home-sagi-gitClones-assay	10	tick "[setup] Research run status: pending, wip, done" in @research/TASKS.md
+2026-10-04T13:02:01.129Z	-home-sagi-gitClones-assay	9	tick the Backup item and update CLAUDE.md before commit
+2026-10-04T12:58:19.503Z	-home-sagi-gitClones-assay	14	the api key is deleted and not used anymore and i reducted the email.
+2026-10-04T12:45:21.791Z	-home-sagi-gitClones-assay	11	r u sure that were good, is the readme.md claude.md good?
+2026-10-04T12:08:23.719Z	-home-sagi-gitClones-assay	38	- p_planted.py has dummy, its ok. - code-pr-review also asd-ste100 status is wip, - write bin/totext before p1 will be finished and ready to commit ill do a pass and let u know the status of every research.
+2026-10-04T11:44:10.731Z	-home-sagi-gitClones-assay	34	i approve the the impl of this research u have green light from me to implment it. btw the changes to the root claude.md with grep->rg and find->fd was done on purpose by me.
+2026-10-04T11:44:05.712Z	-home-sagi-gitClones-assay	34	i approve the the impl of this research u have green light from me to implment it. btw the changes to the root claude.md with grep->rg and find->fd was done on purpose by my.
+2026-10-04T11:40:37.969Z	-home-sagi-gitClones-assay	10	will the feedback loop be expensive in tokens/context or no?
+2026-10-04T11:14:28.003Z	-home-sagi-gitClones-assay	9	move the next p1 point of research to p3.
+2026-10-04T11:03:29.110Z	-home-sagi-gitClones-assay	50	but on on the researches from last days they havent been addressed it, there tasks that relate to it that not yet implemented and if i want to extend that research, status is a bit confusing now, perhps because not according to the trail contract, so mark those as wip
+2026-10-04T10:14:31.614Z	-home-sagi-gitClones-assay	28	can u explain the sources that u used to produce this contract, what are they what they say. why u chose this way of contract and not other?
+2026-10-04T10:11:13.413Z	-home-sagi-gitClones-assay	8	explaim me the contract and how it works?
+2026-10-04T09:32:26.377Z	-home-sagi-gitClones-assay	71	starting doing tasks.md(do only as i say): - init git repo no staging/commiting, now need for restic dont worry about large files backup. - add readme - already renamed dir to assay - add in p1 when deciding on structre or even now that make sure that every reasearch can be reproduced again. - start going over p1 foundations in @research/TASKS.md one by one, ask me for verifcation before next step.
+2026-10-04T08:30:41.029Z	-home-sagi-gitClones-assay	9	go with assay, no vcs yet. sort tasks priority
+2026-10-04T08:20:14.948Z	-home-sagi-gitClones-assay	17	something else what relate to research? list a few else (otherwise for me its lindy or assay)
+2026-10-04T08:08:33.525Z	-home-sagi-gitClones-assay	9	other ideas if ignore the mine theme or not?
+2026-10-04T08:02:45.772Z	-home-sagi-gitClones-assay	35	also id like to start vcs with git and i came up with a name and i want ur opinion "the-mine" or "mAIne" or something else doesnt have to be serieos like "research-lab" or "research"
+2026-10-04T07:59:02.995Z	-home-sagi-gitClones-assay	30	no i want u to add the option of other model(i have cursor installed and i notice its fast but not so smart, so opus write plan/review and grok exec)
+2026-10-04T07:55:49.826Z	-home-sagi-gitClones-assay	33	add to tasks: Add research progress status: pending, wip, done Opus is the advisor and grok4.7/sonnet is the executioner for large tasks vs split to smaller and stay with opus (update current one).
+2026-10-04T06:34:58.043Z	-home-sagi-gitClones-assay	67	Other thoughts I had(not related to previous researches) to add: - Opus vs sonnet research, metrics: quality, time, tokens, follow ups, tone, writing level - Automatic awerness and Record mistakes, commands/scripts that repeated and used often rewritten. Negative feedback loop. As a global rule/rule or in root Claude.md - State machine mindset (yay/nay for current Claude config). (Other patterns that I don't know and are used widly)
+2026-10-04T06:32:32.438Z	-home-sagi-gitClones-assay	55	Other thoughts I had(not related to previous researches) to add: - Opus vs sonnet research, metrics: quality, time, tokens, follow ups, tone, writing level - Automatic awerness and Record mistakes, commands/scripts that repeated and used often rewritten. Negative feedback loop. - State machine mindset . (Other patterns that I don't know and are used widly)
+2026-10-04T02:47:34.733Z	-home-sagi-gitClones-assay	9	try fetching the free ones in MISSING_SOURCES with fetch-url
+2026-10-04T02:32:58.989Z	-home-sagi-gitClones-assay	8	try fetching the TUGboat 2021 article with fetch-url
+2026-10-04T01:30:19.238Z	-home-sagi-gitClones-assay	46	Wante try and download the resources u couldn't by given me the links?(Or ... In the fetch.sh in arxive u can extract a portion of the download pdf and write a script that given url will get it it has some network and useragents help already?)
+2026-10-04T01:21:47.824Z	-home-sagi-gitClones-assay	34	My bad I shouldn't have said to you too start #2-20 when session limits almost finished. Sorry. Please don't start those until I tell u and finish the one research u started before those.
+2026-10-03T19:48:23.188Z	-home-sagi-gitClones-assay	9	can u retry those searches that failed, or skipped?
+2026-10-03T19:24:52.855Z	-home-sagi-gitClones-assay	8	also add DO-178C traceability and NASA lessons learned
+2026-10-03T19:20:08.476Z	-home-sagi-gitClones-assay	56	Research about similar type of forms arch protocol that are solid and proofed in the industry for years and decades from old days were everything were solid and may be relevant even now more then ever(inspired by the idea of asd-ste100, there must be more hidden gems like these that my proov to be solid )
+2026-10-03T17:42:50.977Z	-home-sagi-gitClones-research	21	13. Skip, this repo is a standalone 15. Ignore it I'll handle it myself later. The rest do as u recommend
+2026-10-03T17:31:24.173Z	-home-sagi-gitClones-research	42	1.b first then c(make it a script I can check and read if possible) 2.ok 3.yes 4.manual 5.correct it's already marked in list 6. (a) for now add a task to compare with other research skills in repos I started. 7.b 8.a
+2026-10-03T16:58:06.088Z	-home-sagi-gitClones-research	18	this i going to be my research project about programing ai and such give it a brief scan
+2026-10-03T15:18:41.547Z	-home-sagi-gitClones-dotclaude-research-arxiv-papers	16	will writing @fetch.sh in language like go/rust instead of shell will do better in preformence ?
+2026-10-03T11:40:08.057Z	-home-sagi-gitClones-dotclaude	14	put .claude dir in .gitignore and remove it from current git repo if staged
+2026-10-03T11:37:26.690Z	-home-sagi-gitClones-dotclaude	12	do in the index.md skills link/ --category link rules link/ agents/link etc..
+2026-10-03T11:34:14.081Z	-home-sagi-gitClones-dotclaude	9	keep same categories unless very different prefered @config/index.md style
+2026-10-03T11:29:21.162Z	-home-sagi-gitClones-dotclaude	9	fix Index categories: regroup by topic. and remove archive/skills/catalog/
+2026-10-03T11:24:40.507Z	-home-sagi-gitClones-dotclaude	8	other stuff some simplifications? or ready to commit?
+2026-10-03T11:22:58.384Z	-home-sagi-gitClones-dotclaude	12	why add an additioanl flag instead of a validation in the script?
+2026-10-03T11:21:29.978Z	-home-sagi-gitClones-dotclaude	8	yes add --check and the hook wiring warning
+2026-10-03T11:12:50.689Z	-home-sagi-gitClones-dotclaude	8	fix every ⚠️ **STALE since the 2026-10-03 restructure:**
+2026-10-03T11:11:20.692Z	-home-sagi-gitClones-dotclaude	10	remove research/ references in this project in readme.md and claude.md
+2026-10-03T11:10:12.453Z	-home-sagi-gitClones-dotclaude	8	remove it from git but keep it local.
+2026-10-03T11:08:06.544Z	-home-sagi-gitClones-dotclaude	11	shouold i include the research dir in this repo or no?
+2026-10-03T11:06:05.636Z	-home-sagi-gitClones-dotclaude	14	recreate it, deleted it my self accidently. also move @/home/sagi/gitClones/dotclaude/repos_to_explore_design_arch_perf.md to its proper dir
+2026-10-03T11:03:10.265Z	-home-sagi-gitClones-dotclaude	19	prefix the dirs in @resarch that are not dated with the date that their content was modified, execpt @arxiv-papers/
+2026-10-03T10:58:20.674Z	-home-sagi-gitClones-dotclaude	20	no need for man pages. delete the stale mds like claude.md context.md agents.md and rewrite claude.md here or new session?
+2026-10-03T10:52:15.351Z	-home-sagi-gitClones-dotclaude	11	look for example in @~/vscode-projects/scripts/concat_files_with_headers etc how they styled /shell-cli-docs /shell-cli-reference
+2026-10-03T10:48:01.231Z	-home-sagi-gitClones-dotclaude	11	check broken links in this repo and fix them check *.md
+2026-10-03T10:37:57.260Z	-home-sagi-gitClones-dotclaude	11	fixed the comma, run sync again remove the mention of enabled.txt
+2026-10-03T10:36:29.318Z	-home-sagi-gitClones-dotclaude	37	i removed the ssot-guard hook entry from ~/.claude/settings.json. why the plugins.txt file needed i dont need it the hookify and learning-output-style are plugins are configured via cc itself and also managed by it dont need it here.
+2026-10-03T09:55:06.325Z	-home-sagi-gitClones-dotclaude	21	1. should i pack them or flatten but they are linked togegher no? and if i want to unload some package?
+2026-10-03T09:19:14.981Z	-home-sagi-gitClones-dotclaude	23	but wont it conflict/misdirect the agent? u can turn them and suggest a test to compare with and without this rule skill later?
+2026-10-03T09:19:01.249Z	-home-sagi-gitClones-dotclaude	22	but wont it conflict/misdirect the agent? u can turn them and suggest a test to compare with and without this rule skill?
+2026-10-03T09:15:19.330Z	-home-sagi-gitClones-dotclaude	32	what u suggest doing about the claude.md in those packages, turn them into a reference skill that guard all of them behind it, turn into readme, a quick refrence or drop it?
+2026-10-03T09:09:13.884Z	-home-sagi-gitClones-dotclaude	9	can u turn @customRepos/ into plugins, dont install them
+2026-10-03T08:55:36.944Z	-home-sagi-gitClones-dotclaude	8	go ahead with the rename and uninstall pocock's
+2026-10-02T17:21:55.086Z	-home-sagi-gitClones-dotclaude	18	add a task to put the whole catalog to in my local marketplace for easy loading and updates?
+2026-10-02T17:15:17.868Z	-home-sagi-gitClones-dotclaude	10	do these also for the customrepos each with its own?
+2026-10-02T17:13:22.331Z	-home-sagi-gitClones-dotclaude	14	can u register it, add instructions for me how to update it remove etc
+2026-10-02T17:12:03.188Z	-home-sagi-gitClones-codegraph-scip	18	fix, does the project have some sort of eslint or biome or fallow that can flag those unused?
+2026-10-02T17:11:53.160Z	-home-sagi-gitClones-codegraph-scip	17	fix, do i have some sort of eslint or biome or fallow that can flag those unused?
+2026-10-02T17:01:35.674Z	-home-sagi-gitClones-dotclaude	13	remove - explainer-video: a 3Blue1Brown-style video; needs a render setup such as Manim
+2026-10-02T16:59:57.534Z	-home-sagi-gitClones-codegraph-scip	9	merge it to scip and delte branch and worktree
+2026-10-02T16:58:34.224Z	-home-sagi-gitClones-dotclaude	11	add more u think could be usefull and empowering the user
+2026-10-02T16:53:37.399Z	-home-sagi-gitClones-dotclaude	32	can u add to this repo a dir of strong/empoering prompts or skill of prompts so it will be within reach and accible without me haveing to remember how to phrase them
+2026-10-02T16:48:50.234Z	-home-sagi-gitClones-codegraph-scip	30	i ran some code review in different session and it create a new brench which i dont trust can u verify it its called lik scip-review or something like that
+2026-10-02T16:47:04.900Z	-home-sagi-gitClones-dotclaude	11	so what the skill does vs the ASD-STE100, how it works?
+2026-10-02T16:44:31.220Z	-home-sagi-gitClones-dotclaude	17	does it generate some html/md as output? if i run the skill what the output will be?
+2026-10-02T16:37:26.778Z	-home-sagi-gitClones-codegraph-scip--claude-worktrees-scip-review-fixes	16	whats "bash /home/sagi/.claude/jobs/6b38ee67/tmp/run-pair.sh ripgrep crates/core/main.rs // > /home/sagi/.claude/jobs/6b38ee67/tmp/pair-ripgrep.txt 2>&1; bash /home/sagi/.claude/jobs/6b38ee67/tmp/run-pair.sh django django/utils/timesince.py '#' > /home/sagi/.claude/jobs/6b38ee67/tmp/p"
+2026-10-02T16:21:04.346Z	-home-sagi-gitClones-codegraph-scip--claude-worktrees-scip-review-fixes	19	address the changes that only relevent to the purops of this branch, dont look at the rest of code
+2026-10-02T14:47:27.186Z	-home-sagi-gitClones-codegraph-scip	8	are these changes improve current state or no?
+2026-10-02T14:45:48.787Z	-home-sagi-gitClones-codegraph-scip	10	write the plan algo approches in a file for later
+2026-10-02T13:46:55.785Z	-home-sagi-gitClones-codegraph-scip	12	yes measure the merge after the runs, can u build indexes lazily?
+2026-10-02T13:44:39.912Z	-home-sagi-gitClones-codegraph-scip	10	what about mulpile indexes/db instances that will merge to one?
+2026-10-02T13:42:50.822Z	-home-sagi-gitClones-codegraph-scip	10	what about changing to other db postgress duckdb, in theory?
+2026-10-02T13:35:24.353Z	-home-sagi-gitClones-codegraph-scip	8	so reducing load and increase num of workers?
+2026-10-02T13:23:35.997Z	-home-sagi-gitClones-codegraph-scip	17	find the slow refs also will swapping Array to typed array uint32 int64 etc will help preformence?
+2026-10-02T13:00:50.012Z	-home-sagi-gitClones-codegraph-scip	34	before moving resolution's writes to a separate worker or reading batches ahead, find what the batch loop actually waits on, with per-batch timestamps. D showed that main-thread insert time wasn't on the critical path.
+2026-10-02T12:58:07.904Z	-home-sagi-gitClones-codegraph-scip	23	this background process" J=/home/sagi/.claude/jobs/1cd92c93/tmp; until ! pgrep -f 'codegraph.js index -v' >/dev/null; do sleep 5; done; sed 's/\x1b\[[0-9;]*m//g' /tmp/claude-1000/-home-sagi-gitClones-codegraph-scip/1cd92c93-1d80-4f32-86fc-3ef7e9e2e844/tasks/biqixzbo8.output | rg -v 'index-timing'"
+2026-10-02T12:24:03.517Z	-home-sagi-gitClones-codegraph-scip	24	do 1-6, b. (d,e,g explore draft a plan and i may want to do it here its my fork ican do whatever i wnat)
+2026-10-02T12:10:12.998Z	-home-sagi-gitClones-codegraph-scip	11	test on smaller project if something went wrong in addition now?
+2026-10-02T11:33:53.047Z	-home-sagi-gitClones-codegraph-scip	11	do deep explore, can we also speed up the graph build?
+2026-10-02T11:29:34.958Z	-home-sagi-gitClones-codegraph-scip	13	is there some saveing that could be done to save 10-100 s scale
+2026-10-02T11:22:42.531Z	-home-sagi-gitClones-codegraph-scip	8	fix the 2 bugs and both perf findings
+2026-10-02T11:12:22.890Z	-home-sagi-gitClones-codegraph-scip	14	u have some docs and changes to reviwe in @docs/ that did in cursor
+2026-10-02T07:42:07.115Z	-home-sagi-gitClones-codegraph-scip	8	merge tests that were written on this branch?
+2026-10-02T07:24:06.735Z	-home-sagi-gitClones-codegraph-scip	16	i will modify claude.md myself before each session, can u also pull main to scip branch.
+2026-10-02T06:35:52.292Z	-home-sagi-gitClones-codegraph-scip	8	run the bench first, 3 runs, sonnet only
+2026-10-02T06:34:29.223Z	-home-sagi-gitClones-codegraph-scip	8	first leave worktree and work on scip branch
+2026-10-02T06:10:45.324Z	-home-sagi-gitClones-codegraph-scip	14	do all fixes first, only when done let me know before running bigger ones
+2026-10-01T17:42:59.739Z	-home-sagi-gitClones-codegraph-scip	11	Ok, after this ends write tasks that came up from tests
+2026-10-01T17:16:24.360Z	-home-sagi-gitClones-codegraph-scip	44	cun u do only 1 task for now to see in practice how it goes, do it sequantialy, before compareing codegraphs will u reinsttal the binary or use same one so each will build its own graph and not have shared db, better results?
+2026-10-01T17:05:36.979Z	-home-sagi-gitClones-codegraph-scip	12	find realworld repos, do 3 tasks,no langauage-server, let me know before start
+2026-10-01T16:50:24.962Z	-home-sagi-gitClones-codegraph-scip	34	is there a way to implement an ide like experience for agents, ditching codegraph, is this a good idea or uneccessary complicaiton? or it is a question of purpose and what goal i want?
+2026-10-01T16:46:33.642Z	-home-sagi-gitClones-codegraph-scip	14	but ides are not with ai tech so why cant we act the same?
+2026-10-01T16:13:27.101Z	-home-sagi-gitClones-codegraph-scip	13	check vscode or other ts project, is the reindex on file changes tested?
+2026-10-01T15:47:57.267Z	-home-sagi-gitClones-codegraph-scip	9	ok start, before u run 6.1 let me know
+2026-10-01T15:44:28.409Z	-home-sagi-gitClones-codegraph-scip	11	how do u think theses changes will affect the current state?
+2026-10-01T15:34:59.990Z	-home-sagi-gitClones-codegraph-scip	66	goal is not realy about the smallest fork even though its good, but the process of how we got to this place, could we desing it better,achive better preformence,what are the flaws in this design,other way of tackling the same problem from different way that may improve current state, is there some research needs to be done before trying blind that may help, have fresh eyes.
+2026-10-01T15:19:59.789Z	-home-sagi-gitClones-codegraph-scip	9	before running any other things to check verify fix?
+2026-10-01T15:18:51.309Z	-home-sagi-gitClones-codegraph-scip	8	delete what cusror did and eval ur own?
+2026-10-01T15:14:31.440Z	-home-sagi-gitClones-codegraph-scip	14	cursor did some changes verify them and let my know whats our next status
+2026-10-01T11:51:23.559Z	-home-sagi-gitClones-codegraph-scip	9	are these changes on worktree or on scip branch?
+2026-10-01T06:22:28.273Z	-home-sagi-gitClones-codegraph-scip	10	Run codegraph on this repo, verify it then start plan
+2026-10-01T06:18:22.955Z	-home-sagi-gitClones-codegraph-scip	17	Keep support scip-ts, accept larger tsgo index size, agent eval after fixes. Save plan, don't start yet
+2026-10-01T06:10:29.810Z	-home-sagi-gitClones-codegraph-scip	16	Summarize and merge the last 3 talks to single plan, make the plan clear and detailed.
+2026-10-01T06:10:00.215Z	-home-sagi-gitClones-codegraph-scip	10	Summarize and merge the last 3 talks to single plan
+2026-10-01T06:03:24.523Z	-home-sagi-gitClones-codegraph-scip	17	What are the bottlenecks right know in this branch and it's goal, how can we fix it?
+2026-10-01T05:53:11.400Z	-home-sagi-gitClones-codegraph-scip	35	Can u revisit the arch and make it coherent and shared across the scips or each needs its own style, plan first apply reindex only on changed files don't apply yet, explore options in theory?
+2026-09-30T17:59:07.062Z	-home-sagi-gitClones-codegraph-scip	8	suggest what to do next goint this direction?
+2026-09-30T17:47:52.523Z	-home-sagi-gitClones-codegraph-scip	20	How to make a prebuilt bundle that don't require my node version?, prepare a prebuild bin to replace current codegraph
+2026-09-30T17:44:15.008Z	-home-sagi-gitClones-codegraph-scip	10	How to use this scip codegraph version instead of regular?
+2026-09-30T17:25:07.146Z	-home-sagi-gitClones-codegraph-scip	13	Fix and /improve-codebase-architecture on this branch changes only no html gen and fix
+2026-09-30T16:17:24.994Z	-home-sagi-gitClones-codegraph-scip	17	Will writing the scip index in lower level lang will help speed up and perf like rust?
+2026-09-30T16:17:02.994Z	-home-sagi-gitClones-codegraph-scip	16	Will writing the script in lower level lang will help speed up and perf like rust?
+2026-09-30T12:58:39.086Z	-home-sagi-gitClones-codegraph-scip	19	fix the merge speed and overload mapping and can we speed up building the scip graphs and decrease size?
+2026-09-30T12:52:20.579Z	-home-sagi-gitClones-codegraph-scip	8	how much timr does rhe originsl codegraph took?
+2026-09-30T12:36:47.863Z	-home-sagi-gitClones-codegraph-scip	8	implement the per-project split in the TS adapter
+2026-09-30T12:34:50.591Z	-home-sagi-gitClones-codegraph-scip	8	what is the problem? compare to regular codegraph?
+2026-09-30T12:22:36.180Z	-home-sagi-gitClones-codegraph-scip	22	Compare current codegraph(I updated it to new version of 1.6.1) vs what we built now with scip, do it on large repo
+2026-09-30T10:56:01.663Z	-home-sagi-gitClones-codegraph-scip	57	Implement the codegraph SCIP fork per the approved plan at ~/.claude/plans/draft-a-plan-to-floofy-dewdrop.md (copy: dotclaude branch worktree-scip-codegraph-poc, research/2026-09-30-scip-codegraph-poc/FORK-PLAN.md). Port logic from scip_import.py + compare.py in that folder. Start with Phase 0: create private GitHub repo shokolit123/codegraph-scip, full clone of colbymchenry/codegraph into ~/gitClones/codegraph-scip, mirror-push, add `upstream` remote, branch `scip`. I approve creating the repo. Then Phase 1 (core + TS/JS).
+2026-09-30T08:11:22.395Z	-home-sagi-gitClones-dotclaude--claude-worktrees-scip-codegraph-poc	10	i want to use the intellij index concept without intelij
+2026-09-30T08:05:21.465Z	-home-sagi-gitClones-dotclaude	8	so whats left to do/check in this session?
+2026-09-30T08:04:47.103Z	-home-sagi-gitClones-dotclaude--claude-worktrees-scip-codegraph-poc	35	how intelij does the lsp and indexing of files functions variables classes etc ... (clone https://github.com/JetBrains/intellij-community.git if necessary) compare to codegraph compare to grep tools, could intellij indexing be better for agents compare with codegraph?
+2026-09-30T07:46:34.829Z	-home-sagi-gitClones-dotclaude	8	drop the clones, then run cbm vs codegraph
+2026-09-30T06:41:08.346Z	-home-sagi-gitClones-dotclaude	10	explain /research and when to use or not use it?
+2026-09-30T06:34:42.940Z	-home-sagi-gitClones-dotclaude	33	id like u to add a MY_STARRED_REPOS.md that will index the repos i have starred under matching categories, keep it simple with name url, short description, do it as a list not table
+2026-09-30T06:21:56.184Z	-home-sagi-gitClones-dotclaude	10	add it to content-writing.yaml, mark it as installed:false, dont sync
+2026-09-30T06:19:54.343Z	-home-sagi-gitClones-dotclaude	9	is this relevent for techincal jobs or less appropriate?
+2026-09-30T06:16:34.541Z	-home-sagi-gitClones-dotclaude	19	should i add skill of humenizer from @repos/humenaizer or add it as a rule or merge it with exising?
+2026-09-30T06:13:34.542Z	-home-sagi-gitClones-dotclaude	17	add skill of humenizer from @repos/humenaizer or add it as a rule or merge it with exising?
+2026-09-30T05:51:44.585Z	-home-sagi-gitClones-dotclaude	53	claude Permission allow rule (.claude/settings.local.json): Bash(grep -E '^\\-\\|.*\\| active \\|$|^\\+\\|.*not-installed') has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand. fix this
+2026-09-29T14:09:23.030Z	-home-sagi-gitClones-dotclaude	25	for all the big packs of skills/agents/subagents repos that are worh reading like the 3 before add those to some task to do read them,
+2026-09-29T13:35:03.928Z	-home-sagi-gitClones-dotclaude	10	id like to have one deep research tool/skill which one?
+2026-09-29T13:29:54.641Z	-home-sagi-gitClones-dotclaude	16	approve, add trail in the end, add also task to check the pr platfroms tools. Next
+2026-09-29T13:11:18.247Z	-home-sagi-gitClones-dotclaude	12	For c add reference comment, add task to test the humanizer repo.next
+2026-09-29T13:06:43.664Z	-home-sagi-gitClones-dotclaude	8	Add note about those repos and move on
+2026-09-29T12:38:58.435Z	-home-sagi-gitClones-dotclaude	21	add other tools to test like yoanbernabeu/grepai redhat-et/ripwire in addition in the codegraph vs SocratiCode category, add also cost-xray and headroom
+2026-09-29T12:33:43.700Z	-home-sagi-gitClones-dotclaude	21	what about ponytail, id like to create seperate task that tests the pracitality of these tools and are the work it?
+2026-09-29T12:22:09.628Z	-home-sagi-gitClones-dotclaude	10	benchmark SocratiCode as seperate task, apply that revised §1 verdict
+2026-09-29T12:14:45.584Z	-home-sagi-gitClones-dotclaude	17	is there a single tool that could replace codegraph/grahpify and have semantic search(gratify does it already no?)
+2026-09-29T12:01:07.226Z	-home-sagi-gitClones-dotclaude	13	7.yes 8.y 9.y 10.leave as is, keep all local, no commits or branches,
+2026-09-29T11:44:41.121Z	-home-sagi-gitClones-dotclaude	15	no, explain me what is the task were going to do, what i told you
+2026-09-29T11:39:36.768Z	-home-sagi-gitClones-dotclaude	29	lets go over @research/github-repo-scan/ with current config step by step, with current config in mind and updated it , one categroy at atime ask for approval to next category
+2026-09-29T11:27:59.518Z	-home-sagi-gitClones-dotclaude	12	merge all those top starred scans researchs to single research that updates
+2026-09-29T10:33:30.144Z	-home-sagi-gitClones-dotclaude	16	check open prs for this project, which to merge or create a unified pr for all?

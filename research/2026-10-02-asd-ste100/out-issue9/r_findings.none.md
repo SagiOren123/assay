@@ -1,0 +1,7 @@
+- **Adoption was zero when the model chose freely.** cbm was available and its own skill was provided as guidance, yet the model never called cbm in any run. The free/cbm arm therefore behaved as the grep-only arm. Its score is about the same as grep's (0.902 vs 0.915). Across both days (24 of 24 runs), the model picked codegraph first every time.
+- **When cbm was forced to be the first tool, it was used for one lookup only.** Each forced run made exactly 1 `search_graph` call, then switched to the native tools Read, Grep and Bash (25/15/5 calls respectively across the 12 runs).
+  - `semantic_query` was called **0 times**. The semantic feature, the reason for this trial, was never exercised, so these results say nothing about whether it is useful.
+  - The 0.950 score for forced-first cbm (n=12) reflects one symbol lookup plus the native tools. It is within noise of forced-first codegraph (0.929) and forced-first ripwire (0.938). It is not evidence that cbm is better.
+- **Tokens.** cbm runs used about 1.7–2× the input tokens of codegraph because they took more turns. codegraph answers in about 1.5 calls.
+- **Drift check.** codegraph scored 0.900 today (n=6) against 0.937 on 09-29 (n=18). The gap comes from q3 and q5, one run each (n=1 per question), so it is not a real regression. Cost matched ($0.073 vs $0.071), so treat the comparison across days as roughly like for like.
+- **Caveat.** Grading was done by a single Sonnet judge, the same setup as 09-29.

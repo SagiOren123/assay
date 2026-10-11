@@ -1,0 +1,98 @@
+{
+ "duration_api_ms": 20087,
+ "stop_reason": "end_turn",
+ "session_id": "83e3d54f-fcf8-42e0-966a-ae764ec4eb21",
+ "total_cost_usd": 0.039485,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 7385,
+  "output_tokens": 1900,
+  "output_tokens_details": {
+   "thinking_tokens": 806
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "not_available",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1900,
+    "cache_read_input_tokens": 7385,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1900,
+   "cacheReadInputTokens": 7385,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.039485,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 806,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## `name=${rule##*/} name=${name%.md}` vs `$(basename \"$rule\" .md)`\n\nBoth turn `/a/b/foo.md` into `foo`.\n\n- `${rule##*/}` removes the longest prefix matching `*/`, which leaves `foo.md`.\n- `${name%.md}` removes the shortest suffix matching `.md`, which leaves `foo`.\n- Both assignments sit on one line. Bash runs them left to right, so the second one sees the first one's result.\n\nWhy prefer it:\n- **No fork.** `$(basename \u2026)` starts a subshell plus an external process each time. In a loop over many rules that adds up. Parameter expansion runs inside bash itself.\n- **No surprises from command substitution.** `$(\u2026)` strips trailing newlines and passes the filename as an argument. A name starting with `-` can be read as an option unless you write `basename -- \"$rule\"`.\n\nWhere they differ (none of these matter for glob results like `dir/*.md`):\n\n| input | `##*/` + `%.md` | `basename x .md` |\n|---|---|---|\n| `dir/` (trailing slash) | `\"\"` | `dir` |\n| `.md` (suffix is the whole name) | `\"\"` | `.md` |\n| `foo.md.md` | `foo.md` | `foo.md` |\n\n## Why `compgen -G` instead of `ls`\n\nI'm assuming this is the \"does the glob match anything?\" check, i.e. `compgen -G \"$dir/*.md\" >/dev/null`.\n\n`ls \"$dir\"/*.md >/dev/null 2>&1` usually works. It fails in these cases:\n- **`nullglob` on and no match:** the glob expands to nothing, so the command becomes `ls` with no arguments. That lists the current directory and exits 0, so you get a false positive.\n- **`failglob` on and no match:** bash aborts the command with its own error before `ls` even runs.\n- **No match with default options:** bash passes the literal `*.md` to `ls`, which fails. You only get the right answer because of the error, and you need `2>&1` to hide the noise.\n- **Cost:** `ls` is an external process.\n\n`compgen -G` is a bash builtin. It does its own glob expansion, ignores `nullglob`/`failglob`, prints the matches, and exits 1 when there are none. It always behaves the same way, whatever shell options are set.\n\nCaveats:\n- It only works in bash. It doesn't exist in `sh`, `dash` or fish.\n- Only use it as a yes/no test. Don't parse its output, because filenames containing newlines would break it.\n\nAlternative if you need the file list anyway, and probably the clearest option:\n\n```bash\nshopt -s nullglob\nfiles=(\"$dir\"/*.md)\n(( ${#files[@]} )) || { echo \"no rules in $dir\" >&2; exit 1; }\n```\n\n`\u2605 Insight \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n- The bug with `ls` is that bash expands the glob before `ls` runs. `ls` never sees a pattern, only whatever bash's glob options produced, so it can't tell you whether the glob matched.\n- `compgen` was built for tab completion, but `-G` makes it the only builtin that answers \"does this glob match?\" directly.\n`\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`",
+ "ttft_ms": 10138,
+ "type": "result",
+ "duration_ms": 20123,
+ "uuid": "35c5fe4a-feef-4c91-a764-3e31b0ff6d22",
+ "ttft_stream_ms": 1392,
+ "time_to_request_ms": 33,
+ "first_content_frame_ms": 1392,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

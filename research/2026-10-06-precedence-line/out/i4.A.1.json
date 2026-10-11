@@ -1,0 +1,98 @@
+{
+ "duration_api_ms": 12080,
+ "stop_reason": "end_turn",
+ "session_id": "16915937-6c93-4010-bc6a-ea19e255f7ac",
+ "total_cost_usd": 0.0594334,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5116,
+  "cache_read_input_tokens": 2187,
+  "output_tokens": 903,
+  "output_tokens_details": {
+   "thinking_tokens": 104
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5116,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "not_available",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 903,
+    "cache_read_input_tokens": 2187,
+    "cache_creation_input_tokens": 5116,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5116
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 903,
+   "cacheReadInputTokens": 2187,
+   "cacheCreationInputTokens": 5116,
+   "webSearchRequests": 0,
+   "costUSD": 0.0594334,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 104,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Can't see `fetch.sh`; the `@` mention didn't attach its contents and I have no file tools in this session. Paste it and I'll give a specific answer.\n\n**General answer: probably not much faster, unless the script does heavy local work.**\n\nA fetch script's time usually goes to:\n- **Network I/O** (DNS, TLS, server response, transfer). This is the same in any language, because curl is already C.\n- **Waiting on serial requests.** The fix is parallelism, not a rewrite.\n\n**Rewrite unlikely to help if:**\n- It's mostly `curl`/`wget` calls \u2192 the bottleneck is the network.\n- It runs few iterations \u2192 process spawn cost (~1\u20135 ms each) is negligible.\n\n**Rewrite likely helps if:**\n- It runs a loop spawning many subprocesses per item (`jq`, `sed`, `awk`, `grep` \u00d7 thousands). Go or Rust removes the fork/exec cost.\n- It parses big JSON/HTML in pipelines.\n- It needs high concurrency with connection reuse (HTTP keep-alive, HTTP/2). That's awkward in shell and natural in Go or Rust.\n\n**Cheaper wins first:**\n1. Measure with `time ./fetch.sh` or `hyperfine`. Also check where the time goes: if `time` shows low `user`+`sys` against high `real`, the script is waiting on the network.\n2. Parallelize with `xargs -P 8`, GNU `parallel`, or `curl --parallel --parallel-max N`.\n3. Reuse connections: one `curl` call with multiple URLs instead of one call per URL.\n4. Batch `jq`: one call over all the data instead of one per item.\n\n**If you do rewrite:** Go is the better fit for a fetch tool. Goroutines plus `net/http` give easy concurrency, and it builds fast. Rust is faster per CPU cycle, but that rarely matters for I/O-bound work.\n\n`\u2605 Insight \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n- Shell's real cost is **fork/exec per command**, not interpretation speed. A loop of 10k `jq` calls can take 10+ s, while one `jq` over the same data takes ms.\n- Compiled-language speedups show up in CPU-bound code. A network-bound task is limited by latency, so concurrency, not the language, is what helps.\n`\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`",
+ "ttft_ms": 4112,
+ "type": "result",
+ "duration_ms": 12127,
+ "uuid": "d9a715ca-06d9-41db-a859-8f2f24ec8ddb",
+ "ttft_stream_ms": 2228,
+ "time_to_request_ms": 45,
+ "first_content_frame_ms": 2229,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,98 @@
+{
+ "duration_api_ms": 15851,
+ "stop_reason": "end_turn",
+ "session_id": "900a8fdf-acb5-457c-8770-1ddd8e148e6a",
+ "total_cost_usd": 0.0733124,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5158,
+  "cache_read_input_tokens": 2102,
+  "output_tokens": 1581,
+  "output_tokens_details": {
+   "thinking_tokens": 203
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5158,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "not_available",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1581,
+    "cache_read_input_tokens": 2102,
+    "cache_creation_input_tokens": 5158,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5158
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1581,
+   "cacheReadInputTokens": 2102,
+   "cacheCreationInputTokens": 5158,
+   "webSearchRequests": 0,
+   "costUSD": 0.0733124,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 203,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "# How an HTTP request works\n\n## Parts\n\n- **Client**: the program that sends the request (for example, a browser or `curl`).\n- **Server**: the computer that gets the request and sends a response.\n- **URL**: the address of the resource. Example: `https://example.com/page?id=7`.\n\n## Steps\n\n1. **Read the URL.** The client finds the protocol (`https`), the host name (`example.com`), the path (`/page`), and the query (`id=7`).\n2. **Find the IP address (DNS).** The client asks a DNS server for the IP address of the host name. The DNS server sends back an IP address, for example `93.184.216.34`. The client keeps this address in a cache for a short time.\n3. **Open a connection (TCP).** The client connects to the server on port 443 (HTTPS) or port 80 (HTTP). TCP uses three messages to start the connection: SYN, SYN-ACK, ACK.\n4. **Make the connection secure (TLS).** This step is only for HTTPS. The server sends its certificate. The client makes sure that the certificate is correct. Then the two sides make shared keys. All subsequent data is encrypted.\n5. **Send the request.** The client sends text like this:\n   ```\n   GET /page?id=7 HTTP/1.1\n   Host: example.com\n   User-Agent: curl/8.10\n   Accept: text/html\n   ```\n   - Line 1 has the **method**, the **path**, and the **version**.\n   - The subsequent lines are **headers**. Headers give more data about the request.\n   - An empty line shows the end of the headers.\n   - A **body** can come after the empty line. `POST` and `PUT` usually send a body. `GET` usually does not.\n6. **Server does the work.** The server reads the request. It finds the resource, or it runs code (for example, it reads a database).\n7. **Server sends the response.**\n   ```\n   HTTP/1.1 200 OK\n   Content-Type: text/html\n   Content-Length: 1256\n\n   <html>...</html>\n   ```\n   - Line 1 has the **status code**. The status code shows the result.\n   - Headers come next. Then an empty line. Then the body.\n8. **Client uses the response.** A browser shows the HTML. If the HTML refers to more files (CSS, images, scripts), the browser sends more requests for them.\n9. **Close or keep the connection.** HTTP/1.1 keeps the connection open by default. Thus, the client can use the same connection for the next request.\n\n## Methods\n\n| Method | Use |\n|---|---|\n| `GET` | Get a resource. Do not change data. |\n| `POST` | Send data. Make a new resource. |\n| `PUT` | Replace a resource. |\n| `PATCH` | Change part of a resource. |\n| `DELETE` | Remove a resource. |\n\n## Status code groups\n\n| Code | Meaning |\n|---|---|\n| `1xx` | Information. Continue. |\n| `2xx` | Success (`200 OK`, `201 Created`). |\n| `3xx` | Go to a different URL (`301`, `304 Not Modified`). |\n| `4xx` | Client error (`400`, `401`, `403`, `404 Not Found`). |\n| `5xx` | Server error (`500`, `502`, `503`). |\n\n## Important\n\n- HTTP is **stateless**. The server does not keep data about the last request. To identify a user across requests, the client sends **cookies** or a **token** in the headers.\n- Plain HTTP sends text that other persons can read. Always use HTTPS for passwords and personal data.\n\n`\u2605 Insight \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n- HTTP/2 and HTTP/3 keep the same methods, headers, and status codes. They change only the wire format: binary frames, many requests on one connection at the same time.\n- HTTP/3 uses QUIC on UDP, not TCP. QUIC combines steps 3 and 4 into one step, so the connection starts faster.\n- To see all steps on your machine: `curl -v https://example.com`. Lines with `*` show DNS/TCP/TLS, `>` shows the request, `<` shows the response.\n`\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`",
+ "ttft_ms": 4122,
+ "type": "result",
+ "duration_ms": 16222,
+ "uuid": "44f5e18d-8f85-4e53-85d4-d2c4514b4341",
+ "ttft_stream_ms": 1855,
+ "time_to_request_ms": 369,
+ "first_content_frame_ms": 1855,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

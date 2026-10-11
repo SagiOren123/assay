@@ -1,0 +1,98 @@
+{
+ "duration_api_ms": 878132,
+ "stop_reason": "end_turn",
+ "session_id": "0c138ef2-5b07-48cc-ab94-6de5c8d75e2c",
+ "total_cost_usd": 3.3555468,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 97291,
+  "cache_read_input_tokens": 9574,
+  "output_tokens": 128764,
+  "output_tokens_details": {
+   "thinking_tokens": 397
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 97291,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "not_available",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 764,
+    "cache_read_input_tokens": 7387,
+    "cache_creation_input_tokens": 92091,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 92091
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 128764,
+   "cacheReadInputTokens": 9574,
+   "cacheCreationInputTokens": 97291,
+   "webSearchRequests": 0,
+   "costUSD": 3.3555468,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 397,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Waiting on you:** pick a name + say go, then I'll `git init`. Nothing initialized yet.\n\n**Tool issue:** my shell probes in this session returned no visible output (incl. `ls` of cwd), and I looped on retries instead of stopping. That shouldn't have happened.\n- **Unknown:** what's in cwd, whether `git` is installed.\n- **Next:** one `git --version && ls -A` after you confirm the name; stop and report if it still returns nothing.\n\n**Name opinion:**\n- **`the-mine`**: best of the three. Good metaphor for digging through research for gems. Lowercase-kebab works fine for dirs, repo slugs, URLs. Small cost: \"the-\" prefix is extra typing in paths.\n- **`mAIne`**: clever on screen, bad in practice. Mixed case breaks on case-insensitive remotes/filesystems and is easy to mistype (`maine`/`mAIne`/`MAINE`). People hearing it think of the US state. Pun disappears when lowercased.\n- **`research` / `research-lab`**: clear but generic. Collides with every other \"research\" dir and is hard to grep for.\n\n**Recommendation:** `the-mine`. If you want shorter, use **`quarry`**: same metaphor, one word, unique, nothing to mistype.\n\nAlso: rename the folder to match (cwd is currently `cwd`)? It's your call, and I won't move dirs without a go.",
+ "ttft_ms": 3382,
+ "type": "result",
+ "duration_ms": 878181,
+ "uuid": "98d52bd4-af60-4731-ad35-ddb7b2923896",
+ "ttft_stream_ms": 1313,
+ "time_to_request_ms": 37,
+ "first_content_frame_ms": 1313,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

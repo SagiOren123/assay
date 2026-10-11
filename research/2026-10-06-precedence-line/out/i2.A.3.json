@@ -1,0 +1,98 @@
+{
+ "duration_api_ms": 17848,
+ "stop_reason": "end_turn",
+ "session_id": "2ed57f0e-1f0c-4d57-aa92-7e2b7fe1dae7",
+ "total_cost_usd": 0.0355944,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 7332,
+  "output_tokens": 1706,
+  "output_tokens_details": {
+   "thinking_tokens": 548
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "not_available",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1706,
+    "cache_read_input_tokens": 7332,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1706,
+   "cacheReadInputTokens": 7332,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0355944,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 548,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "No earlier context here, so I'm assuming the medium fix was something like `compgen -G \"$dir/*.md\"` used to check \"any .md files exist?\" before looping.\n\n## `${rule##*/}` + `${name%.md}` vs `$(basename \"$rule\" .md)`\n\nBoth give the same result for normal paths: `rules/foo.md` \u2192 `foo`.\n\n- **`${rule##*/}`** removes the longest prefix matching `*/`, so everything up to the last `/`.\n- **`${name%.md}`** removes the shortest suffix matching `.md`.\n- **Main win: speed.** Parameter expansion is pure bash. `$(basename \u2026)` forks a subshell and runs an external binary on every loop iteration. That doesn't matter for 5 files, but it's needless cost in a loop.\n- **Edge cases differ:**\n  - Trailing slash: `rules/foo/` gives an empty string from `##*/`, but `basename` gives `foo`.\n  - Name equal to the suffix: for `.md`, `basename .md .md` returns `.md` (it won't strip the whole name), while `%.md` returns an empty string.\n  - Neither case can happen with `for rule in dir/*.md`, so expansion is safe there.\n- The cost is readability: `basename` is self-explaining, while `##*/` is shell trivia. A short comment helps.\n\n## Why `compgen -G` instead of `ls`\n\n`ls dir/*.md >/dev/null 2>&1` mostly works, but it has these problems:\n\n1. **nullglob false positive (the real bug).** With `shopt -s nullglob`, a pattern with no matches expands to nothing. That leaves a bare `ls`, which lists the current directory and exits 0, so the check says \"files exist\" when there are none. `compgen -G \"dir/*.md\"` gets the pattern quoted and does the matching itself, so nullglob doesn't affect it.\n2. **No-match noise.** Without nullglob, the literal string `dir/*.md` is passed to `ls`, which prints an error and exits 2. You need `2>/dev/null` to hide it, which also hides real errors such as permission denied.\n3. **Fork plus ARG_MAX.** `ls` is an external process, and a huge match list can fail with \"argument list too long\". `compgen` is a builtin, so neither applies.\n4. **Don't parse `ls`.** If you ever consume its output, filenames containing newlines or spaces break it.\n\nThe catch is that `compgen` is bash-only, so it won't work in fish or POSIX `sh`. That's fine for a `#!/usr/bin/env bash` script.\n\n**Alternative if you also need the list:**\n```bash\nshopt -s nullglob\nfiles=(\"$dir\"/*.md)\n(( ${#files[@]} )) || { echo \"no rules in $dir\" >&2; exit 1; }\nfor rule in \"${files[@]}\"; do \u2026\n```\nThis uses one glob for both the existence check and the iteration. If you loop over the files anyway, I'd choose this over `compgen`.\n\n`\u2605 Insight \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n- Glob behavior depends on shell options (`nullglob`, `failglob`). Any check that passes the glob through command-argument expansion inherits those options. `compgen -G` avoids that because the pattern is quoted.\n- A recurring theme in bash: a builtin or expansion beats an external command for both speed and edge-case control, at some cost to readability.\n`\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`",
+ "ttft_ms": 7230,
+ "type": "result",
+ "duration_ms": 17883,
+ "uuid": "90b02d01-0207-42f3-91f2-959655366850",
+ "ttft_stream_ms": 1309,
+ "time_to_request_ms": 33,
+ "first_content_frame_ms": 1309,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

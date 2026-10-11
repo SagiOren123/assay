@@ -1,0 +1,5 @@
+A skill records judgement that has already been made. It must hand back to the human any judgement that has not yet been made. Whenever a run reaches a real fork, write a **checkpoint** into the skill. Real forks include: which approach to take, whether to proceed, what to name a thing, and what counts as done. At a checkpoint, the agent states its recommendation and then stops and waits for the human's answer.
+
+Facts are the agent's job. If a fact can be found in the filesystem, in the git history, or through a tool, the agent looks it up and never asks the human. Decisions belong to the human. If a skill resolves a fork silently, it has made a decision that nobody delegated to it.
+
+Every checkpoint must name its AFK path. The AFK path is what the agent does when no answer comes because the human is away. The checkpoint offers the pause. It must also say which way the agent proceeds if the human is away, and whose assumption that choice rests on. A checkpoint with no AFK path is not control. It is a hang, because the agent waits forever.

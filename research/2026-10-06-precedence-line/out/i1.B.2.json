@@ -1,0 +1,98 @@
+{
+ "duration_api_ms": 15928,
+ "stop_reason": "end_turn",
+ "session_id": "dab503c7-d0c6-442f-923e-fa58b69ed882",
+ "total_cost_usd": 0.08615500000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6810,
+  "cache_read_input_tokens": 535,
+  "output_tokens": 1578,
+  "output_tokens_details": {
+   "thinking_tokens": 396
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6810,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "not_available",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1578,
+    "cache_read_input_tokens": 535,
+    "cache_creation_input_tokens": 6810,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6810
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1578,
+   "cacheReadInputTokens": 535,
+   "cacheCreationInputTokens": 6810,
+   "webSearchRequests": 0,
+   "costUSD": 0.08615500000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 396,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "# How an HTTP Request Works\n\n## 1. General\n\nHTTP is a set of rules for the transfer of data on the web.\nA client (for example, a web browser) sends a request.\nA server receives the request and sends a response.\n\n## 2. Find the Server Address (DNS)\n\n1. The user types a URL, for example `https://example.com/page`.\n2. The client reads the host name (`example.com`) from the URL.\n3. The client asks a DNS server for the IP address of that host.\n4. The DNS server gives the IP address, for example `93.184.216.34`.\n\n**NOTE:** The client keeps the address in a cache. Next time, it does not ask the DNS server again.\n\n## 3. Make the Connection (TCP)\n\n1. The client opens a TCP connection to the server on port 443 for HTTPS (port 80 for HTTP).\n2. This connection uses a \"three-way handshake\":\n   - The client sends `SYN`.\n   - The server sends `SYN-ACK`.\n   - The client sends `ACK`.\n3. Now the connection is open.\n\n## 4. Make the Connection Secure (TLS)\n\nThis step occurs only for HTTPS.\n\n1. The client and the server agree on an encryption method.\n2. The server sends its certificate.\n3. The client makes sure that the certificate is valid.\n4. Both sides make a shared key.\n5. After this step, all data is encrypted.\n\n## 5. Send the Request\n\nThe client sends a request message. The message has three parts:\n\n| Part | Function | Example |\n|---|---|---|\n| Request line | Gives the method, the path, and the version | `GET /page HTTP/1.1` |\n| Headers | Give more data about the request | `Host: example.com` |\n| Body | Contains data for the server (optional) | Form data or JSON |\n\nCommon methods:\n- `GET` \u2014 get data from the server.\n- `POST` \u2014 send new data to the server.\n- `PUT` \u2014 replace data on the server.\n- `DELETE` \u2014 remove data from the server.\n\n## 6. Server Processes the Request\n\n1. The server reads the request line and the headers.\n2. The server finds the correct program for the path.\n3. The program does the work (for example, it reads a database).\n4. The server prepares a response.\n\n## 7. Receive the Response\n\nThe response also has three parts:\n- **Status line** \u2014 for example, `HTTP/1.1 200 OK`.\n- **Headers** \u2014 for example, `Content-Type: text/html`.\n- **Body** \u2014 the data (HTML, image, JSON).\n\nStatus code groups:\n\n| Code | Meaning |\n|---|---|\n| `2xx` | Success |\n| `3xx` | Go to a different location |\n| `4xx` | Client error (for example, `404 Not Found`) |\n| `5xx` | Server error |\n\n## 8. Show the Result and Close\n\n1. The browser reads the body and shows the page.\n2. If the page needs more files (images, CSS, scripts), the browser sends more requests.\n3. The client can keep the connection open for these requests, or it can close the connection.\n\n---\n\n`\u2605 Insight \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n- STE rules applied: short sentences (\u226420 words), active voice, one instruction per step, simple present tense, no `-ing` forms.\n- The ~20% deviation: technical names (`handshake`, `certificate`, `encryption`, `cache`) and some unapproved verbs (`prepare`, `agree`, `replace`). STE allows technical names but not all of these verbs.\n- Real STE would also forbid the word \"secure\" as a verb and require \"make sure\" instead of \"check\". This text uses \"make sure\" in some places.\n`\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`",
+ "ttft_ms": 6004,
+ "type": "result",
+ "duration_ms": 15962,
+ "uuid": "2e959aa3-9e48-4571-ab72-227cd4ba3c5b",
+ "ttft_stream_ms": 1573,
+ "time_to_request_ms": 33,
+ "first_content_frame_ms": 1573,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

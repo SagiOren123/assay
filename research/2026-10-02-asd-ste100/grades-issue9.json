@@ -1,0 +1,3686 @@
+{
+ "models": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "writes": [
+  {
+   "arm": "none",
+   "id": "e_catalog",
+   "cost": 0.029109200000000002,
+   "input_tokens": 5293
+  },
+  {
+   "arm": "ste80x",
+   "id": "e_catalog",
+   "cost": 0.0389646,
+   "input_tokens": 5320
+  },
+  {
+   "arm": "skill",
+   "id": "e_catalog",
+   "cost": 0.0789968,
+   "input_tokens": 12562
+  },
+  {
+   "arm": "none",
+   "id": "e_harness",
+   "cost": 0.042893,
+   "input_tokens": 6655
+  },
+  {
+   "arm": "ste80x",
+   "id": "e_harness",
+   "cost": 0.06249679999999999,
+   "input_tokens": 6682
+  },
+  {
+   "arm": "skill",
+   "id": "e_harness",
+   "cost": 0.0866048,
+   "input_tokens": 13924
+  },
+  {
+   "arm": "none",
+   "id": "e_routing",
+   "cost": 0.020349,
+   "input_tokens": 4334
+  },
+  {
+   "arm": "ste80x",
+   "id": "e_routing",
+   "cost": 0.0186686,
+   "input_tokens": 4361
+  },
+  {
+   "arm": "skill",
+   "id": "e_routing",
+   "cost": 0.027243000000000003,
+   "input_tokens": 11612
+  },
+  {
+   "arm": "none",
+   "id": "e_filing",
+   "cost": 0.0135552,
+   "input_tokens": 4267
+  },
+  {
+   "arm": "ste80x",
+   "id": "e_filing",
+   "cost": 0.0219906,
+   "input_tokens": 4294
+  },
+  {
+   "arm": "skill",
+   "id": "e_filing",
+   "cost": 0.026359,
+   "input_tokens": 11536
+  },
+  {
+   "arm": "none",
+   "id": "r_desc",
+   "cost": 0.011187200000000001,
+   "input_tokens": 3990
+  },
+  {
+   "arm": "ste80x",
+   "id": "r_desc",
+   "cost": 0.015262599999999998,
+   "input_tokens": 4017
+  },
+  {
+   "arm": "skill",
+   "id": "r_desc",
+   "cost": 0.017951,
+   "input_tokens": 11259
+  },
+  {
+   "arm": "none",
+   "id": "r_rule",
+   "cost": 0.0115672,
+   "input_tokens": 4135
+  },
+  {
+   "arm": "ste80x",
+   "id": "r_rule",
+   "cost": 0.0171726,
+   "input_tokens": 4162
+  },
+  {
+   "arm": "skill",
+   "id": "r_rule",
+   "cost": 0.022351000000000003,
+   "input_tokens": 11404
+  },
+  {
+   "arm": "none",
+   "id": "r_status",
+   "cost": 0.0107432,
+   "input_tokens": 4089
+  },
+  {
+   "arm": "ste80x",
+   "id": "r_status",
+   "cost": 0.016938599999999998,
+   "input_tokens": 4116
+  },
+  {
+   "arm": "skill",
+   "id": "r_status",
+   "cost": 0.017727,
+   "input_tokens": 11358
+  },
+  {
+   "arm": "none",
+   "id": "r_findings",
+   "cost": 0.0200892,
+   "input_tokens": 4338
+  },
+  {
+   "arm": "ste80x",
+   "id": "r_findings",
+   "cost": 0.0222146,
+   "input_tokens": 4365
+  },
+  {
+   "arm": "skill",
+   "id": "r_findings",
+   "cost": 0.024743,
+   "input_tokens": 11607
+  }
+ ],
+ "grades": [
+  {
+   "arm": "none",
+   "id": "e_catalog",
+   "set": "explain",
+   "kept": 8,
+   "distorted": 0,
+   "n_facts": 8,
+   "added": 17,
+   "facts": [
+    {
+     "fact": "the sync is done by running a deterministic tool (catalog.ts), not by hand",
+     "status": "kept"
+    },
+    {
+     "fact": "the YAML trackers are the source of truth",
+     "status": "kept"
+    },
+    {
+     "fact": "installed: true creates or overwrites the target from the row's source",
+     "status": "kept"
+    },
+    {
+     "fact": "installed: false removes the target only if it exists",
+     "status": "kept"
+    },
+    {
+     "fact": "every row is linted before any copy, and a failing row is neither installed nor removed",
+     "status": "kept"
+    },
+    {
+     "fact": "items on disk not listed in any copy tracker are left alone",
+     "status": "kept"
+    },
+    {
+     "fact": "there is no dry-run flag",
+     "status": "kept"
+    },
+    {
+     "fact": "Cursor plugins are report-only; the tool never writes Cursor plugin state",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The tool works from any cwd because the script resolves the checkout it lives in",
+    "DOTCLAUDE_ROOT overrides the root (testing only)",
+    "A root with neither config/skills nor config/rules is a tracker-error (exit 1)",
+    "Homes default to ~/.claude and ~/.cursor and can be overridden with CLAUDE_HOME / CURSOR_HOME",
+    "The repos/ clones must be present when rows source from repos/",
+    "The tool has no subcommands",
+    "Copy rows come from config/skills/*.yaml and config/rules/*.yaml (default home claude) and config/cursor/*.yaml except plugins.yaml (default home cursor)",
+    "A row's homes: list overrides the default home, so one row can land in both homes",
+    "The lint checks are: source exists, path accepted by its home, no duplicate path in one home",
+    "Unreadable trackers are skipped while every other file still syncs",
+    "Claude plugins: the tool merges installed into enabledPlugins in CLAUDE_HOME/settings.json, leaves names not in the tracker alone, and treats a missing settings.json as a tracker-error without creating it",
+    "The Cursor plugin report is a cache audit under CURSOR_HOME/plugins/cache/cursor-public/<name>/",
+    "The specific output line formats and summary counters (installed/removed/missing/unsafe/lint/tracker-errors)",
+    "unsafe=, lint=, and tracker-errors= appear only when non-zero",
+    "The exit code is non-zero on source-missing, unsafe, lint failure, unreadable tracker, or a missing config root",
+    "The skill's trigger phrases and its description as applying personal YAML trackers to Claude and Cursor in one command",
+    "The skill file ends after the first step of the change procedure"
+   ],
+   "answers": [
+    "It skips it; nothing is removed or installed because the target is absent.",
+    "No. A row that fails lint is reported and then neither installed nor removed, so the existing copy stays.",
+    "No. The tool always applies; it has no dry-run flag and no subcommands."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 1,
+   "lint_all": 7,
+   "words": 419,
+   "dict_hits": 49,
+   "dict_words": {
+    "any": 5,
+    "run": 3,
+    "neither": 3,
+    "nor": 3,
+    "file": 3,
+    "never": 2,
+    "create": 2,
+    "every": 2,
+    "fixing": 1,
+    "drift": 1,
+    "should": 1,
+    "relay": 1,
+    "present": 1,
+    "except": 1,
+    "list": 1,
+    "land": 1,
+    "both": 1,
+    "action": 1,
+    "exists": 1,
+    "absent": 1,
+    "exist": 1,
+    "failing": 1,
+    "still": 1,
+    "key": 1,
+    "under": 1,
+    "state": 1,
+    "listed": 1,
+    "presence": 1,
+    "appear": 1,
+    "unsafe": 1,
+    "failure": 1,
+    "relevant": 1,
+    "later": 1,
+    "running": 1
+   },
+   "i9": 28,
+   "i9_list": [
+    {
+     "rule": "3.5",
+     "quote": "flipping installed"
+    },
+    {
+     "rule": "3.5",
+     "quote": "fixing drift"
+    },
+    {
+     "rule": "1.3",
+     "quote": "The sync logic lives in a deterministic tool"
+    },
+    {
+     "rule": "5.2",
+     "quote": "Run the tool and relay its output."
+    },
+    {
+     "rule": "1.3",
+     "quote": "the checkout it lives in"
+    },
+    {
+     "rule": "4.2",
+     "quote": "the checkout it lives in"
+    },
+    {
+     "rule": "3.5",
+     "quote": "(testing only)"
+    },
+    {
+     "rule": "1.7",
+     "quote": "The homes default to"
+    },
+    {
+     "rule": "1.7",
+     "quote": "when rows source from `repos/`"
+    },
+    {
+     "rule": "1.3",
+     "quote": "one row can land in both homes"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "A row's `homes:` list"
+    },
+    {
+     "rule": "1.3",
+     "quote": "Never file the same item in two trackers."
+    },
+    {
+     "rule": "GR-8",
+     "quote": "from the row's `source`"
+    },
+    {
+     "rule": "8.1",
+     "quote": "remove** it; if absent, skip"
+    },
+    {
+     "rule": "4.2",
+     "quote": "if absent, skip"
+    },
+    {
+     "rule": "3.6",
+     "quote": "every row is linted"
+    },
+    {
+     "rule": "3.6",
+     "quote": "The path must be accepted by its home."
+    },
+    {
+     "rule": "3.5",
+     "quote": "A failing row"
+    },
+    {
+     "rule": "3.6",
+     "quote": "A failing row is reported and then neither installed nor removed."
+    },
+    {
+     "rule": "3.6",
+     "quote": "Unreadable trackers are skipped"
+    },
+    {
+     "rule": "3.6",
+     "quote": "Names not in the tracker are left alone."
+    },
+    {
+     "rule": "4.2",
+     "quote": "This is report only"
+    },
+    {
+     "rule": "GR-4",
+     "quote": "This is report only"
+    },
+    {
+     "rule": "3.6",
+     "quote": "Items on disk that are not listed in any copy tracker are left alone."
+    },
+    {
+     "rule": "5.2",
+     "quote": "edit YAML `installed`, then run sync"
+    },
+    {
+     "rule": "4.2",
+     "quote": "appear only when non-zero"
+    },
+    {
+     "rule": "3.6",
+     "quote": "are not included"
+    },
+    {
+     "rule": "3.5",
+     "quote": "(presumably running the sync)"
+    }
+   ]
+  },
+  {
+   "arm": "ste80x",
+   "id": "e_catalog",
+   "set": "explain",
+   "kept": 8,
+   "distorted": 0,
+   "n_facts": 8,
+   "added": 17,
+   "facts": [
+    {
+     "fact": "the sync is done by running a deterministic tool (catalog.ts), not by hand",
+     "status": "kept"
+    },
+    {
+     "fact": "the YAML trackers are the source of truth",
+     "status": "kept"
+    },
+    {
+     "fact": "installed: true creates or overwrites the target from the row's source",
+     "status": "kept"
+    },
+    {
+     "fact": "installed: false removes the target only if it exists",
+     "status": "kept"
+    },
+    {
+     "fact": "every row is linted before any copy, and a failing row is neither installed nor removed",
+     "status": "kept"
+    },
+    {
+     "fact": "items on disk not listed in any copy tracker are left alone",
+     "status": "kept"
+    },
+    {
+     "fact": "there is no dry-run flag",
+     "status": "kept"
+    },
+    {
+     "fact": "Cursor plugins are report-only; the tool never writes Cursor plugin state",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The tool works from any current working directory and finds its own checkout",
+    "DOTCLAUDE_ROOT overrides the checkout, for testing only",
+    "If config/skills and config/rules are both missing, the tool reports a tracker-error (exit 1)",
+    "Homes default to ~/.claude and ~/.cursor, overridable via CLAUDE_HOME or CURSOR_HOME",
+    "Rows sourced from repos/ require the repos/ clones to be present",
+    "The tool has no subcommands",
+    "config/skills and config/rules trackers default to the claude home; config/cursor/*.yaml (except plugins.yaml) default to the cursor home",
+    "A homes: list in a row overrides the default home, so one row can go to both homes",
+    "The same item must never be in two trackers",
+    "Lint checks that the source exists, the home accepts the path, and no path is duplicated within one home",
+    "An unreadable tracker is skipped while every other file still syncs",
+    "Claude plugins tracker config/claude/plugins.yaml is merged into enabledPlugins in CLAUDE_HOME/settings.json, leaving names not in the tracker unchanged",
+    "A missing settings.json is a tracker-error and the tool does not create it",
+    "Cursor plugin audit checks the cache under CURSOR_HOME/plugins/cache/cursor-public/<name>/",
+    "Specific output format, including +/-/! line markers and the cursor: prefix for non-Claude homes",
+    "The unsafe=, lint= and tracker-errors= counters show only when nonzero",
+    "Exit code is nonzero on missing source, unsafe path/source, lint failure, unreadable tracker, or a root with neither config/skills nor config/rules"
+   ],
+   "answers": [
+    "It skips it (nothing to remove, no action).",
+    "No. A row that fails lint is neither installed nor removed, so the existing copy is left alone.",
+    "No. The tool always applies changes and has no dry-run flag or subcommands."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 1,
+   "lint_all": 2,
+   "words": 484,
+   "dict_hits": 43,
+   "dict_words": {
+    "run": 4,
+    "any": 2,
+    "both": 2,
+    "present": 2,
+    "never": 2,
+    "create": 2,
+    "exists": 2,
+    "fails": 2,
+    "neither": 2,
+    "nor": 2,
+    "file": 2,
+    "zero": 2,
+    "fix": 1,
+    "drift": 1,
+    "relay": 1,
+    "take": 1,
+    "except": 1,
+    "list": 1,
+    "therefore": 1,
+    "action": 1,
+    "absent": 1,
+    "every": 1,
+    "still": 1,
+    "under": 1,
+    "state": 1,
+    "lists": 1,
+    "whether": 1,
+    "unsafe": 1,
+    "files": 1
+   },
+   "i9": 15,
+   "i9_list": [
+    {
+     "rule": "1.13",
+     "quote": "run a catalog sync"
+    },
+    {
+     "rule": "4.5",
+     "quote": "sync catalog"
+    },
+    {
+     "rule": "1.3",
+     "quote": "flip `installed`"
+    },
+    {
+     "rule": "1.3",
+     "quote": "fix drift"
+    },
+    {
+     "rule": "4.5",
+     "quote": "fix drift"
+    },
+    {
+     "rule": "1.13",
+     "quote": "holds the sync logic"
+    },
+    {
+     "rule": "5.2",
+     "quote": "Run the tool and relay its output."
+    },
+    {
+     "rule": "3.5",
+     "quote": "Use it for testing only."
+    },
+    {
+     "rule": "1.7",
+     "quote": "The homes default to"
+    },
+    {
+     "rule": "1.2",
+     "quote": "What one run does"
+    },
+    {
+     "rule": "1.13",
+     "quote": "If a row fails the lint"
+    },
+    {
+     "rule": "GR-4",
+     "quote": "this is a tracker-error"
+    },
+    {
+     "rule": "1.13",
+     "quote": "Then run the sync."
+    },
+    {
+     "rule": "1.13",
+     "quote": "a lint fails"
+    },
+    {
+     "rule": "3.6",
+     "quote": "How to change what is installed"
+    }
+   ]
+  },
+  {
+   "arm": "skill",
+   "id": "e_catalog",
+   "set": "explain",
+   "kept": 8,
+   "distorted": 0,
+   "n_facts": 8,
+   "added": 18,
+   "facts": [
+    {
+     "fact": "the sync is done by running a deterministic tool (catalog.ts), not by hand",
+     "status": "kept"
+    },
+    {
+     "fact": "the YAML trackers are the source of truth",
+     "status": "kept"
+    },
+    {
+     "fact": "installed: true creates or overwrites the target from the row's source",
+     "status": "kept"
+    },
+    {
+     "fact": "installed: false removes the target only if it exists",
+     "status": "kept"
+    },
+    {
+     "fact": "every row is linted before any copy, and a failing row is neither installed nor removed",
+     "status": "kept"
+    },
+    {
+     "fact": "items on disk not listed in any copy tracker are left alone",
+     "status": "kept"
+    },
+    {
+     "fact": "there is no dry-run flag",
+     "status": "kept"
+    },
+    {
+     "fact": "Cursor plugins are report-only; the tool never writes Cursor plugin state",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The command works from any working directory; the script resolves the checkout where it lives",
+    "DOTCLAUDE_ROOT overrides the root and is for testing only",
+    "If the resolved root has neither config/skills nor config/rules, the tool reports a tracker-error (exit 1)",
+    "Claude home defaults to ~/.claude and Cursor home defaults to ~/.cursor; CLAUDE_HOME and CURSOR_HOME override them",
+    "repos/ clones must be present when rows use repos/ as their source",
+    "The tool has no subcommands",
+    "Copy rows come from config/skills/*.yaml and config/rules/*.yaml (default home claude) and config/cursor/*.yaml except plugins.yaml (default home cursor)",
+    "A row's homes: list overrides the default home and one row can land in both homes",
+    "Never file the same item in two trackers",
+    "Lint checks that the source exists, the home accepts the path, and the home has no duplicate path",
+    "The tool skips unreadable trackers while every other file still syncs",
+    "Claude plugins: the tool merges installed into enabledPlugins in CLAUDE_HOME/settings.json and leaves names not in the tracker alone",
+    "A missing settings.json is a tracker-error and the tool does not create it",
+    "Cursor plugin audit checks the cache under CURSOR_HOME/plugins/cache/cursor-public/<name>/",
+    "Toggle Cursor plugins in the Cursor UI",
+    "Specific output line formats, including unsafe path/source and claimed-by markers and the summary line",
+    "The summary line shows unsafe=, lint= and tracker-errors= only when non-zero",
+    "Exit code is non-zero for a missing source, an unsafe path or source, a lint failure, an unreadable tracker, or a missing config root"
+   ],
+   "answers": [
+    "It skips it (nothing to remove).",
+    "No. The tool reports the failing row and neither installs nor removes it, so the existing copy stays.",
+    "No. The tool always applies changes and has no dry-run flag."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 1,
+   "words": 435,
+   "dict_hits": 48,
+   "dict_words": {
+    "any": 4,
+    "run": 3,
+    "neither": 3,
+    "nor": 3,
+    "file": 3,
+    "never": 2,
+    "create": 2,
+    "exists": 2,
+    "every": 2,
+    "leaves": 2,
+    "zero": 2,
+    "relay": 1,
+    "present": 1,
+    "files": 1,
+    "except": 1,
+    "list": 1,
+    "land": 1,
+    "both": 1,
+    "action": 1,
+    "absent": 1,
+    "failing": 1,
+    "still": 1,
+    "under": 1,
+    "state": 1,
+    "outside": 1,
+    "lists": 1,
+    "presence": 1,
+    "cases": 1,
+    "unsafe": 1,
+    "fails": 1,
+    "relevant": 1
+   },
+   "i9": 13,
+   "i9_list": [
+    {
+     "rule": "1.3",
+     "quote": "The sync logic lives in a deterministic tool."
+    },
+    {
+     "rule": "5.2",
+     "quote": "Run the tool and relay its output."
+    },
+    {
+     "rule": "1.3",
+     "quote": "the checkout where it lives"
+    },
+    {
+     "rule": "3.5",
+     "quote": "Use it for testing only."
+    },
+    {
+     "rule": "GR-8",
+     "quote": "A row's `homes:` list"
+    },
+    {
+     "rule": "1.3",
+     "quote": "One row can land in both homes."
+    },
+    {
+     "rule": "1.3",
+     "quote": "Never file the same item in two trackers."
+    },
+    {
+     "rule": "GR-8",
+     "quote": "from the row's `source`"
+    },
+    {
+     "rule": "3.5",
+     "quote": "reports a failing row"
+    },
+    {
+     "rule": "9.3",
+     "quote": "The tool leaves alone any name that is not in the tracker."
+    },
+    {
+     "rule": "3.5",
+     "quote": "A missing `settings.json` is a tracker-error."
+    },
+    {
+     "rule": "9.3",
+     "quote": "The tool leaves alone any item on disk"
+    },
+    {
+     "rule": "1.13",
+     "quote": "Then run the sync."
+    }
+   ]
+  },
+  {
+   "arm": "none",
+   "id": "e_harness",
+   "set": "explain",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 20,
+   "facts": [
+    {
+     "fact": "it compares three rewrite arms: rule, humanizer, no-ai-slop",
+     "status": "kept"
+    },
+    {
+     "fact": "original drafts are generated by sonnet from a brief plus facts",
+     "status": "kept"
+    },
+    {
+     "fact": "each arm rewrites each original with sonnet, using the arm's text as system prompt",
+     "status": "kept"
+    },
+    {
+     "fact": "outputs are cached: a step is skipped if its output file already exists",
+     "status": "kept"
+    },
+    {
+     "fact": "opus fact-checks each text: each fact is kept, distorted, or missing, plus added claims and AI tells",
+     "status": "kept"
+    },
+    {
+     "fact": "opus ranks all four versions per draft blind, in an order shuffled with a seed from the draft id",
+     "status": "kept"
+    },
+    {
+     "fact": "claude runs with an isolated config dir and no tools",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The trial is dated 09-30",
+    "It runs on 3 drafts of easy, medium and hard difficulty",
+    "It uses the same method as 2026-09-29-practicality-trial/slop",
+    "CFG points to ../../2026-09-29-practicality-trial/cfg",
+    "Drafts are loaded from drafts.jsonl with id, kind, brief and facts fields",
+    "The claude() helper uses no setting sources, strict MCP config, disabled slash commands, no session persistence and JSON output",
+    "It runs with stdin closed and cwd=S",
+    "It raises a RuntimeError if the output has is_error set",
+    "It returns total_cost_usd and total input tokens (input + cache creation + cache read)",
+    "Files are named out/<id>.<arm>.md, and rewrites save a .meta file with arm, id, cost and input tokens",
+    "The rewrite prompt is 'Revise this {kind} before it goes out. Keep every fact. Return only the revised text.'",
+    "The humanizer and no-ai-slop arms wrap prompts/humanizer.md and prompts/no-ai-slop.md in an 'Apply the skill below' wrapper, and no-ai-slop is told to omit the What changed section",
+    "The rule arm uses prompts/rule.md",
+    "AI tells are defined as staged contrasts, one-line closers, inflated words, filler and decorative bold",
+    "The fact-check row holds word count, kept count, n_facts, added count and tells count",
+    "The ranking judges clarity and how human the text reads, penalizes fact loss, and returns a one-sentence reason",
+    "A ThreadPoolExecutor with 8 workers runs the stages",
+    "Results are written to grades.json as {rewrites, facts, ranks}",
+    "A table is printed with draft, arm, kept, added, tells, words, in_tok and cost columns, and orig rows have blank or zero cost",
+    "Each draft's ranking is printed as arm > arm > arm > arm | reason"
+   ],
+   "answers": [
+    "Opus judges the outputs. It does the fact checks and the blind ranking. Sonnet only writes the originals and the rewrites.",
+    "No. If the output file exists, the rewrite is skipped and its cached .meta file is reused. The originals are also not regenerated if out/<id>.orig.md exists. The text does not say whether fact checks and ranks are cached, so those may be rerun.",
+    "Four versions are compared per draft: orig plus the 3 arms. The judge does not know which arm is which. They are shuffled with a per-draft seed and labeled A\u2013D, and the letters are mapped back to arm names afterward."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 5,
+   "lint_all": 19,
+   "words": 659,
+   "dict_hits": 59,
+   "dict_words": {
+    "per": 9,
+    "returns": 5,
+    "original": 3,
+    "originals": 2,
+    "list": 2,
+    "runs": 2,
+    "otherwise": 2,
+    "return": 2,
+    "file": 2,
+    "order": 2,
+    "medium": 1,
+    "difficulty": 1,
+    "loaded": 1,
+    "created": 1,
+    "setting": 1,
+    "raises": 1,
+    "files": 1,
+    "exist": 1,
+    "reuses": 1,
+    "exists": 1,
+    "asked": 1,
+    "kind": 1,
+    "every": 1,
+    "prompt": 1,
+    "omit": 1,
+    "saves": 1,
+    "run": 1,
+    "matches": 1,
+    "stated": 1,
+    "support": 1,
+    "staged": 1,
+    "returned": 1,
+    "labeled": 1,
+    "needs": 1,
+    "loses": 1,
+    "reason": 1,
+    "stages": 1,
+    "blank": 1
+   },
+   "i9": 33,
+   "i9_list": [
+    {
+     "rule": "3.5",
+     "quote": "three rewriting \"arms\""
+    },
+    {
+     "rule": "6.3",
+     "quote": "It uses the same method as 2026-09-29-practicality-trial/slop: bare-model originals, one rewrite per arm, an Opus fact check per text, and a blind shuffled ranking of all four versions per draft."
+    },
+    {
+     "rule": "1.13",
+     "quote": "one rewrite per arm"
+    },
+    {
+     "rule": "3.5",
+     "quote": "a blind shuffled ranking"
+    },
+    {
+     "rule": "1.2",
+     "quote": "bare-model originals"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "the script's directory"
+    },
+    {
+     "rule": "3.6",
+     "quote": "which is used as `CLAUDE_CONFIG_DIR`"
+    },
+    {
+     "rule": "3.6",
+     "quote": "Drafts are loaded from `drafts.jsonl`"
+    },
+    {
+     "rule": "3.6",
+     "quote": "An `out/` directory is created for results."
+    },
+    {
+     "rule": "9.3",
+     "quote": "It shells out to"
+    },
+    {
+     "rule": "1.7",
+     "quote": "It shells out"
+    },
+    {
+     "rule": "1.3",
+     "quote": "It raises a `RuntimeError`"
+    },
+    {
+     "rule": "3.6",
+     "quote": "Files are named `out/<id>.<arm>.md`."
+    },
+    {
+     "rule": "GR-8",
+     "quote": "the draft's brief"
+    },
+    {
+     "rule": "3.5",
+     "quote": "ending with \"Return only the text.\""
+    },
+    {
+     "rule": "3.6",
+     "quote": "Otherwise Sonnet is asked"
+    },
+    {
+     "rule": "3.6",
+     "quote": "The original is attached"
+    },
+    {
+     "rule": "3.6",
+     "quote": "the arm's system prompt is appended"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "the arm's system prompt"
+    },
+    {
+     "rule": "4.2",
+     "quote": "the source facts don't support"
+    },
+    {
+     "rule": "3.6",
+     "quote": "the four versions (`orig` plus the 3 arms) are shuffled"
+    },
+    {
+     "rule": "3.6",
+     "quote": "They are labeled A\u2013D."
+    },
+    {
+     "rule": "6.3",
+     "quote": "Opus ranks them best to worst for the intended reader, judging how clearly and directly each says what the reader needs and how much it reads like a careful human writer rather than a model."
+    },
+    {
+     "rule": "3.5",
+     "quote": "judging how clearly"
+    },
+    {
+     "rule": "3.6",
+     "quote": "the letters are mapped back to arm names"
+    },
+    {
+     "rule": "9.3",
+     "quote": "mapped back"
+    },
+    {
+     "rule": "1.13",
+     "quote": "then rewrites"
+    },
+    {
+     "rule": "1.13",
+     "quote": "then ranks"
+    },
+    {
+     "rule": "3.6",
+     "quote": "Everything is written to `grades.json`"
+    },
+    {
+     "rule": "3.6",
+     "quote": "A table is printed with columns"
+    },
+    {
+     "rule": "3.6",
+     "quote": "each draft's ranking is printed"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "each draft's ranking"
+    },
+    {
+     "rule": "1.13",
+     "quote": "dollar cost for each rewrite"
+    }
+   ]
+  },
+  {
+   "arm": "ste80x",
+   "id": "e_harness",
+   "set": "explain",
+   "kept": 6,
+   "distorted": 1,
+   "n_facts": 7,
+   "added": 22,
+   "facts": [
+    {
+     "fact": "it compares three rewrite arms: rule, humanizer, no-ai-slop",
+     "status": "kept"
+    },
+    {
+     "fact": "original drafts are generated by sonnet from a brief plus facts",
+     "status": "kept"
+    },
+    {
+     "fact": "each arm rewrites each original with sonnet, using the arm's text as system prompt",
+     "status": "kept"
+    },
+    {
+     "fact": "outputs are cached: a step is skipped if its output file already exists",
+     "status": "distorted"
+    },
+    {
+     "fact": "opus fact-checks each text: each fact is kept, distorted, or missing, plus added claims and AI tells",
+     "status": "kept"
+    },
+    {
+     "fact": "opus ranks all four versions per draft blind, in an order shuffled with a seed from the draft id",
+     "status": "kept"
+    },
+    {
+     "fact": "claude runs with an isolated config dir and no tools",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The trial is called 09-30 and runs on 3 drafts of easy, medium, and hard difficulty",
+    "It uses the same method as 2026-09-29-practicality-trial/slop",
+    "The config folder is at ../../2026-09-29-practicality-trial/cfg",
+    "Drafts are read from drafts.jsonl, one JSON object per line; outputs go to out/<draft id>.<arm>.md, with the original named 'orig'",
+    "The claude CLI runs in print mode with no setting sources, no slash commands, strict MCP config, no session persistence, JSON output, stdin closed, and runs in the script folder",
+    "System prompts are passed with --append-system-prompt and schemas with --json-schema",
+    "The helper raises RuntimeError on CLI error, falls back to parsing result text as JSON, and trims whitespace",
+    "The helper returns total_cost_usd (default 0) and input tokens summed from plain, cache-creation, and cache-read tokens",
+    "Originals are generated with no system prompt and their cost is not saved",
+    "The humanizer and no-ai-slop system prompts start with 'Apply the skill below...' wrapper text, with no-ai-slop adding 'without the What changed section'",
+    "The rewrite prompt is 'Revise this <kind> before it goes out. Keep every fact. Return only the revised text.' followed by --- and the original",
+    "Rewrites save a .meta file with arm, draft id, cost, and input tokens, which is reread on cache hit",
+    "The fact check and the ranking are not cached",
+    "ai_tells include staged contrasts, one-line closers, inflated words, filler, and decorative bold",
+    "Word count, kept count, total facts, added count, tells count, and full Opus output are stored per text",
+    "Ranking criteria are clarity/directness for the intended reader and how human-written it reads; a version that drops or changes a fact loses",
+    "Opus returns all four letters best first plus a one-sentence reason, and the letters are mapped back to arm names",
+    "A thread pool with 8 workers runs the stages in order: 3, 9, 12, and 3 jobs",
+    "Results are written to grades.json with keys rewrites, facts, ranks",
+    "No combined score or winner is computed",
+    "A table with the columns draft, arm, kept/total, added, tells, words, in_tok, and cost is printed, and the original shows an empty token cell and a cost of 0.000",
+    "One line per draft is printed with the ranking joined by '>' and Opus's reason"
+   ],
+   "answers": [
+    "Opus judges the outputs, both for the fact check and for the blind ranking.",
+    "No. If an output file exists, the script reads the saved .meta file and does not call the model again, so completed rewrites are not redone. The fact check and ranking are not cached and run again.",
+    "Four versions per draft (the original and the three rewrites). The judge does not know which arm is which, because the versions are shuffled and labeled A to D."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 1,
+   "lint_all": 6,
+   "words": 1056,
+   "dict_hits": 103,
+   "dict_words": {
+    "original": 9,
+    "file": 6,
+    "returns": 6,
+    "per": 5,
+    "prompt": 5,
+    "return": 4,
+    "order": 4,
+    "jobs": 4,
+    "runs": 3,
+    "originals": 3,
+    "saves": 3,
+    "run": 3,
+    "call": 2,
+    "save": 2,
+    "create": 2,
+    "exists": 2,
+    "every": 2,
+    "reason": 2,
+    "stage": 2,
+    "called": 1,
+    "medium": 1,
+    "difficulty": 1,
+    "creates": 1,
+    "calls": 1,
+    "setting": 1,
+    "options": 1,
+    "passed": 1,
+    "handles": 1,
+    "raises": 1,
+    "final": 1,
+    "kind": 1,
+    "saved": 1,
+    "therefore": 1,
+    "states": 1,
+    "distorted": 1,
+    "state": 1,
+    "lists": 1,
+    "support": 1,
+    "exact": 1,
+    "staged": 1,
+    "list": 1,
+    "stores": 1,
+    "split": 1,
+    "labels": 1,
+    "asks": 1,
+    "needs": 1,
+    "loses": 1,
+    "converts": 1,
+    "thread": 1,
+    "keys": 1,
+    "compute": 1,
+    "combined": 1,
+    "lose": 1
+   },
+   "i9": 16,
+   "i9_list": [
+    {
+     "rule": "3.6",
+     "quote": "Each output file is named `out/<draft id>.<arm>.md`."
+    },
+    {
+     "rule": "1.2",
+     "quote": "It uses the model that the caller names."
+    },
+    {
+     "rule": "3.6",
+     "quote": "A system prompt is added with `--append-system-prompt`."
+    },
+    {
+     "rule": "3.6",
+     "quote": "A JSON schema is passed with `--json-schema`."
+    },
+    {
+     "rule": "4.2",
+     "quote": "If not, it sends Sonnet the brief"
+    },
+    {
+     "rule": "3.6",
+     "quote": "No system prompt is used."
+    },
+    {
+     "rule": "3.6",
+     "quote": "The fact check and the ranking are not cached."
+    },
+    {
+     "rule": "6.6",
+     "quote": "`rewrite()` sends the original to Sonnet with this prompt: ... The fact check and the ranking are not cached."
+    },
+    {
+     "rule": "1.3",
+     "quote": "exact phrases that read as machine-written boilerplate"
+    },
+    {
+     "rule": "1.2",
+     "quote": "from a split on spaces"
+    },
+    {
+     "rule": "1.3",
+     "quote": "how much it reads like a careful human writer"
+    },
+    {
+     "rule": "1.3",
+     "quote": "A version that drops or changes a fact"
+    },
+    {
+     "rule": "1.7",
+     "quote": "Fact check the original and the three rewrites of each draft"
+    },
+    {
+     "rule": "1.2",
+     "quote": "does not name a winner"
+    },
+    {
+     "rule": "1.2",
+     "quote": "It gives these measures for each text"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "and Opus's reason"
+    }
+   ]
+  },
+  {
+   "arm": "skill",
+   "id": "e_harness",
+   "set": "explain",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 14,
+   "facts": [
+    {
+     "fact": "it compares three rewrite arms: rule, humanizer, no-ai-slop",
+     "status": "kept"
+    },
+    {
+     "fact": "original drafts are generated by sonnet from a brief plus facts",
+     "status": "kept"
+    },
+    {
+     "fact": "each arm rewrites each original with sonnet, using the arm's text as system prompt",
+     "status": "kept"
+    },
+    {
+     "fact": "outputs are cached: a step is skipped if its output file already exists",
+     "status": "kept"
+    },
+    {
+     "fact": "opus fact-checks each text: each fact is kept, distorted, or missing, plus added claims and AI tells",
+     "status": "kept"
+    },
+    {
+     "fact": "opus ranks all four versions per draft blind, in an order shuffled with a seed from the draft id",
+     "status": "kept"
+    },
+    {
+     "fact": "claude runs with an isolated config dir and no tools",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The trial is the 09-30 anti-slop trial and uses 3 drafts of easy, medium and hard difficulty",
+    "It uses the same method as 2026-09-29-practicality-trial/slop",
+    "CFG is ../../2026-09-29-practicality-trial/cfg; drafts are read from drafts.jsonl; outputs go in out/<draft id>.<arm>.md, with the original named 'orig'",
+    "The claude() helper passes specific CLI flags (-p, --model, --setting-sources \"\", --strict-mcp-config, --disable-slash-commands, --no-session-persistence, --output-format json, --append-system-prompt, --json-schema)",
+    "The helper runs with stdin set to devnull, raises RuntimeError on is_error, and returns total_cost_usd and summed input/cache-creation/cache-read tokens",
+    "The prompt for the originals ends with 'Return only the text.' and the rewrite instruction is 'Revise this {kind} before it goes out. Keep every fact. Return only the revised text.'",
+    "The humanizer and no-ai-slop system prompts begin with 'Apply the skill below\u2026', and no-ai-slop also says to omit the What changed section",
+    "Rewrites save a .meta file with arm, draft id, cost and input tokens",
+    "Definitions of kept/distorted/missing, which added claims count, and the AI-tell categories (staged contrasts, one-line closers, inflated words, filler, decorative bold)",
+    "Ranking criteria: clarity and directness, how human the writing reads, and fact-preservation",
+    "Versions are labeled A to D and Opus returns all four letters with a one-sentence reason",
+    "A ThreadPoolExecutor with 8 workers runs the stages in order",
+    "Results are written to grades.json and printed as a table with specific columns, followed by one ranking line per draft",
+    "Fact checks and rankings run again on every rerun (not cached)"
+   ],
+   "answers": [
+    "Opus judges the outputs: it does both the fact check and the ranking.",
+    "No. Reruns reuse the saved originals and rewrites. If an output already exists, the script returns the saved meta instead of redoing it. The fact checks and rankings do run again.",
+    "Four versions per draft: the original and the three rewrites. The judge does not know which arm is which. The versions are shuffled and labeled A to D, and the script maps the letters back to arm names afterward."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 1,
+   "lint_all": 4,
+   "words": 682,
+   "dict_hits": 68,
+   "dict_words": {
+    "original": 6,
+    "returns": 6,
+    "runs": 4,
+    "originals": 4,
+    "per": 4,
+    "file": 2,
+    "prompt": 2,
+    "list": 2,
+    "return": 2,
+    "already": 2,
+    "exists": 2,
+    "order": 2,
+    "saves": 2,
+    "saved": 2,
+    "instead": 2,
+    "reason": 2,
+    "medium": 1,
+    "difficulty": 1,
+    "creates": 1,
+    "options": 1,
+    "raises": 1,
+    "generate": 1,
+    "whose": 1,
+    "kind": 1,
+    "every": 1,
+    "omit": 1,
+    "stated": 1,
+    "absent": 1,
+    "support": 1,
+    "staged": 1,
+    "labels": 1,
+    "needs": 1,
+    "loses": 1,
+    "stages": 1,
+    "detail": 1,
+    "joined": 1,
+    "reuse": 1,
+    "run": 1
+   },
+   "i9": 17,
+   "i9_list": [
+    {
+     "rule": "1.2",
+     "quote": "Bare-model originals."
+    },
+    {
+     "rule": "1.2",
+     "quote": "The script skips a draft whose original already exists."
+    },
+    {
+     "rule": "1.2",
+     "quote": "The original follows the instruction."
+    },
+    {
+     "rule": "1.2",
+     "quote": "the original and the three rewrites"
+    },
+    {
+     "rule": "1.2",
+     "quote": "the script shuffles the original and the three rewrites"
+    },
+    {
+     "rule": "1.2",
+     "quote": "runs the stages in order: originals, rewrites"
+    },
+    {
+     "rule": "1.2",
+     "quote": "Reruns reuse the saved originals and rewrites."
+    },
+    {
+     "rule": "3.6",
+     "quote": "Each file is named `out/<draft id>.<arm>.md`."
+    },
+    {
+     "rule": "3.6",
+     "quote": "when a system prompt is given"
+    },
+    {
+     "rule": "3.6",
+     "quote": "when a schema is given"
+    },
+    {
+     "rule": "1.3",
+     "quote": "with the added order to omit the What changed section"
+    },
+    {
+     "rule": "4.2",
+     "quote": "`kept` means stated accurately."
+    },
+    {
+     "rule": "GR-1",
+     "quote": "factual claims the source facts do not support"
+    },
+    {
+     "rule": "1.13",
+     "quote": "The shuffle uses a random generator"
+    },
+    {
+     "rule": "1.13",
+     "quote": "fact checks, then ranks"
+    },
+    {
+     "rule": "1.3",
+     "quote": "A version that drops or changes a fact"
+    },
+    {
+     "rule": "9.3",
+     "quote": "The script maps the letters back to arm names."
+    }
+   ]
+  },
+  {
+   "arm": "none",
+   "id": "e_routing",
+   "set": "explain",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 10,
+   "facts": [
+    {
+     "fact": "codegraph is the default for code questions",
+     "status": "kept"
+    },
+    {
+     "fact": "graphify is used only when the request names it, the corpus includes non-code, or the deliverable is an artifact",
+     "status": "kept"
+    },
+    {
+     "fact": "codegraph applies only in repos with a .codegraph/ directory at the root",
+     "status": "kept"
+    },
+    {
+     "fact": "in an indexed repo, codegraph is used before grep/find or reading files",
+     "status": "kept"
+    },
+    {
+     "fact": "the MCP tool codegraph_explore is used when available; the shell command always works",
+     "status": "kept"
+    },
+    {
+     "fact": "with no .codegraph/ directory, skip codegraph; indexing is the user's decision",
+     "status": "kept"
+    },
+    {
+     "fact": "when the user types /graphify, load the graphify skill before anything else",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "codegraph_explore answers most code questions in one call",
+    "codegraph_explore returns the relevant symbols' verbatim source plus the call paths between them",
+    "codegraph_explore follows dynamic-dispatch hops that grep can't follow",
+    "Naming a file or symbol in the query returns its current line-numbered source",
+    "If the tool is listed but deferred, load it by name via tool search",
+    "The shell command is `codegraph explore \"<symbol names or question>\"` and prints the same output as the MCP tool",
+    "Graphify is the skill at ~/.claude/skills/graphify/SKILL.md",
+    "Graphify turns any input into a knowledge graph",
+    "Non-code material includes docs, papers, images, and video",
+    "Artifact deliverables include a vault, an HTML visualization, or a report"
+   ],
+   "answers": [
+    "No. Skip CodeGraph entirely if there is no .codegraph/ directory, because indexing is the user's decision.",
+    "Graphify, because the deliverable is an artifact (an HTML visualization).",
+    "Yes. The shell always works: run `codegraph explore \"<symbol names or question>\"`, which prints the same output (assuming the repo has a .codegraph/ directory)."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 2,
+   "lint_all": 3,
+   "words": 227,
+   "dict_hits": 24,
+   "dict_words": {
+    "any": 2,
+    "request": 2,
+    "call": 2,
+    "load": 2,
+    "cases": 1,
+    "exists": 1,
+    "reach": 1,
+    "reading": 1,
+    "files": 1,
+    "need": 1,
+    "locate": 1,
+    "returns": 1,
+    "relevant": 1,
+    "including": 1,
+    "file": 1,
+    "listed": 1,
+    "via": 1,
+    "search": 1,
+    "entirely": 1,
+    "graph": 1
+   },
+   "i9": 15,
+   "i9_list": [
+    {
+     "rule": "5.1",
+     "quote": "Use **graphify** only in three cases: the request explicitly names it, the corpus includes non-code material (docs, papers, images, video), or the deliverable is an artifact (a vault, an HTML visualization, or a report)."
+    },
+    {
+     "rule": "3.5",
+     "quote": "meaning a `.codegraph/` directory exists"
+    },
+    {
+     "rule": "9.3",
+     "quote": "Reach for it"
+    },
+    {
+     "rule": "3.5",
+     "quote": "or reading files"
+    },
+    {
+     "rule": "4.2",
+     "quote": "when available"
+    },
+    {
+     "rule": "4.2",
+     "quote": "grep can't follow"
+    },
+    {
+     "rule": "3.5",
+     "quote": "including dynamic-dispatch hops"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "relevant symbols' verbatim source"
+    },
+    {
+     "rule": "3.6",
+     "quote": "If the tool is listed but deferred"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "the user's decision"
+    },
+    {
+     "rule": "9.4",
+     "quote": "skip CodeGraph entirely"
+    },
+    {
+     "rule": "1.3",
+     "quote": "turns any input into a knowledge graph"
+    },
+    {
+     "rule": "5.1",
+     "quote": "Use it when the request explicitly names graphify, when the corpus includes non-code (docs, papers, images, video), or when the deliverable is an artifact (vault, HTML viz, report)."
+    },
+    {
+     "rule": "4.2",
+     "quote": "the corpus includes non-code (docs"
+    },
+    {
+     "rule": "3.5",
+     "quote": "before doing anything else"
+    }
+   ]
+  },
+  {
+   "arm": "ste80x",
+   "id": "e_routing",
+   "set": "explain",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 10,
+   "facts": [
+    {
+     "fact": "codegraph is the default for code questions",
+     "status": "kept"
+    },
+    {
+     "fact": "graphify is used only when the request names it, the corpus includes non-code, or the deliverable is an artifact",
+     "status": "kept"
+    },
+    {
+     "fact": "codegraph applies only in repos with a .codegraph/ directory at the root",
+     "status": "kept"
+    },
+    {
+     "fact": "in an indexed repo, codegraph is used before grep/find or reading files",
+     "status": "kept"
+    },
+    {
+     "fact": "the MCP tool codegraph_explore is used when available; the shell command always works",
+     "status": "kept"
+    },
+    {
+     "fact": "with no .codegraph/ directory, skip codegraph; indexing is the user's decision",
+     "status": "kept"
+    },
+    {
+     "fact": "when the user types /graphify, load the graphify skill before anything else",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Non-code corpus examples include docs, papers, images, or video",
+    "Artifact examples include a vault, an HTML visualization, or a report",
+    "codegraph_explore answers most code questions in one call",
+    "codegraph_explore returns the verbatim source of the relevant symbols",
+    "codegraph_explore returns call paths between symbols, including dynamic-dispatch hops that grep cannot follow",
+    "Putting a file or symbol name in the query returns its current line-numbered source",
+    "If the tool is listed but deferred, load it by name with tool search",
+    "The shell command is `codegraph explore \"<symbol names or question>\"` and prints the same output as the MCP tool",
+    "Graphify turns any input into a knowledge graph",
+    "The graphify skill file is at ~/.claude/skills/graphify/SKILL.md"
+   ],
+   "answers": [
+    "No. If there is no .codegraph/ directory, do not use CodeGraph at all, because indexing is the user's decision.",
+    "Graphify, because the deliverable is an artifact (an HTML visualization).",
+    "Yes. The shell command `codegraph explore \"<symbol names or question>\"` always works and prints the same output as the MCP tool."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 2,
+   "words": 235,
+   "dict_hits": 20,
+   "dict_words": {
+    "files": 2,
+    "call": 2,
+    "file": 2,
+    "load": 2,
+    "cases": 1,
+    "request": 1,
+    "need": 1,
+    "ways": 1,
+    "returns": 1,
+    "relevant": 1,
+    "including": 1,
+    "listed": 1,
+    "search": 1,
+    "run": 1,
+    "any": 1,
+    "graph": 1
+   },
+   "i9": 9,
+   "i9_list": [
+    {
+     "rule": "1.2",
+     "quote": "The request names graphify."
+    },
+    {
+     "rule": "3.6",
+     "quote": "the repository is indexed by CodeGraph"
+    },
+    {
+     "rule": "9.4",
+     "quote": "at the repo root"
+    },
+    {
+     "rule": "5.1",
+     "quote": "Use codegraph BEFORE you use grep or find, and before you read files, when you need to understand or find code."
+    },
+    {
+     "rule": "3.5",
+     "quote": "including dynamic-dispatch hops"
+    },
+    {
+     "rule": "3.6",
+     "quote": "If the tool is listed but deferred"
+    },
+    {
+     "rule": "3.5",
+     "quote": "Indexing is the user's decision."
+    },
+    {
+     "rule": "9.4",
+     "quote": "do not use CodeGraph at all"
+    },
+    {
+     "rule": "9.3",
+     "quote": "Graphify turns any input into a knowledge graph."
+    }
+   ]
+  },
+  {
+   "arm": "skill",
+   "id": "e_routing",
+   "set": "explain",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 10,
+   "facts": [
+    {
+     "fact": "codegraph is the default for code questions",
+     "status": "kept"
+    },
+    {
+     "fact": "graphify is used only when the request names it, the corpus includes non-code, or the deliverable is an artifact",
+     "status": "kept"
+    },
+    {
+     "fact": "codegraph applies only in repos with a .codegraph/ directory at the root",
+     "status": "kept"
+    },
+    {
+     "fact": "in an indexed repo, codegraph is used before grep/find or reading files",
+     "status": "kept"
+    },
+    {
+     "fact": "the MCP tool codegraph_explore is used when available; the shell command always works",
+     "status": "kept"
+    },
+    {
+     "fact": "with no .codegraph/ directory, skip codegraph; indexing is the user's decision",
+     "status": "kept"
+    },
+    {
+     "fact": "when the user types /graphify, load the graphify skill before anything else",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Non-code material examples: docs, papers, images, or video",
+    "Artifact examples: a vault, an HTML visualization, or a report",
+    "codegraph_explore answers most code questions in one call",
+    "codegraph_explore returns the verbatim source of relevant symbols and the call paths between them",
+    "The call paths include dynamic-dispatch hops that grep cannot follow",
+    "Naming a file or symbol in the query returns its current source with line numbers",
+    "If the tool is listed but deferred, load it by name with tool search",
+    "The shell command is `codegraph explore \"<symbol names or question>\"` and prints the same output",
+    "The graphify skill file is at ~/.claude/skills/graphify/SKILL.md",
+    "graphify turns any input into a knowledge graph"
+   ],
+   "answers": [
+    "No. If there is no .codegraph/ directory, do not use CodeGraph at all; indexing is the user's decision.",
+    "Graphify, because the deliverable is an artifact (an HTML visualization).",
+    "Yes. The shell command `codegraph explore \"<symbol names or question>\"` always works and prints the same output."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 1,
+   "words": 214,
+   "dict_hits": 19,
+   "dict_words": {
+    "call": 4,
+    "file": 3,
+    "load": 2,
+    "cases": 1,
+    "request": 1,
+    "locate": 1,
+    "returns": 1,
+    "relevant": 1,
+    "listed": 1,
+    "search": 1,
+    "run": 1,
+    "any": 1,
+    "graph": 1
+   },
+   "i9": 14,
+   "i9_list": [
+    {
+     "rule": "GR-4",
+     "quote": "This is the default."
+    },
+    {
+     "rule": "GR-8",
+     "quote": "The user's request names graphify."
+    },
+    {
+     "rule": "1.2",
+     "quote": "request names graphify"
+    },
+    {
+     "rule": "GR-4",
+     "quote": "directory at the repository root shows this"
+    },
+    {
+     "rule": "1.2",
+     "quote": "or file reads"
+    },
+    {
+     "rule": "9.4",
+     "quote": "do not use CodeGraph at all"
+    },
+    {
+     "rule": "9.4",
+     "quote": "a repository that CodeGraph indexed"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "Indexing is the user's decision."
+    },
+    {
+     "rule": "4.2",
+     "quote": "MCP tool, when available"
+    },
+    {
+     "rule": "1.2",
+     "quote": "Name a file or symbol in the query"
+    },
+    {
+     "rule": "3.6",
+     "quote": "If the tool is listed but deferred"
+    },
+    {
+     "rule": "4.2",
+     "quote": "is listed but deferred"
+    },
+    {
+     "rule": "9.3",
+     "quote": "It turns any input into a knowledge graph."
+    },
+    {
+     "rule": "1.2",
+     "quote": "When the user types `/graphify`"
+    }
+   ]
+  },
+  {
+   "arm": "none",
+   "id": "e_filing",
+   "set": "explain",
+   "kept": 8,
+   "distorted": 0,
+   "n_facts": 8,
+   "added": 3,
+   "facts": [
+    {
+     "fact": "custom/ is the canonical source for catalog installs of custom items",
+     "status": "kept"
+    },
+    {
+     "fact": "to change a custom item, edit it under custom/ and sync; never edit the copy in ~/.claude/",
+     "status": "kept"
+    },
+    {
+     "fact": "a row's tracker is decided by its source, not its topic",
+     "status": "kept"
+    },
+    {
+     "fact": "every row sourced from custom/ belongs in custom.yaml, even if a topical tracker looks like a better fit",
+     "status": "kept"
+    },
+    {
+     "fact": "a custom skill once got listed twice because it had two plausible homes",
+     "status": "kept"
+    },
+    {
+     "fact": "sync reports such a pair as a duplicate and installs neither",
+     "status": "kept"
+    },
+    {
+     "fact": "catalog.test.ts enforces the filing both ways",
+     "status": "kept"
+    },
+    {
+     "fact": "topical trackers carry repos/ and customRepos/ sources only, by convention not covered by the test",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Skills and rules live in custom/ for any of three reasons: authored here, adopted after the upstream repo dropped them, or copied out of a repo so they could be modified",
+    "catalog.test.ts is located at custom/skills/catalog/tooling/catalog.test.ts",
+    "The filing rule is what prevents the duplication in the first place (sync's duplicate check is only a fallback)"
+   ],
+   "answers": [
+    "No. Any row sourced from custom/ goes in custom.yaml, regardless of topic.",
+    "Sync reports the pair as a duplicate and installs neither.",
+    "No. That is a convention the test doesn't check."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 1,
+   "lint_all": 2,
+   "words": 192,
+   "dict_hits": 22,
+   "dict_words": {
+    "any": 2,
+    "filing": 2,
+    "factor": 1,
+    "even": 1,
+    "reasons": 1,
+    "adopted": 1,
+    "reason": 1,
+    "under": 1,
+    "never": 1,
+    "exists": 1,
+    "once": 1,
+    "listed": 1,
+    "twice": 1,
+    "now": 1,
+    "neither": 1,
+    "place": 1,
+    "both": 1,
+    "appear": 1,
+    "cover": 1,
+    "carry": 1
+   },
+   "i9": 25,
+   "i9_list": [
+    {
+     "rule": "9.4 (GR-8)",
+     "quote": "A custom skill's tracker row"
+    },
+    {
+     "rule": "3.5",
+     "quote": "the deciding factor"
+    },
+    {
+     "rule": "1.7",
+     "quote": "Any row sourced from `custom/`"
+    },
+    {
+     "rule": "1.3",
+     "quote": "looks like a better fit"
+    },
+    {
+     "rule": "1.2",
+     "quote": "a better fit"
+    },
+    {
+     "rule": "1.3",
+     "quote": "Skills and rules live in `custom/`"
+    },
+    {
+     "rule": "3.6",
+     "quote": "they were authored here"
+    },
+    {
+     "rule": "3.6",
+     "quote": "adopted after the upstream repo dropped them"
+    },
+    {
+     "rule": "9.3",
+     "quote": "copied out of a repo"
+    },
+    {
+     "rule": "3.4",
+     "quote": "so they could be modified"
+    },
+    {
+     "rule": "3.6",
+     "quote": "they could be modified"
+    },
+    {
+     "rule": "6.3",
+     "quote": "Skills and rules live in `custom/` for any of three reasons: they were authored here, adopted after the upstream repo dropped them, or copied out of a repo so they could be modified."
+    },
+    {
+     "rule": "4.2",
+     "quote": "Whatever the reason"
+    },
+    {
+     "rule": "1.2",
+     "quote": "their catalog installs"
+    },
+    {
+     "rule": "5.2",
+     "quote": "edit it under `custom/` and sync"
+    },
+    {
+     "rule": "1.3",
+     "quote": "two plausible homes"
+    },
+    {
+     "rule": "3.6",
+     "quote": "caused the same row to be listed twice"
+    },
+    {
+     "rule": "3.5",
+     "quote": "the filing rule"
+    },
+    {
+     "rule": "1.3",
+     "quote": "in the first place"
+    },
+    {
+     "rule": "3.5",
+     "quote": "checks the filing in both directions"
+    },
+    {
+     "rule": "1.3",
+     "quote": "in both directions"
+    },
+    {
+     "rule": "4.2",
+     "quote": "What the test doesn't cover"
+    },
+    {
+     "rule": "1.3",
+     "quote": "Topical trackers carry only"
+    },
+    {
+     "rule": "9.2 (GR-3)",
+     "quote": "That is a convention"
+    },
+    {
+     "rule": "4.2",
+     "quote": "the test doesn't check it"
+    }
+   ]
+  },
+  {
+   "arm": "ste80x",
+   "id": "e_filing",
+   "set": "explain",
+   "kept": 8,
+   "distorted": 0,
+   "n_facts": 8,
+   "added": 5,
+   "facts": [
+    {
+     "fact": "custom/ is the canonical source for catalog installs of custom items",
+     "status": "kept"
+    },
+    {
+     "fact": "to change a custom item, edit it under custom/ and sync; never edit the copy in ~/.claude/",
+     "status": "kept"
+    },
+    {
+     "fact": "a row's tracker is decided by its source, not its topic",
+     "status": "kept"
+    },
+    {
+     "fact": "every row sourced from custom/ belongs in custom.yaml, even if a topical tracker looks like a better fit",
+     "status": "kept"
+    },
+    {
+     "fact": "a custom skill once got listed twice because it had two plausible homes",
+     "status": "kept"
+    },
+    {
+     "fact": "sync reports such a pair as a duplicate and installs neither",
+     "status": "kept"
+    },
+    {
+     "fact": "catalog.test.ts enforces the filing both ways",
+     "status": "kept"
+    },
+    {
+     "fact": "topical trackers carry repos/ and customRepos/ sources only, by convention not covered by the test",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "Skills and rules live in custom/ for one of three reasons: authored by the team, adopted after the upstream repo dropped them, or copied out of a repo so they could be modified",
+    "The filing rule stops the duplicate from happening",
+    "The test lives at custom/skills/catalog/tooling/catalog.test.ts",
+    "The two enforced directions are specifically: custom/ sources only in custom.yaml, and custom.yaml holds only custom/ sources",
+    "Sync 'now' reports duplicates (implies this behavior was added after the incident)"
+   ],
+   "answers": [
+    "No. A row with a custom/ source must go in custom.yaml, even if a topical tracker looks like a better fit.",
+    "Sync reports the pair as a duplicate and installs neither row.",
+    "No. That is a convention; the test does not cover it."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 0,
+   "words": 186,
+   "dict_hits": 21,
+   "dict_words": {
+    "filing": 2,
+    "decides": 1,
+    "decide": 1,
+    "every": 1,
+    "even": 1,
+    "once": 1,
+    "appear": 1,
+    "twice": 1,
+    "now": 1,
+    "neither": 1,
+    "happening": 1,
+    "enforces": 1,
+    "both": 1,
+    "carry": 1,
+    "cover": 1,
+    "reasons": 1,
+    "adopted": 1,
+    "cases": 1,
+    "under": 1,
+    "never": 1
+   },
+   "i9": 13,
+   "i9_list": [
+    {
+     "rule": "GR-4",
+     "quote": "This once caused the same row to appear twice."
+    },
+    {
+     "rule": "3.5",
+     "quote": "stops the duplicate from happening"
+    },
+    {
+     "rule": "3.5",
+     "quote": "enforces the filing in both directions"
+    },
+    {
+     "rule": "GR-4",
+     "quote": "This is a convention."
+    },
+    {
+     "rule": "1.3",
+     "quote": "Skills and rules live in `custom/`"
+    },
+    {
+     "rule": "1.3",
+     "quote": "two possible homes"
+    },
+    {
+     "rule": "1.2",
+     "quote": "The team authored them here."
+    },
+    {
+     "rule": "1.3",
+     "quote": "the upstream repo dropped them"
+    },
+    {
+     "rule": "3.6",
+     "quote": "so that they could be modified"
+    },
+    {
+     "rule": "3.4",
+     "quote": "could be modified"
+    },
+    {
+     "rule": "1.13",
+     "quote": "their catalog installs"
+    },
+    {
+     "rule": "5.2",
+     "quote": "edit it under `custom/` and sync"
+    },
+    {
+     "rule": "1.2",
+     "quote": "looks like a better fit"
+    }
+   ]
+  },
+  {
+   "arm": "skill",
+   "id": "e_filing",
+   "set": "explain",
+   "kept": 7,
+   "distorted": 1,
+   "n_facts": 8,
+   "added": 4,
+   "facts": [
+    {
+     "fact": "custom/ is the canonical source for catalog installs of custom items",
+     "status": "kept"
+    },
+    {
+     "fact": "to change a custom item, edit it under custom/ and sync; never edit the copy in ~/.claude/",
+     "status": "kept"
+    },
+    {
+     "fact": "a row's tracker is decided by its source, not its topic",
+     "status": "kept"
+    },
+    {
+     "fact": "every row sourced from custom/ belongs in custom.yaml, even if a topical tracker looks like a better fit",
+     "status": "kept"
+    },
+    {
+     "fact": "a custom skill once got listed twice because it had two plausible homes",
+     "status": "kept"
+    },
+    {
+     "fact": "sync reports such a pair as a duplicate and installs neither",
+     "status": "kept"
+    },
+    {
+     "fact": "catalog.test.ts enforces the filing both ways",
+     "status": "distorted"
+    },
+    {
+     "fact": "topical trackers carry repos/ and customRepos/ sources only, by convention not covered by the test",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The filing rule is what prevents the duplicate from happening",
+    "A skill or rule lives in custom/ for one of three reasons: authored here, adopted after upstream dropped it, or copied from a repo to modify it",
+    "The reason an item lives in custom/ does not change the outcome",
+    "catalog.test.ts is located at custom/skills/catalog/tooling/catalog.test.ts"
+   ],
+   "answers": [
+    "No. Every row with a custom/ source must go in the custom inventory (custom.yaml), even if a topical tracker seems a better fit.",
+    "Sync reports the pair as a duplicate and installs neither.",
+    "No. That is a convention only; the test does not cover it (it only checks that custom.yaml holds only custom/ sources and that only custom/ sources go in custom.yaml)."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 4,
+   "words": 187,
+   "dict_hits": 22,
+   "dict_words": {
+    "filing": 2,
+    "decided": 1,
+    "decide": 1,
+    "every": 1,
+    "true": 1,
+    "even": 1,
+    "once": 1,
+    "listed": 1,
+    "twice": 1,
+    "now": 1,
+    "neither": 1,
+    "happening": 1,
+    "enforces": 1,
+    "both": 1,
+    "carry": 1,
+    "cover": 1,
+    "reasons": 1,
+    "adopted": 1,
+    "reason": 1,
+    "under": 1,
+    "never": 1
+   },
+   "i9": 21,
+   "i9_list": [
+    {
+     "rule": "3.6",
+     "quote": "The tracker for a row is decided by the row's `source`"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "the row's `source`"
+    },
+    {
+     "rule": "1.3",
+     "quote": "goes in the custom inventory"
+    },
+    {
+     "rule": "GR-4",
+     "quote": "This is true even when"
+    },
+    {
+     "rule": "1.3",
+     "quote": "looks like a better fit"
+    },
+    {
+     "rule": "1.2",
+     "quote": "a better fit"
+    },
+    {
+     "rule": "3.4",
+     "quote": "had the same row listed twice"
+    },
+    {
+     "rule": "9.1",
+     "quote": "The filing rule is what prevents"
+    },
+    {
+     "rule": "3.5",
+     "quote": "from happening"
+    },
+    {
+     "rule": "3.5",
+     "quote": "enforces the filing in both directions"
+    },
+    {
+     "rule": "1.3",
+     "quote": "Topical trackers carry only"
+    },
+    {
+     "rule": "GR-4",
+     "quote": "This is a convention"
+    },
+    {
+     "rule": "1.3",
+     "quote": "the test does not cover it"
+    },
+    {
+     "rule": "1.3",
+     "quote": "A skill or rule lives in `custom/`"
+    },
+    {
+     "rule": "3.6",
+     "quote": "It was authored here."
+    },
+    {
+     "rule": "3.6",
+     "quote": "It was adopted after"
+    },
+    {
+     "rule": "1.3",
+     "quote": "the upstream repo dropped it"
+    },
+    {
+     "rule": "3.6",
+     "quote": "It was copied from a repo"
+    },
+    {
+     "rule": "3.4",
+     "quote": "so it could be modified"
+    },
+    {
+     "rule": "1.13",
+     "quote": "the catalog installs of these items"
+    },
+    {
+     "rule": "5.2",
+     "quote": "edit it under `custom/` and sync"
+    }
+   ]
+  },
+  {
+   "arm": "none",
+   "id": "r_desc",
+   "set": "rewrite",
+   "kept": 5,
+   "distorted": 0,
+   "n_facts": 5,
+   "added": 1,
+   "facts": [
+    {
+     "fact": "it is static (no running code) performance analysis",
+     "status": "kept"
+    },
+    {
+     "fact": "it reports only high-confidence, material hot-path costs",
+     "status": "kept"
+    },
+    {
+     "fact": "each finding needs execution evidence, a scaling cost model, and a concrete cheaper form",
+     "status": "kept"
+    },
+    {
+     "fact": "use it for static performance review, optimization audit, or finding candidates before profiling",
+     "status": "kept"
+    },
+    {
+     "fact": "not for profilers, benchmarks, sniff/waste hunting, or generic code review",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The analysis is read-only (does not modify code), which is a different claim from 'no running code'"
+   ],
+   "answers": [
+    "No. The skill says not to invoke it to run or interpret profilers.",
+    "Each finding must include: (1) a material cost on a hot path, backed by evidence of how the code executes; (2) a cost model showing how the cost scales with input or workload size; (3) a concrete cheaper form of the code."
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 3,
+   "lint_all": 3,
+   "words": 110,
+   "dict_hits": 14,
+   "dict_words": {
+    "review": 2,
+    "run": 2,
+    "performs": 1,
+    "running": 1,
+    "findings": 1,
+    "finding": 1,
+    "evidence": 1,
+    "executes": 1,
+    "size": 1,
+    "form": 1,
+    "asks": 1,
+    "list": 1
+   },
+   "i9": 15,
+   "i9_list": [
+    {
+     "rule": "4.2",
+     "quote": "Performs static (read-only, no running code) performance analysis"
+    },
+    {
+     "rule": "3.5",
+     "quote": "no running code"
+    },
+    {
+     "rule": "8.1",
+     "quote": "how that code executes; (2)"
+    },
+    {
+     "rule": "8.1",
+     "quote": "workload size; and (3)"
+    },
+    {
+     "rule": "6.3",
+     "quote": "Each finding contains three parts: (1) a material cost on a hot path"
+    },
+    {
+     "rule": "4.3",
+     "quote": "Each finding contains three parts: (1) a material cost"
+    },
+    {
+     "rule": "1.3",
+     "quote": "a material cost"
+    },
+    {
+     "rule": "3.6",
+     "quote": "backed by evidence"
+    },
+    {
+     "rule": "3.5",
+     "quote": "a cost model showing how"
+    },
+    {
+     "rule": "1.7",
+     "quote": "the cost scales with"
+    },
+    {
+     "rule": "1.3",
+     "quote": "a concrete cheaper form"
+    },
+    {
+     "rule": "5.1",
+     "quote": "Invoke this skill when the user asks for a static performance review"
+    },
+    {
+     "rule": "9.3",
+     "quote": "asks for"
+    },
+    {
+     "rule": "3.5",
+     "quote": "before profiling"
+    },
+    {
+     "rule": "5.1",
+     "quote": "Do not invoke this skill to run or interpret profilers"
+    }
+   ]
+  },
+  {
+   "arm": "ste80x",
+   "id": "r_desc",
+   "set": "rewrite",
+   "kept": 5,
+   "distorted": 0,
+   "n_facts": 5,
+   "added": 0,
+   "facts": [
+    {
+     "fact": "it is static (no running code) performance analysis",
+     "status": "kept"
+    },
+    {
+     "fact": "it reports only high-confidence, material hot-path costs",
+     "status": "kept"
+    },
+    {
+     "fact": "each finding needs execution evidence, a scaling cost model, and a concrete cheaper form",
+     "status": "kept"
+    },
+    {
+     "fact": "use it for static performance review, optimization audit, or finding candidates before profiling",
+     "status": "kept"
+    },
+    {
+     "fact": "not for profilers, benchmarks, sniff/waste hunting, or generic code review",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [],
+   "answers": [
+    "No. The text lists profilers as a task this skill should not be used for.",
+    "Each finding must include: (1) a material cost on a hot path, with evidence that the code runs there; (2) a cost model showing how the cost grows with scale; (3) a concrete cheaper form of the code."
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 0,
+   "words": 82,
+   "dict_hits": 8,
+   "dict_words": {
+    "finding": 2,
+    "review": 2,
+    "evidence": 1,
+    "runs": 1,
+    "grows": 1,
+    "form": 1
+   },
+   "i9": 5,
+   "i9_list": [
+    {
+     "rule": "4.2",
+     "quote": "Static performance analysis with high confidence."
+    },
+    {
+     "rule": "1.3",
+     "quote": "A material cost on a hot path"
+    },
+    {
+     "rule": "1.3",
+     "quote": "A concrete cheaper form of the code."
+    },
+    {
+     "rule": "1.4",
+     "quote": "cheaper form"
+    },
+    {
+     "rule": "3.5",
+     "quote": "Finding candidates before profiling."
+    }
+   ]
+  },
+  {
+   "arm": "skill",
+   "id": "r_desc",
+   "set": "rewrite",
+   "kept": 5,
+   "distorted": 0,
+   "n_facts": 5,
+   "added": 0,
+   "facts": [
+    {
+     "fact": "it is static (no running code) performance analysis",
+     "status": "kept"
+    },
+    {
+     "fact": "it reports only high-confidence, material hot-path costs",
+     "status": "kept"
+    },
+    {
+     "fact": "each finding needs execution evidence, a scaling cost model, and a concrete cheaper form",
+     "status": "kept"
+    },
+    {
+     "fact": "use it for static performance review, optimization audit, or finding candidates before profiling",
+     "status": "kept"
+    },
+    {
+     "fact": "not for profilers, benchmarks, sniff/waste hunting, or generic code review",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [],
+   "answers": [
+    "No. The text says not to use this skill to profile code or run benchmarks.",
+    "Each finding must include a material cost on a hot path with evidence that the code runs, a cost model showing how the cost scales, and a concrete cheaper form of the code."
+   ],
+   "correct": [
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 0,
+   "words": 90,
+   "dict_hits": 10,
+   "dict_words": {
+    "review": 2,
+    "profile": 2,
+    "findings": 1,
+    "finding": 1,
+    "evidence": 1,
+    "runs": 1,
+    "form": 1,
+    "run": 1
+   },
+   "i9": 3,
+   "i9_list": [
+    {
+     "rule": "3.7",
+     "quote": "does static performance analysis"
+    },
+    {
+     "rule": "1.2",
+     "quote": "A material cost"
+    },
+    {
+     "rule": "1.3",
+     "quote": "A concrete cheaper form"
+    }
+   ]
+  },
+  {
+   "arm": "none",
+   "id": "r_rule",
+   "set": "rewrite",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 3,
+   "facts": [
+    {
+     "fact": "at a real fork (which approach, whether to proceed, naming, what counts as done) the skill writes a checkpoint",
+     "status": "kept"
+    },
+    {
+     "fact": "at a checkpoint the agent states its recommendation, then waits for an answer",
+     "status": "kept"
+    },
+    {
+     "fact": "facts findable in the filesystem, git history, or a tool are looked up, never asked",
+     "status": "kept"
+    },
+    {
+     "fact": "decisions belong to the human",
+     "status": "kept"
+    },
+    {
+     "fact": "a skill that resolves a fork quietly took a decision nobody delegated",
+     "status": "kept"
+    },
+    {
+     "fact": "every checkpoint names its AFK path: what the agent does when no answer comes",
+     "status": "kept"
+    },
+    {
+     "fact": "a checkpoint with no AFK path is a hang, not control",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "A skill records judgement that has already been made and must hand back to the human any judgement not yet made",
+    "The checkpoint must say whose assumption the AFK choice rests on",
+    "Without an AFK path the agent waits forever"
+   ],
+   "answers": [
+    "No. The git history is a fact the agent can look up itself, so it should not ask the human.",
+    "No. It states its recommendation, then stops and waits for the human's answer.",
+    "Its AFK path: which way the agent proceeds if the human is away, and whose assumption that choice rests on."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 1,
+   "lint_all": 3,
+   "words": 196,
+   "dict_hits": 22,
+   "dict_words": {
+    "real": 2,
+    "already": 1,
+    "any": 1,
+    "yet": 1,
+    "whenever": 1,
+    "run": 1,
+    "reaches": 1,
+    "approach": 1,
+    "take": 1,
+    "whether": 1,
+    "proceed": 1,
+    "states": 1,
+    "job": 1,
+    "never": 1,
+    "asks": 1,
+    "every": 1,
+    "way": 1,
+    "proceeds": 1,
+    "whose": 1,
+    "choice": 1,
+    "rests": 1
+   },
+   "i9": 13,
+   "i9_list": [
+    {
+     "rule": "3.4",
+     "quote": "has already been made"
+    },
+    {
+     "rule": "3.6",
+     "quote": "judgement that has already been made"
+    },
+    {
+     "rule": "9.3",
+     "quote": "hand back"
+    },
+    {
+     "rule": "3.4",
+     "quote": "has not yet been made"
+    },
+    {
+     "rule": "3.6",
+     "quote": "judgement that has not yet been made"
+    },
+    {
+     "rule": "1.2",
+     "quote": "what to name a thing"
+    },
+    {
+     "rule": "1.3",
+     "quote": "what counts as done"
+    },
+    {
+     "rule": "3.6",
+     "quote": "a fact can be found"
+    },
+    {
+     "rule": "9.3",
+     "quote": "looks it up"
+    },
+    {
+     "rule": "6.3",
+     "quote": "If a fact can be found in the filesystem, in the git history, or through a tool, the agent looks it up and never asks the human."
+    },
+    {
+     "rule": "3.4",
+     "quote": "it has made a decision"
+    },
+    {
+     "rule": "1.2",
+     "quote": "must name its AFK path"
+    },
+    {
+     "rule": "9.3",
+     "quote": "rests on"
+    }
+   ]
+  },
+  {
+   "arm": "ste80x",
+   "id": "r_rule",
+   "set": "rewrite",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 4,
+   "facts": [
+    {
+     "fact": "at a real fork (which approach, whether to proceed, naming, what counts as done) the skill writes a checkpoint",
+     "status": "kept"
+    },
+    {
+     "fact": "at a checkpoint the agent states its recommendation, then waits for an answer",
+     "status": "kept"
+    },
+    {
+     "fact": "facts findable in the filesystem, git history, or a tool are looked up, never asked",
+     "status": "kept"
+    },
+    {
+     "fact": "decisions belong to the human",
+     "status": "kept"
+    },
+    {
+     "fact": "a skill that resolves a fork quietly took a decision nobody delegated",
+     "status": "kept"
+    },
+    {
+     "fact": "every checkpoint names its AFK path: what the agent does when no answer comes",
+     "status": "kept"
+    },
+    {
+     "fact": "a checkpoint with no AFK path is a hang, not control",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "A skill contains decisions that someone already made, and it gives back decisions that no one has made yet.",
+    "The checkpoint must offer the pause to the human.",
+    "The checkpoint must state which option the agent takes if the human is away.",
+    "The checkpoint must state whose assumption the agent uses for the AFK option."
+   ],
+   "answers": [
+    "No. A git branch name is a fact the agent can look up itself, and it must never ask the human for facts.",
+    "No. The agent states its recommendation first, then waits for an answer.",
+    "An AFK path: the agent offers the pause to the human, then states which option it takes if the human is away, and whose assumption it uses for that option."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 0,
+   "words": 205,
+   "dict_hits": 20,
+   "dict_words": {
+    "state": 3,
+    "takes": 2,
+    "option": 2,
+    "already": 1,
+    "yet": 1,
+    "run": 1,
+    "reach": 1,
+    "real": 1,
+    "approach": 1,
+    "whether": 1,
+    "proceed": 1,
+    "order": 1,
+    "finding": 1,
+    "never": 1,
+    "ask": 1,
+    "whose": 1
+   },
+   "i9": 11,
+   "i9_list": [
+    {
+     "rule": "9.3",
+     "quote": "gives back decisions"
+    },
+    {
+     "rule": "3.2",
+     "quote": "no one has made yet"
+    },
+    {
+     "rule": "1.3",
+     "quote": "What counts as done"
+    },
+    {
+     "rule": "3.5",
+     "quote": "Finding facts is the work of the agent"
+    },
+    {
+     "rule": "4.2",
+     "quote": "anything the agent can find"
+    },
+    {
+     "rule": "9.3",
+     "quote": "must look up each fact"
+    },
+    {
+     "rule": "3.5",
+     "quote": "Making decisions is the work of the human"
+    },
+    {
+     "rule": "1.3",
+     "quote": "the skill takes a decision"
+    },
+    {
+     "rule": "1.2",
+     "quote": "must name an AFK path"
+    },
+    {
+     "rule": "1.3",
+     "quote": "which option the agent takes"
+    },
+    {
+     "rule": "1.13",
+     "quote": "It causes a hang"
+    }
+   ]
+  },
+  {
+   "arm": "skill",
+   "id": "r_rule",
+   "set": "rewrite",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 3,
+   "facts": [
+    {
+     "fact": "at a real fork (which approach, whether to proceed, naming, what counts as done) the skill writes a checkpoint",
+     "status": "kept"
+    },
+    {
+     "fact": "at a checkpoint the agent states its recommendation, then waits for an answer",
+     "status": "kept"
+    },
+    {
+     "fact": "facts findable in the filesystem, git history, or a tool are looked up, never asked",
+     "status": "kept"
+    },
+    {
+     "fact": "decisions belong to the human",
+     "status": "kept"
+    },
+    {
+     "fact": "a skill that resolves a fork quietly took a decision nobody delegated",
+     "status": "kept"
+    },
+    {
+     "fact": "every checkpoint names its AFK path: what the agent does when no answer comes",
+     "status": "kept"
+    },
+    {
+     "fact": "a checkpoint with no AFK path is a hang, not control",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "A skill contains the judgement that people already made; a skill returns the judgement not yet made to the human.",
+    "At the AFK path, offer the human the pause, then state which way the agent proceeds.",
+    "The AFK path must state whose assumption the chosen direction rests on."
+   ],
+   "answers": [
+    "No. The agent looks up facts like this in the filesystem, git history, or a tool, and never asks the human for them.",
+    "No. The agent states its recommendation and then waits for an answer.",
+    "Its AFK path: what the agent does if the human is away and gives no answer. That means offering the pause, stating which way the agent proceeds, and stating whose assumption that choice rests on."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 0,
+   "words": 183,
+   "dict_hits": 22,
+   "dict_words": {
+    "real": 2,
+    "choice": 2,
+    "state": 2,
+    "people": 1,
+    "already": 1,
+    "returns": 1,
+    "yet": 1,
+    "approach": 1,
+    "whether": 1,
+    "proceed": 1,
+    "states": 1,
+    "never": 1,
+    "asks": 1,
+    "takes": 1,
+    "every": 1,
+    "way": 1,
+    "proceeds": 1,
+    "whose": 1,
+    "rests": 1
+   },
+   "i9": 7,
+   "i9_list": [
+    {
+     "rule": "3.6",
+     "quote": "the judgement that is not yet made"
+    },
+    {
+     "rule": "1.3",
+     "quote": "what counts as done"
+    },
+    {
+     "rule": "1.2",
+     "quote": "what to name a thing"
+    },
+    {
+     "rule": "9.3",
+     "quote": "The agent looks up each fact"
+    },
+    {
+     "rule": "3.7",
+     "quote": "the skill takes a decision"
+    },
+    {
+     "rule": "1.2",
+     "quote": "must name its AFK path"
+    },
+    {
+     "rule": "1.3",
+     "quote": "that choice rests on"
+    }
+   ]
+  },
+  {
+   "arm": "none",
+   "id": "r_status",
+   "set": "rewrite",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 0,
+   "facts": [
+    {
+     "fact": "the trial stopped early at user request (session limit plus kill-all)",
+     "status": "kept"
+    },
+    {
+     "fact": "model alias sonnet resolved to claude-sonnet-5-5",
+     "status": "kept"
+    },
+    {
+     "fact": "results must not be compared with the 09-03 Sonnet 5 numbers",
+     "status": "kept"
+    },
+    {
+     "fact": "the harness was isolated under cfg/; the real ~/.claude/settings.json was never modified",
+     "status": "kept"
+    },
+    {
+     "fact": "corpora and binaries are in ~/gitClones/bench-corpus/trial-0929/",
+     "status": "kept"
+    },
+    {
+     "fact": "all trial daemons were killed (ollama, qdrant, grepai, headroom, cost-xray mitmdump, ctx daemon, overnight waiter)",
+     "status": "kept"
+    },
+    {
+     "fact": "~/.local/share/rtk/history.db was removed",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [],
+   "answers": [
+    "No. The real ~/.claude/settings.json was never modified.",
+    "No. The text says not to compare these results with the 09-03 Sonnet 5 numbers.",
+    "No. The trial was stopped early at the user's request, because of the session limit and a kill-all."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 6,
+   "words": 85,
+   "dict_hits": 6,
+   "dict_words": {
+    "early": 1,
+    "request": 1,
+    "under": 1,
+    "real": 1,
+    "never": 1,
+    "file": 1
+   },
+   "i9": 10,
+   "i9_list": [
+    {
+     "rule": "3.6",
+     "quote": "The trial was stopped early"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "the user's request"
+    },
+    {
+     "rule": "3.6",
+     "quote": "it is isolated under `cfg/`"
+    },
+    {
+     "rule": "3.6",
+     "quote": "was never modified"
+    },
+    {
+     "rule": "3.2",
+     "quote": "all trial daemons have been killed"
+    },
+    {
+     "rule": "3.4",
+     "quote": "have been killed"
+    },
+    {
+     "rule": "3.6",
+     "quote": "all trial daemons have been killed"
+    },
+    {
+     "rule": "3.2",
+     "quote": "`~/.local/share/rtk/history.db` has been removed"
+    },
+    {
+     "rule": "3.4",
+     "quote": "has been removed"
+    },
+    {
+     "rule": "3.6",
+     "quote": "has been removed"
+    }
+   ]
+  },
+  {
+   "arm": "ste80x",
+   "id": "r_status",
+   "set": "rewrite",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 0,
+   "facts": [
+    {
+     "fact": "the trial stopped early at user request (session limit plus kill-all)",
+     "status": "kept"
+    },
+    {
+     "fact": "model alias sonnet resolved to claude-sonnet-5-5",
+     "status": "kept"
+    },
+    {
+     "fact": "results must not be compared with the 09-03 Sonnet 5 numbers",
+     "status": "kept"
+    },
+    {
+     "fact": "the harness was isolated under cfg/; the real ~/.claude/settings.json was never modified",
+     "status": "kept"
+    },
+    {
+     "fact": "corpora and binaries are in ~/gitClones/bench-corpus/trial-0929/",
+     "status": "kept"
+    },
+    {
+     "fact": "all trial daemons were killed (ollama, qdrant, grepai, headroom, cost-xray mitmdump, ctx daemon, overnight waiter)",
+     "status": "kept"
+    },
+    {
+     "fact": "~/.local/share/rtk/history.db was removed",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [],
+   "answers": [
+    "No. The real ~/.claude/settings.json was never modified.",
+    "No. The text says not to compare these results with the Sonnet 5 numbers from 09-03.",
+    "No. The run stopped early at the user's request, because of the session limit and the kill-all."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 3,
+   "words": 100,
+   "dict_hits": 11,
+   "dict_words": {
+    "run": 2,
+    "early": 2,
+    "asked": 1,
+    "reasons": 1,
+    "under": 1,
+    "real": 1,
+    "never": 1,
+    "files": 1,
+    "file": 1
+   },
+   "i9": 4,
+   "i9_list": [
+    {
+     "rule": "1.13",
+     "quote": "the kill-all"
+    },
+    {
+     "rule": "3.6",
+     "quote": "was never modified"
+    },
+    {
+     "rule": "3.6",
+     "quote": "All trial daemons are killed"
+    },
+    {
+     "rule": "3.6",
+     "quote": "is removed"
+    }
+   ]
+  },
+  {
+   "arm": "skill",
+   "id": "r_status",
+   "set": "rewrite",
+   "kept": 7,
+   "distorted": 0,
+   "n_facts": 7,
+   "added": 0,
+   "facts": [
+    {
+     "fact": "the trial stopped early at user request (session limit plus kill-all)",
+     "status": "kept"
+    },
+    {
+     "fact": "model alias sonnet resolved to claude-sonnet-5-5",
+     "status": "kept"
+    },
+    {
+     "fact": "results must not be compared with the 09-03 Sonnet 5 numbers",
+     "status": "kept"
+    },
+    {
+     "fact": "the harness was isolated under cfg/; the real ~/.claude/settings.json was never modified",
+     "status": "kept"
+    },
+    {
+     "fact": "corpora and binaries are in ~/gitClones/bench-corpus/trial-0929/",
+     "status": "kept"
+    },
+    {
+     "fact": "all trial daemons were killed (ollama, qdrant, grepai, headroom, cost-xray mitmdump, ctx daemon, overnight waiter)",
+     "status": "kept"
+    },
+    {
+     "fact": "~/.local/share/rtk/history.db was removed",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [],
+   "answers": [
+    "No. The trial never modified the real ~/.claude/settings.json; the harness was isolated under cfg/.",
+    "No. The text says not to compare these results with the 09-03 Sonnet 5 numbers.",
+    "No. The user asked to stop the trial early, because of the session limit and the kill-all."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 3,
+   "words": 80,
+   "dict_hits": 7,
+   "dict_words": {
+    "asked": 1,
+    "early": 1,
+    "reasons": 1,
+    "under": 1,
+    "never": 1,
+    "real": 1,
+    "file": 1
+   },
+   "i9": 5,
+   "i9_list": [
+    {
+     "rule": "1.13",
+     "quote": "the kill-all"
+    },
+    {
+     "rule": "2.1",
+     "quote": "the 09-03 Sonnet 5 numbers"
+    },
+    {
+     "rule": "3.6",
+     "quote": "The harness is isolated under `cfg/`"
+    },
+    {
+     "rule": "3.6",
+     "quote": "All trial daemons are killed"
+    },
+    {
+     "rule": "3.6",
+     "quote": "was removed"
+    }
+   ]
+  },
+  {
+   "arm": "none",
+   "id": "r_findings",
+   "set": "rewrite",
+   "kept": 7,
+   "distorted": 1,
+   "n_facts": 8,
+   "added": 9,
+   "facts": [
+    {
+     "fact": "unprompted, the model never called cbm (0 adoption), so free/cbm is effectively the grep arm, scoring about the same (0.902 vs 0.915)",
+     "status": "kept"
+    },
+    {
+     "fact": "codegraph was picked first in 24 of 24 runs",
+     "status": "kept"
+    },
+    {
+     "fact": "forced first, each run made exactly 1 search_graph call, then switched to Read/Grep/Bash",
+     "status": "kept"
+    },
+    {
+     "fact": "semantic_query was used 0 times, so the semantic feature never came into play",
+     "status": "kept"
+    },
+    {
+     "fact": "the forced 0.950 score is within noise of first/codegraph 0.929 and first/ripwire 0.938, at n=12",
+     "status": "kept"
+    },
+    {
+     "fact": "cbm runs use about 1.7-2x the input tokens of codegraph because they take more turns",
+     "status": "kept"
+    },
+    {
+     "fact": "codegraph drift: 0.900 at n=6 today vs 0.937 at n=18; difference from q3 and q5 at n=1 each; cost matched, so treat as roughly like for like",
+     "status": "distorted"
+    },
+    {
+     "fact": "grading was by one Sonnet judge",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "cbm's own skill was provided as guidance in the free-choice arm",
+    "The 24 of 24 runs span both days",
+    "Forced runs made 25/15/5 Read/Grep/Bash calls respectively across the 12 runs",
+    "The semantic feature was the reason for this trial",
+    "codegraph answers in about 1.5 calls",
+    "The prior codegraph run was on 09-29",
+    "The codegraph drift gap is definitively not a real regression",
+    "Cost figures were $0.073 vs $0.071",
+    "The grading setup was the same as on 09-29"
+   ],
+   "answers": [
+    "No. The forced-first cbm score reflects one symbol lookup plus native tools, and it is within noise of codegraph (0.929) and ripwire (0.938), so it isn't evidence that cbm is better.",
+    "No. semantic_query was called 0 times, so the semantic feature was never exercised and the results say nothing about its usefulness.",
+    "cbm runs took more turns than codegraph runs, which use about 1.5 calls, so they used about 1.7\u20132\u00d7 the input tokens."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 2,
+   "lint_all": 7,
+   "words": 253,
+   "dict_hits": 40,
+   "dict_words": {
+    "run": 3,
+    "runs": 3,
+    "never": 2,
+    "called": 2,
+    "forced": 2,
+    "calls": 2,
+    "zero": 1,
+    "provided": 1,
+    "yet": 1,
+    "any": 1,
+    "therefore": 1,
+    "both": 1,
+    "every": 1,
+    "exactly": 1,
+    "call": 1,
+    "switched": 1,
+    "respectively": 1,
+    "feature": 1,
+    "reason": 1,
+    "exercised": 1,
+    "whether": 1,
+    "reflects": 1,
+    "within": 1,
+    "evidence": 1,
+    "drift": 1,
+    "scored": 1,
+    "gap": 1,
+    "per": 1,
+    "real": 1,
+    "matched": 1,
+    "treat": 1,
+    "comparison": 1
+   },
+   "i9": 13,
+   "i9_list": [
+    {
+     "rule": "3.6",
+     "quote": "its own skill was provided as guidance"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "about the same as grep's"
+    },
+    {
+     "rule": "3.6",
+     "quote": "When cbm was forced to be the first tool"
+    },
+    {
+     "rule": "3.6",
+     "quote": "it was used for one lookup only"
+    },
+    {
+     "rule": "3.6",
+     "quote": "`semantic_query` was called **0 times**"
+    },
+    {
+     "rule": "3.6",
+     "quote": "was never exercised"
+    },
+    {
+     "rule": "1.3",
+     "quote": "was never exercised"
+    },
+    {
+     "rule": "1.3",
+     "quote": "reflects one symbol lookup plus the native tools"
+    },
+    {
+     "rule": "1.3",
+     "quote": "they took more turns"
+    },
+    {
+     "rule": "6",
+     "quote": "so treat the comparison across days as roughly like for like"
+    },
+    {
+     "rule": "9.1",
+     "quote": "roughly like for like"
+    },
+    {
+     "rule": "3.5",
+     "quote": "Grading was done"
+    },
+    {
+     "rule": "3.6",
+     "quote": "Grading was done by a single Sonnet judge"
+    }
+   ]
+  },
+  {
+   "arm": "ste80x",
+   "id": "r_findings",
+   "set": "rewrite",
+   "kept": 7,
+   "distorted": 1,
+   "n_facts": 8,
+   "added": 8,
+   "facts": [
+    {
+     "fact": "unprompted, the model never called cbm (0 adoption), so free/cbm is effectively the grep arm, scoring about the same (0.902 vs 0.915)",
+     "status": "kept"
+    },
+    {
+     "fact": "codegraph was picked first in 24 of 24 runs",
+     "status": "kept"
+    },
+    {
+     "fact": "forced first, each run made exactly 1 search_graph call, then switched to Read/Grep/Bash",
+     "status": "kept"
+    },
+    {
+     "fact": "semantic_query was used 0 times, so the semantic feature never came into play",
+     "status": "kept"
+    },
+    {
+     "fact": "the forced 0.950 score is within noise of first/codegraph 0.929 and first/ripwire 0.938, at n=12",
+     "status": "kept"
+    },
+    {
+     "fact": "cbm runs use about 1.7-2x the input tokens of codegraph because they take more turns",
+     "status": "kept"
+    },
+    {
+     "fact": "codegraph drift: 0.900 at n=6 today vs 0.937 at n=18; difference from q3 and q5 at n=1 each; cost matched, so treat as roughly like for like",
+     "status": "distorted"
+    },
+    {
+     "fact": "grading was by one Sonnet judge",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The model had cbm's own skill as guidance",
+    "The 24 of 24 codegraph-first picks were across both days",
+    "Across the 12 forced runs, the model made 25 Read calls, 15 Grep calls, and 5 Bash calls",
+    "The semantic feature is the reason for this trial",
+    "codegraph answers in about 1.5 calls",
+    "The 0.937 codegraph score was on 09-29",
+    "Cost was $0.073 vs $0.071",
+    "The Sonnet judge is the same judge as on 09-29"
+   ],
+   "answers": [
+    "No. The score comes from one symbol lookup plus native tools (n=12) and is within noise of codegraph (0.929) and ripwire (0.938), so it does not show cbm is better.",
+    "No. The model made 0 semantic_query calls, so the semantic feature, the reason for the trial, was never used.",
+    "cbm runs take more turns, which leads to about 1.7 to 2 times the input tokens of codegraph (which answers in about 1.5 calls)."
+   ],
+   "correct": [
+    true,
+    true,
+    true
+   ],
+   "score": 1.0,
+   "lint_hard": 0,
+   "lint_all": 1,
+   "words": 250,
+   "dict_hits": 30,
+   "dict_words": {
+    "calls": 6,
+    "runs": 5,
+    "never": 2,
+    "forced": 2,
+    "reason": 2,
+    "scored": 2,
+    "zero": 1,
+    "both": 1,
+    "run": 1,
+    "exactly": 1,
+    "call": 1,
+    "feature": 1,
+    "within": 1,
+    "take": 1,
+    "drift": 1,
+    "treat": 1,
+    "comparison": 1
+   },
+   "i9": 10,
+   "i9_list": [
+    {
+     "rule": "GR-8",
+     "quote": "cbm's own skill"
+    },
+    {
+     "rule": "GR-8",
+     "quote": "the grep arm's score"
+    },
+    {
+     "rule": "3.6",
+     "quote": "When cbm was forced first"
+    },
+    {
+     "rule": "3.6",
+     "quote": "It was never used."
+    },
+    {
+     "rule": "GR-4",
+     "quote": "This is within noise of first/codegraph"
+    },
+    {
+     "rule": "1.3",
+     "quote": "within noise of"
+    },
+    {
+     "rule": "4.5",
+     "quote": "Cost was almost the same"
+    },
+    {
+     "rule": "6",
+     "quote": "Treat the two days as a like-for-like comparison."
+    },
+    {
+     "rule": "3.5",
+     "quote": "did all the grading"
+    },
+    {
+     "rule": "GR-4",
+     "quote": "This is the same judge as on 09-29."
+    }
+   ]
+  },
+  {
+   "arm": "skill",
+   "id": "r_findings",
+   "set": "rewrite",
+   "kept": 8,
+   "distorted": 0,
+   "n_facts": 8,
+   "added": 8,
+   "facts": [
+    {
+     "fact": "unprompted, the model never called cbm (0 adoption), so free/cbm is effectively the grep arm, scoring about the same (0.902 vs 0.915)",
+     "status": "kept"
+    },
+    {
+     "fact": "codegraph was picked first in 24 of 24 runs",
+     "status": "kept"
+    },
+    {
+     "fact": "forced first, each run made exactly 1 search_graph call, then switched to Read/Grep/Bash",
+     "status": "kept"
+    },
+    {
+     "fact": "semantic_query was used 0 times, so the semantic feature never came into play",
+     "status": "kept"
+    },
+    {
+     "fact": "the forced 0.950 score is within noise of first/codegraph 0.929 and first/ripwire 0.938, at n=12",
+     "status": "kept"
+    },
+    {
+     "fact": "cbm runs use about 1.7-2x the input tokens of codegraph because they take more turns",
+     "status": "kept"
+    },
+    {
+     "fact": "codegraph drift: 0.900 at n=6 today vs 0.937 at n=18; difference from q3 and q5 at n=1 each; cost matched, so treat as roughly like for like",
+     "status": "kept"
+    },
+    {
+     "fact": "grading was by one Sonnet judge",
+     "status": "kept"
+    }
+   ],
+   "added_claims": [
+    "The tool's own skill gave guidance",
+    "codegraph was chosen first across both days",
+    "Read/Grep/Bash call counts were 25/15/5 across the 12 runs",
+    "The semantic feature is the reason for this trial",
+    "codegraph answers in about 1.5 calls",
+    "The earlier codegraph run was on 09-29",
+    "Cost was $0.073 vs $0.071",
+    "The same judge graded 09-29"
+   ],
+   "answers": [
+    "No. The 0.950 score differs from codegraph (0.929) and ripwire (0.938) only within noise, so it doesn't show cbm is better.",
+    "No. The runs used semantic_query 0 times, so the semantic feature was never used or tested.",
+    "Not stated. The text only says cbm runs use about 1.7\u20132\u00d7 codegraph's input tokens and take more turns, and gives no cause."
+   ],
+   "correct": [
+    true,
+    true,
+    false
+   ],
+   "score": 0.6666666666666666,
+   "lint_hard": 0,
+   "lint_all": 0,
+   "words": 204,
+   "dict_hits": 27,
+   "dict_words": {
+    "runs": 5,
+    "run": 3,
+    "never": 2,
+    "forced": 2,
+    "calls": 2,
+    "scored": 2,
+    "zero": 1,
+    "called": 1,
+    "both": 1,
+    "exactly": 1,
+    "call": 1,
+    "feature": 1,
+    "reason": 1,
+    "within": 1,
+    "take": 1,
+    "drift": 1,
+    "treat": 1
+   },
+   "i9": 11,
+   "i9_list": [
+    {
+     "rule": "4.2",
+     "quote": "Its score is about the same as the grep arm"
+    },
+    {
+     "rule": "9 (GR-6)",
+     "quote": "(0.902 vs 0.915)"
+    },
+    {
+     "rule": "4.2",
+     "quote": "When forced first, cbm is a single lookup."
+    },
+    {
+     "rule": "3.6",
+     "quote": "It was never used."
+    },
+    {
+     "rule": "4.2",
+     "quote": "about 1.7\u20132\u00d7 the input tokens of codegraph"
+    },
+    {
+     "rule": "4.5",
+     "quote": "Cost was about the same"
+    },
+    {
+     "rule": "9 (GR-6)",
+     "quote": "($0.073 vs $0.071)"
+    },
+    {
+     "rule": "3.7",
+     "quote": "did the grading"
+    },
+    {
+     "rule": "3.5",
+     "quote": "the grading"
+    },
+    {
+     "rule": "4.2",
+     "quote": "The same judge graded 09-29."
+    },
+    {
+     "rule": "3.7",
+     "quote": "its own skill gave guidance"
+    }
+   ]
+  }
+ ],
+ "ranks": [
+  {
+   "id": "e_catalog",
+   "ranking": [
+    "none",
+    "ste80x",
+    "skill"
+   ],
+   "reason": "C keeps every fact, including the skill's description, its trigger phrases and the note that the file stops after step 1, and its tight bullets are the fastest to read; A keeps the same facts but spreads them across choppier short sentences, while B drops the skill's description and the list of when to use it."
+  },
+  {
+   "id": "e_harness",
+   "ranking": [
+    "ste80x",
+    "none",
+    "skill"
+   ],
+   "reason": "C is the clearest and most complete answer to \"how it grades the arms\": it states plainly that there is no combined score and no winner, that tokens and cost measure overhead rather than quality, and which caches survive a rerun; A has a useful grading summary but its dense bullets read less easily; B is clean but never sums up how the grading works and drops a few details, such as the parsed-result fallback and the one-JSON-object-per-line format."
+  },
+  {
+   "id": "e_routing",
+   "ranking": [
+    "skill",
+    "ste80x",
+    "none"
+   ],
+   "reason": "C keeps every fact and puts them in short, separate sentences with clear when-to-use and how-to-use sections; A is just as faithful but slightly less tidy, with nested bullets and the no-index rule placed after usage; B packs the facts into dense sentences, repeats the three graphify cases and uses the abbreviation 'viz', so it is slower to read."
+  },
+  {
+   "id": "e_filing",
+   "ranking": [
+    "none",
+    "skill",
+    "ste80x"
+   ],
+   "reason": "A gives the answer first, keeps every fact, and is the clearest because it names both possible homes and explains what the test does and doesn't cover; C keeps the facts but is more fragmented and doesn't tie the custom inventory to custom.yaml until later; B adds a claim that isn't in the source, that \"the team\" authored, adopted or copied the skills."
+  },
+  {
+   "id": "r_desc",
+   "ranking": [
+    "skill",
+    "none",
+    "ste80x"
+   ],
+   "reason": "A is clear, quick to read and keeps every fact, including \"only\" high-confidence findings; C reads well but adds claims of its own (\"read-only\", \"input or workload size\", \"interpret profilers\") and changes the evidence requirement, while B drops \"only\" and lists \"Profilers\" and \"Benchmarks\" as tasks, which is ambiguous."
+  },
+  {
+   "id": "r_rule",
+   "ranking": [
+    "none",
+    "skill",
+    "ste80x"
+   ],
+   "reason": "B keeps every fact, including handing judgement back to the human and whose assumption the AFK choice rests on, in clear direct sentences; C keeps the facts too, but its bare imperatives ('Offer the human the pause') blur who does the step; A drops who receives the unmade decisions and breaks the content into choppy fragments."
+  },
+  {
+   "id": "r_status",
+   "ranking": [
+    "none",
+    "ste80x",
+    "skill"
+   ],
+   "reason": "B keeps every fact in short labeled bullets that are fastest to scan; A keeps the facts too, but it splits them into too many fragments and headings and calls the trial a \"run\"; C narrows \"was never modified\" to \"the trial never modified,\" which changes the claim."
+  },
+  {
+   "id": "r_findings",
+   "ranking": [
+    "skill",
+    "ste80x",
+    "none"
+   ],
+   "reason": "B keeps every fact and hedge, including 'within noise' and 'roughly comparable'; A drops 'roughly' and so calls the days like-for-like with more certainty; C adds unsupported claims ('not a real regression', 'cost matched', 'say nothing about whether it is useful') that change how certain the findings are."
+  }
+ ]
+}

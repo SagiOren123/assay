@@ -1,0 +1,98 @@
+{
+ "duration_api_ms": 13441,
+ "stop_reason": "end_turn",
+ "session_id": "a2261317-7bba-4b64-847c-eea03217e90e",
+ "total_cost_usd": 0.079531,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6757,
+  "cache_read_input_tokens": 535,
+  "output_tokens": 1268,
+  "output_tokens_details": {
+   "thinking_tokens": 150
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6757,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "not_available",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1268,
+    "cache_read_input_tokens": 535,
+    "cache_creation_input_tokens": 6757,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6757
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1268,
+   "cacheReadInputTokens": 535,
+   "cacheCreationInputTokens": 6757,
+   "webSearchRequests": 0,
+   "costUSD": 0.079531,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 150,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "# How an HTTP request works\n\n**HTTP** (Hypertext Transfer Protocol) is a set of rules. A **client** (for example, a web browser) uses these rules to get data from a **server**.\n\n## 1. Find the server address\n\n- You type a URL, for example `https://example.com/page`.\n- The client must find the IP address of the server.\n- The client sends a query to a **DNS** server.\n- The DNS server sends back the IP address, for example `93.184.216.34`.\n\n## 2. Make a connection\n\n- The client opens a **TCP** connection to the server.\n- The default port is 80 for HTTP and 443 for HTTPS.\n- TCP uses three steps to start the connection (the \"handshake\"):\n  1. Client sends `SYN`.\n  2. Server sends `SYN-ACK`.\n  3. Client sends `ACK`.\n- For HTTPS, the client and the server then do a **TLS** handshake. This step makes a secure, encrypted channel.\n\n## 3. Send the request\n\nThe client sends a request message. The message has these parts:\n\n| Part | Function | Example |\n|---|---|---|\n| Request line | Gives the method, path, and version | `GET /page HTTP/1.1` |\n| Headers | Give more data about the request | `Host: example.com` |\n| Blank line | Shows the end of the headers | \u2014 |\n| Body (optional) | Contains data to send | form data, JSON |\n\nExample:\n\n```http\nGET /page HTTP/1.1\nHost: example.com\nUser-Agent: Firefox/131.0\nAccept: text/html\n```\n\n**Methods** tell the server what to do:\n- `GET` \u2014 get data.\n- `POST` \u2014 send new data.\n- `PUT` \u2014 replace data.\n- `DELETE` \u2014 remove data.\n\n## 4. The server processes the request\n\n- The server reads the request line and the headers.\n- The server finds the resource or runs the applicable program.\n- The server makes a response.\n\n## 5. Receive the response\n\nThe response has the same structure as the request, but the first line is a **status line**:\n\n```http\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1256\n\n<html>...</html>\n```\n\n**Status codes** tell the client the result:\n- `2xx` \u2014 success (`200 OK`).\n- `3xx` \u2014 the resource is at a different location (`301`, `302`).\n- `4xx` \u2014 the client made an error (`404 Not Found`).\n- `5xx` \u2014 the server has a problem (`500 Internal Server Error`).\n\n## 6. Use the data and close the connection\n\n- The client reads the body and shows the page.\n- If the page needs more files (images, CSS, scripts), the client sends more requests.\n- The client can keep the connection open for these requests (\"keep-alive\"). This makes the process faster.\n- When the client has all the data, the connection closes.\n\n---\n\n`\u2605 Insight \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n- HTTP is **stateless**: each request is independent. Cookies put state on top of HTTP.\n- HTTP/2 sends many requests on one connection at the same time. HTTP/3 uses QUIC (on UDP), not TCP.\n- You can see a full request/response with `curl -v https://example.com`.\n`\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n\nSTE caveat: technical names (DNS, TCP, TLS, header names, status texts) are not in the STE dictionary. STE permits them as \"technical names\" \u2014 this is most of the 20% leeway.",
+ "ttft_ms": 3086,
+ "type": "result",
+ "duration_ms": 13480,
+ "uuid": "8eb6ce49-3b37-4073-b105-62d6d1d87dee",
+ "ttft_stream_ms": 1362,
+ "time_to_request_ms": 39,
+ "first_content_frame_ms": 1362,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

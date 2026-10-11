@@ -1,0 +1,41 @@
+dictionary: 784 approved, 1131 not approved (single words); models: ['claude-opus-5-5', 'claude-sonnet-5-5']
+item        arm        kept dist  reader  lint  dict   i9  words   cost
+e_catalog   none       8/8     0    1.00     1    49   28    419  0.029
+e_catalog   ste80x     8/8     0    1.00     1    43   15    484  0.039
+e_catalog   skill      8/8     0    1.00     0    48   13    435  0.079
+e_harness   none       7/7     0    1.00     5    59   33    659  0.043
+e_harness   ste80x     6/7     1    1.00     1   103   16   1056  0.062
+e_harness   skill      7/7     0    1.00     1    68   17    682  0.087
+e_routing   none       7/7     0    1.00     2    24   15    227  0.020
+e_routing   ste80x     7/7     0    1.00     0    20    9    235  0.019
+e_routing   skill      7/7     0    1.00     0    19   14    214  0.027
+e_filing    none       8/8     0    1.00     1    22   25    192  0.014
+e_filing    ste80x     8/8     0    1.00     0    21   13    186  0.022
+e_filing    skill      7/8     1    1.00     0    22   21    187  0.026
+r_desc      none       5/5     0    1.00     3    14   15    110  0.011
+r_desc      ste80x     5/5     0    1.00     0     8    5     82  0.015
+r_desc      skill      5/5     0    1.00     0    10    3     90  0.018
+r_rule      none       7/7     0    1.00     1    22   13    196  0.012
+r_rule      ste80x     7/7     0    1.00     0    20   11    205  0.017
+r_rule      skill      7/7     0    1.00     0    22    7    183  0.022
+r_status    none       7/7     0    1.00     0     6   10     85  0.011
+r_status    ste80x     7/7     0    1.00     0    11    4    100  0.017
+r_status    skill      7/7     0    1.00     0     7    5     80  0.018
+r_findings  none       7/8     1    1.00     2    40   13    253  0.020
+r_findings  ste80x     7/8     1    1.00     0    30   10    250  0.022
+r_findings  skill      8/8     0    0.67     0    27   11    204  0.025
+e_catalog none > ste80x > skill | C keeps every fact, including the skill's description, its trigger phrases and the note that the file stops after step 1, and its tight bullets are the fastest to read; A keeps the same facts but spreads them across choppier short sentences, while B drops the skill's description and the list of when to use it.
+e_harness ste80x > none > skill | C is the clearest and most complete answer to "how it grades the arms": it states plainly that there is no combined score and no winner, that tokens and cost measure overhead rather than quality, and which caches survive a rerun; A has a useful grading summary but its dense bullets read less easily; B is clean but never sums up how the grading works and drops a few details, such as the parsed-result fallback and the one-JSON-object-per-line format.
+e_routing skill > ste80x > none | C keeps every fact and puts them in short, separate sentences with clear when-to-use and how-to-use sections; A is just as faithful but slightly less tidy, with nested bullets and the no-index rule placed after usage; B packs the facts into dense sentences, repeats the three graphify cases and uses the abbreviation 'viz', so it is slower to read.
+e_filing none > skill > ste80x | A gives the answer first, keeps every fact, and is the clearest because it names both possible homes and explains what the test does and doesn't cover; C keeps the facts but is more fragmented and doesn't tie the custom inventory to custom.yaml until later; B adds a claim that isn't in the source, that "the team" authored, adopted or copied the skills.
+r_desc skill > none > ste80x | A is clear, quick to read and keeps every fact, including "only" high-confidence findings; C reads well but adds claims of its own ("read-only", "input or workload size", "interpret profilers") and changes the evidence requirement, while B drops "only" and lists "Profilers" and "Benchmarks" as tasks, which is ambiguous.
+r_rule none > skill > ste80x | B keeps every fact, including handing judgement back to the human and whose assumption the AFK choice rests on, in clear direct sentences; C keeps the facts too, but its bare imperatives ('Offer the human the pause') blur who does the step; A drops who receives the unmade decisions and breaks the content into choppy fragments.
+r_status none > ste80x > skill | B keeps every fact in short labeled bullets that are fastest to scan; A keeps the facts too, but it splits them into too many fragments and headings and calls the trial a "run"; C narrows "was never modified" to "the trial never modified," which changes the claim.
+r_findings skill > ste80x > none | B keeps every fact and hedge, including 'within noise' and 'roughly comparable'; A drops 'roughly' and so calls the days like-for-like with more certainty; C adds unsupported claims ('not a real regression', 'cost matched', 'say nothing about whether it is useful') that change how certain the findings are.
+
+arm        kept dist  reader  rank firsts lint/it dict/100w i9/100w  words  in_tok cost/it
+none      56/57    1    1.00  1.75      4     1.9      11.0     7.1    268    4.6k   0.020
+ste80x    55/57    2    1.00  2.25      1     0.2       9.9     3.2    325    4.7k   0.027
+skill     56/57    1    0.96  2.00      3     0.1      10.7     4.4    259   11.9k   0.038
+
+decision rule: skill has fewer Issue 9 violations per word than ste80x on 1/8 items (needs >= 6)
