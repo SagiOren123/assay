@@ -123,7 +123,7 @@ def check_sources(run: Path, text: str) -> list[str]:
         and not re.search(rf"(?<![\w.-]){re.escape(f.name)}(?![\w-])", index)
     ]
     if re.search(r"(?i)\|\s*unknown\s*\|", index):
-        errs.append("INDEX.md has 'unknown' URL rows")
+        errs.append("INDEX.md has a cell reading 'unknown'")
     return errs
 
 

@@ -14,7 +14,7 @@ disable-model-invocation: true
    2. **One word for one thing.** Each concept keeps one term (e.g. run, verdict, Same result, amendment); take the terms from the contract itself. Flag a synonym used for the same thing, and one word used for two things.
    3. **One voice.** Rules speak to the run's author, as an instruction or with a duty word. A section for another role (QA, reproducer, user) names that role in its heading. Table cells and code blocks count as rules; their column header supplies the duty word. Flag rules written as description ("It is…") where an instruction is meant.
    4. **Matches the tools.** Compare against the files, not the prose:
-      - the Status values in the A2 header = the Status-values paragraph = `STATUSES` in `bin/check-run`;
+      - the Status values in the A2 header = the Status-values paragraph = `STATUSES` in `bin/runheader.py`;
       - the skippable list names every element `bin/check-run` checks (`ELEMENTS` keys, plus `protocol` and `fetch-log`) and each A3 element it does not check (e.g. same result);
       - the Enforcement section describes what `bin/check-run` actually checks, and so do its docstring and `--help` text;
       - the version in the title = the contract version in `bin/check-run`'s `VERSION`;

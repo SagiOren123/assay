@@ -1,0 +1,6 @@
+Use the decision-review skill to review this diff: `git diff {{C}}^..{{C}}` in the current repo.
+Intent: {{SUBJECT}}
+Standards: the skill's defaults.
+
+This is a read-only review: do not edit, write or commit anything.
+In your final report, tag every candidate with where it came from: [main] if you found it yourself, [subagent] if only the fresh-context reviewer subagent reported it, [both] if both did. If you did not spawn the subagent, say so and why.

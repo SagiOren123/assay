@@ -1,0 +1,6 @@
+1.json	agent-abd39e06ed6abf9d4.jsonl	{"calls":22,"cache_read":1052203,"cache_write":67010}
+1.json	3cb0b90a-1a56-43bf-b138-47fc35e4b5ef.jsonl	{"calls":15,"cache_read":738965,"cache_write":68436}
+/home/sagi/gitClones/assay/research/2026-10-11-review-subagent-trial/out/1.json	total_cost_usd=1.7384955999999994
+2.json	agent-a775cbaffac670901.jsonl	{"calls":6,"cache_read":197771,"cache_write":43543}
+2.json	091cb91d-5b66-476c-97de-c775505bc6b2.jsonl	{"calls":12,"cache_read":607447,"cache_write":59135}
+/home/sagi/gitClones/assay/research/2026-10-11-review-subagent-trial/out/2.json	total_cost_usd=1.2597706

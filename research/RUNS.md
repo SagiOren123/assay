@@ -19,7 +19,7 @@ change the run's README, then run `bin/run-index > research/RUNS.md`.
 | [2026-09-30-trial](2026-09-30-trial/README.md) | done |  | pre-contract | Practicality trial — 2026-09-30 |
 | [2026-10-01-code-pr-review](2026-10-01-code-pr-review/README.md) | done | sagi, 2026-10-06 | pre-contract | Code-review & PR-review — god specs |
 | [2026-10-01-github-repo-scan](2026-10-01-github-repo-scan/README.md) | review |  | pre-contract | GitHub scan — living research |
-| [2026-10-02-asd-ste100](2026-10-02-asd-ste100/README.md) | review |  | pre-contract | ASD-STE100 trial — 2026-10-02 |
+| [2026-10-02-asd-ste100](2026-10-02-asd-ste100/README.md) | abandoned |  | pre-contract | ASD-STE100 trial — 2026-10-02 |
 | [2026-10-03-foundational-software](2026-10-03-foundational-software/README.md) | review |  | pre-contract | Foundational software: what still runs, what keeps it solid, what we forgot — 2026-10-03 |
 | [2026-10-03-hidden-gems](2026-10-03-hidden-gems/README.md) | done (group of 19) | sagi, 2026-10-06 | pre-contract | Hidden gems: proven pre-AI practices and what they teach agent work (2026-10-03 batch) |
 | [2026-10-03-hidden-gems/2026-10-03-agent-communication](2026-10-03-hidden-gems/2026-10-03-agent-communication/README.md) | done | sagi, 2026-10-06 | pre-contract | Agent communication: Grice, speech acts, KQML/FIPA-ACL → A2A/MCP |
@@ -70,5 +70,7 @@ change the run's README, then run `bin/run-index > research/RUNS.md`.
 | [2026-10-04-state-machine-mindset](2026-10-04-state-machine-mindset/README.md) | done | sagi, 2026-10-06 | v0.1 | State-machine mindset for the current Claude config (2026-10-04) |
 | [2026-10-04-widely-used-patterns](2026-10-04-widely-used-patterns/README.md) | review |  | v0.1 | Widely used patterns not yet covered (2026-10-04) |
 | [2026-10-06-opus-5-5-config-review](2026-10-06-opus-5-5-config-review/README.md) | done | sagi, 2026-10-06 | v0.2 | Opus 5.5 review of the dotclaude config (2026-10-06) |
+| [2026-10-06-precedence-line](2026-10-06-precedence-line/README.md) | abandoned |  | v0.2 | Precedence line for conflicting instructions (2026-10-06) |
 | [2026-10-06-software-factories](2026-10-06-software-factories/README.md) | done | sagi, 2026-10-06 | v0.2 | Software factories: an old idea or a new paradigm? (2026-10-06) |
-| [2026-10-07-programming-books](2026-10-07-programming-books/README.md) | wip |  | v0.2 | Programming books: patterns to adopt as agent skills, rules and agents (2026-10-07) |
+| [2026-10-07-programming-books](2026-10-07-programming-books/README.md) | done | sagi, 2026-10-09 | v0.2 | Programming books: patterns to adopt as agent skills, rules and agents (2026-10-07) |
+| [2026-10-11-review-subagent-trial](2026-10-11-review-subagent-trial/README.md) | done | sagi, 2026-10-11 | v0.2 | Reviewer subagent in decision-review: does it earn its cost? (2026-10-11) |
